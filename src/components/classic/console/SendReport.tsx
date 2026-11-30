@@ -48,7 +48,7 @@ export default function SendReport({ jd, title }: { jd: string; title: string })
         <span>for “{title}”</span>
       </div>
       {junk ? (
-        <p className="send-note warn">Sending is off: {junk} The mail-app button above still works.</p>
+        <p className="send-note warn">Sending is off: {junk}{/demo/.test(junk) ? '' : ' The mail-app button above still works.'}</p>
       ) : (
         <>
           <div className="send-row">
