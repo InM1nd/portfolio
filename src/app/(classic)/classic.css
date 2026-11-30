@@ -794,7 +794,7 @@ html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(
   box-shadow:0 0 0 3px #fff, 0 0 0 4px rgba(26,26,26,.16), 2px 4px 0 3px rgba(26,26,26,.14); transform:rotate(14deg); transition:transform .35s cubic-bezier(.3,1.5,.5,1); }
 .stk-logo { overflow:hidden; }
 /* the organiser's own app icon, cropped past its rounded corners into the circle, toned toward paper with grain */
-.stk-logo img { width:100%; height:100%; object-fit:cover; filter:saturate(.85) contrast(1.05); }
+.stk-logo img { width:62%; height:62%; border-radius:28%; object-fit:cover; filter:saturate(.85) contrast(1.05); }
 .stk-logo::after { content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
   background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.28), transparent 45%), var(--grain);
   box-shadow:inset 0 0 0 1.5px rgba(242,239,233,.9), inset 0 0 0 3.5px rgba(26,26,26,.85); mix-blend-mode:normal; }
