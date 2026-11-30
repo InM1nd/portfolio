@@ -790,12 +790,12 @@ html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(
 @media (prefers-reduced-motion: reduce) { .btn, .act, .mbtn { transition:background .2s; } }
 
 /* organiser mark: a small paper sticker stuck on the event sticker */
-.stk-logo { position:absolute; top:-4px; right:-2px; z-index:1; width:70px; height:70px; border-radius:50%; display:grid; place-items:center; background:var(--paper);
-  box-shadow:0 0 0 4px #fff, 0 0 0 5px rgba(26,26,26,.16), 3px 5px 0 4px rgba(26,26,26,.14); transform:rotate(14deg); transition:transform .35s cubic-bezier(.3,1.5,.5,1); }
+.stk-logo { position:absolute; top:2px; right:6px; z-index:1; width:54px; height:54px; border-radius:50%; display:grid; place-items:center; background:var(--paper);
+  box-shadow:0 0 0 3px #fff, 0 0 0 4px rgba(26,26,26,.16), 2px 4px 0 3px rgba(26,26,26,.14); transform:rotate(14deg); transition:transform .35s cubic-bezier(.3,1.5,.5,1); }
 .stk-logo { overflow:hidden; }
 /* the organiser's own app icon, cropped past its rounded corners into the circle, toned toward paper with grain */
-.stk-logo img { width:100%; height:100%; object-fit:cover; transform:scale(1.32); filter:saturate(.85) contrast(1.05); }
+.stk-logo img { width:100%; height:100%; object-fit:cover; filter:saturate(.85) contrast(1.05); }
 .stk-logo::after { content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
   background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.28), transparent 45%), var(--grain);
-  box-shadow:inset 0 0 0 2px rgba(242,239,233,.9), inset 0 0 0 5px rgba(26,26,26,.85); mix-blend-mode:normal; }
+  box-shadow:inset 0 0 0 1.5px rgba(242,239,233,.9), inset 0 0 0 3.5px rgba(26,26,26,.85); mix-blend-mode:normal; }
 .stk:hover .stk-logo, .stk:focus-visible .stk-logo { transform:rotate(-6deg) scale(1.08); }
