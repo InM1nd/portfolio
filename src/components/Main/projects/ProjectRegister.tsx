@@ -5,7 +5,7 @@ import { Fragment, useState } from 'react'
 import TransitionLink from '@/components/TransitionLink'
 import { glow, glowStrong } from '@/components/pipboy/PipBoyShell'
 import { CASE_PDF } from '@/lib/case-studies'
-import { ARCHIVE, GROUPS, PROJECTS, type Project } from './projects.data'
+import { ARCHIVE, GROUPS, PROJECTS, type Project } from '@/content/projects'
 
 const FILTERS = ['ALL', 'LIVE', 'CODE', 'PRIVATE'] as const
 type Filter = (typeof FILTERS)[number]

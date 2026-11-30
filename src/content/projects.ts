@@ -2,8 +2,15 @@ export type ProjectStatus = 'LIVE' | 'DEMO' | 'NDA' | 'PRIVATE' | 'FORK' | 'ARCH
 
 export type ProjectGroup = 'CASE STUDIES' | 'PRODUCTS' | 'DEV TOOLS'
 
+/** Single source of truth for project content — read by both the classic site and /terminal. */
 export type Project = {
   id: string
+  /** Stable key used by the classic site, the console and the JD scanner. */
+  slug: string
+  /** Classic site: web or mobile filter; dev tools are listed separately. */
+  kind: 'web' | 'mobile' | 'tool'
+  /** Classic site: position in "Selected work" (1–4). Others go to "More work". */
+  featured?: number
   code: string
   name: string
   group: ProjectGroup
@@ -32,6 +39,9 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: '01',
+    slug: 'fitloyalty',
+    kind: 'web',
+    featured: 3,
     code: 'FITLOYALTY_OS',
     name: 'FITLOYALTY',
     group: 'CASE STUDIES',
@@ -58,6 +68,9 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '02',
+    slug: 'marswalk',
+    kind: 'web',
+    featured: 1,
     code: 'MARSWALK_MEDIA',
     name: 'MARSWALK',
     group: 'CASE STUDIES',
@@ -80,6 +93,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '03',
+    slug: 'piplet',
+    kind: 'web',
     code: 'PIPLET_ADS',
     name: 'PIPLET',
     group: 'CASE STUDIES',
@@ -102,6 +117,9 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '04',
+    slug: 'obrio',
+    kind: 'web',
+    featured: 4,
     code: 'OBRIO_NAV',
     name: 'OBRIO',
     group: 'CASE STUDIES',
@@ -127,7 +145,36 @@ export const PROJECTS: Project[] = [
     caseSlug: 'obrio',
   },
   {
+    id: '20',
+    slug: 'jobber',
+    kind: 'web',
+    featured: 2,
+    code: 'JOBBER_TRACK',
+    name: 'JOBBER',
+    group: 'PRODUCTS',
+    tagline: 'Job-search assistant and tracker',
+    year: '2026',
+    role: 'Product owner — specs and key decisions',
+    outcome:
+      'A job-search assistant and tracker built for my own search. I write the specs and make the key decisions; AI coding agents write most of the code under my review.',
+    highlights: [
+      'I own the product: specs, priorities and every key decision',
+      'AI coding agents write most of the code; I review it',
+      'Exposes an API that my own AI agents use',
+    ],
+    stack: ['Next.js', 'TypeScript', 'API for agents'],
+    status: 'LIVE',
+    accent: '#F07C28',
+    schematic: ` spec ──▶ AI coding agents ──▶ my review
+                                   │
+                                   ▼
+   my agents ──── API ────▶  job tracker`,
+    links: [{ label: 'OPEN', url: 'https://jobber-check.vercel.app/' }],
+  },
+  {
     id: '17',
+    slug: 'buzzle',
+    kind: 'mobile',
     code: 'BUZZLE_HIVE',
     name: 'BUZZLE',
     group: 'PRODUCTS',
@@ -152,6 +199,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '18',
+    slug: 'karten',
+    kind: 'mobile',
     code: 'KARTEN_DECK',
     name: 'KARTEN',
     group: 'PRODUCTS',
@@ -179,6 +228,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '19',
+    slug: 'polka',
+    kind: 'mobile',
     code: 'POLKA_SHELF',
     name: 'POLKA',
     group: 'PRODUCTS',
@@ -209,6 +260,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '07',
+    slug: 'quizzley',
+    kind: 'web',
     code: 'QUIZZLEY_AI',
     name: 'QUIZZLEY',
     group: 'PRODUCTS',
@@ -229,6 +282,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '05',
+    slug: 'appscanner',
+    kind: 'web',
     code: 'APPSCANNER_PROP',
     name: 'APPSCANNER',
     group: 'CASE STUDIES',
@@ -256,6 +311,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '06',
+    slug: 'tripweave',
+    kind: 'web',
     code: 'TRIPWEAVE_PLAN',
     name: 'TRIPWEAVE',
     group: 'CASE STUDIES',
@@ -291,6 +348,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '08',
+    slug: 'codebase-memory-plus',
+    kind: 'tool',
     code: 'CODEBASE_MEM',
     name: 'CODEBASE-MEMORY-PLUS',
     group: 'DEV TOOLS',
@@ -315,6 +374,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '09',
+    slug: 't3-code',
+    kind: 'tool',
     code: 'T3CODE_FORK',
     name: 'T3 CODE FORK',
     group: 'DEV TOOLS',
@@ -340,6 +401,8 @@ pingdotgg/t3code ─fork──▶│ Board ◀──▶ MCP   files         │
   },
   {
     id: '10',
+    slug: 'cyclop',
+    kind: 'tool',
     code: 'CYCLOP_NOTCH',
     name: 'CYCLOP ENHANCED',
     group: 'DEV TOOLS',
@@ -406,3 +469,9 @@ export const ARCHIVE: {
     year: 'JAN 2024 — DEC 2024',
   },
 ]
+
+/** Classic site helpers. */
+export const FEATURED = PROJECTS.filter((p) => p.featured).sort((a, b) => a.featured! - b.featured!)
+export const MORE_WORK = PROJECTS.filter((p) => !p.featured && p.kind !== 'tool')
+export const DEV_TOOLS = PROJECTS.filter((p) => p.kind === 'tool')
+export const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug)

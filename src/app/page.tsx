@@ -6,7 +6,7 @@ import { useTransition } from '@/components/TransitionContext'
 import { glow, glowStrong } from '@/components/pipboy/PipBoyShell'
 
 const fullText = 'OLEKSANDR ZABOLOTNYI'
-const subtitle = 'FRONTEND / PRODUCT ENGINEER — VIENNA'
+const subtitle = 'FULL-STACK PRODUCT ENGINEER — VIENNA'
 
 export default function Home() {
   const { isBootComplete } = useTransition()

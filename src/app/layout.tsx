@@ -13,17 +13,18 @@ const shareTechMono = Share_Tech_Mono({
 
 const SITE_URL = "https://inm1nd.vercel.app";
 const DESCRIPTION =
-  "Frontend / product engineer in Vienna. React, Next.js, TypeScript — production sites, products and developer tooling, shipped since 2021.";
+  "Full-stack product engineer in Vienna. React, Next.js, TypeScript — production sites, products and developer tooling, shipped since 2021.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Oleksandr Zabolotnyi — Frontend / Product Engineer",
+    default: "Oleksandr Zabolotnyi — Full-stack Product Engineer",
     template: "%s — Oleksandr Zabolotnyi",
   },
   description: DESCRIPTION,
   keywords: [
     "Oleksandr Zabolotnyi",
+    "full-stack engineer",
     "frontend engineer",
     "product engineer",
     "React",
@@ -38,14 +39,14 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Oleksandr Zabolotnyi",
-    title: "Oleksandr Zabolotnyi — Frontend / Product Engineer",
+    title: "Oleksandr Zabolotnyi — Full-stack Product Engineer",
     description: DESCRIPTION,
     locale: "en_US",
-    images: [{ url: "/og-portfolio-live.jpg", width: 1200, height: 630, alt: "Oleksandr Zabolotnyi — Frontend / Product Engineer" }],
+    images: [{ url: "/og-portfolio-live.jpg", width: 1200, height: 630, alt: "Oleksandr Zabolotnyi — Full-stack Product Engineer" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oleksandr Zabolotnyi — Frontend / Product Engineer",
+    title: "Oleksandr Zabolotnyi — Full-stack Product Engineer",
     description: DESCRIPTION,
     images: ["/og-portfolio-live.jpg"],
   },

@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import TransitionLink from '@/components/TransitionLink'
+import { CONTACTS } from '@/content/profile'
 
 const FaultyTerminal = dynamic(() => import('@/components/FaultyTerminal'), { ssr: false })
 
@@ -64,7 +65,7 @@ const StatusBar = () => (
       <span className="text-terminal-text/70">SINCE 2021</span>
     </div>
     <a
-      href="mailto:iamzabolotnyi@gmail.com"
+      href={`mailto:${CONTACTS.email}`}
       className="ml-auto flex items-center gap-1.5 text-terminal-online transition-opacity hover:opacity-80"
       style={{ textShadow: '0 0 6px rgba(74,246,38,.5)' }}
     >
