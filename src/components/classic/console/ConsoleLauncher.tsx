@@ -13,6 +13,7 @@ export default function ConsoleLauncher() {
   const [first, setFirst] = useState<Intent | null>(null)
   useEffect(() => {
     if (first !== null) return
+    if (location.hash.startsWith('#report=')) return setFirst('report') // a shared report link opens straight into it
     const onClick = (e: MouseEvent) => {
       const t = (e.target as Element).closest<HTMLElement>('[data-term]')
       if (!t) return

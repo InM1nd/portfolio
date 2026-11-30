@@ -43,6 +43,9 @@ go on the page.
 - **JD scanner:** its skill dictionary maps only to projects that actually use the skill.
   Requirements not on his record are shown as gaps ("I won't claim it"), never hidden or upgraded.
   German is A2 — if a JD requires fluent German it is reported as a gap.
+  The scan runs in the browser; the JD text leaves it only when the visitor presses Send. Shared
+  `#report=…` links carry the result, never the JD, and `decodeResult` whitelists every field —
+  a crafted link must not be able to put a claim on this domain. Self-check: `npx jiti scripts/check-scan.ts`.
 
 ---
 
@@ -161,7 +164,8 @@ Dependencies: add nothing that a few lines of CSS can do.
 
 ## 7. Deployment
 
-Single canonical URL: **https://inm1nd.vercel.app** — static export (`output: 'export'`).
+Single canonical URL: **https://inm1nd.vercel.app** — static export (`output: 'export'`), plus one
+Vercel Function, `api/report.ts` (root `api/`, CommonJS via `api/tsconfig.json`). Everything else stays static.
 GitHub Pages is dead and must stay dead. Do not reintroduce `basePath`, `gh-pages`, or a Pages workflow.
 
 `sitemap.ts` and `robots.ts` need `export const dynamic = 'force-static'`. The sitemap lists only
@@ -174,8 +178,11 @@ run under static export.
 
 - **Global anchor rule.** The link rule in `globals.css` is wrapped in `:where()` so it has the
   specificity of a bare `a`. Keep it that way.
-- **Contact has no mail relay.** Channels are `mailto:` / external links. Do not reintroduce
-  EmailJS, Formspree, or any send-email SDK.
+- **One mail path only.** Contact channels are `mailto:` / external links. The single exception is the
+  JD scanner's "Send to Oleksandr": `api/report.ts` mails the owner via Gmail SMTP (nodemailer,
+  env `GMAIL_USER` + `GMAIL_APP_PASSWORD`, optional `MAIL_TO` recipient, in Vercel). It re-runs the scan and the junk filter
+  server-side, checks Origin, honeypot, timing, size and rate. Do not add EmailJS, Formspree or a
+  second send path.
 - **Class-name collisions** in plain CSS: the console's `.ok` text colour once turned report lamps
   unreadable, and a `.tl` helper broke the timeline. Prefix component classes.
 - `PORTFOLIO_ANALYSIS.md` and `PIPBOY_PLAN.md` describe the legacy terminal.
