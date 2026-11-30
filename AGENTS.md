@@ -121,7 +121,7 @@ src/content/                  single source of truth for both versions
   profile.ts                  hero, at-a-glance, status, contacts
   projects.ts                 all projects (+ featured order, kind web/mobile)
   experience.ts               roles and study, with months for the timeline
-  events.ts                   community & events (ticket stubs)
+  events.ts                   community & events (ticket stubs) — add with `npm run add-event -- <luma url>`
   skills.ts                   JD-scanner dictionary → project ids
 src/lib/case-studies.ts       case-study copy and images
 src/app/(classic)/            classic layout, home, /projects/[slug]

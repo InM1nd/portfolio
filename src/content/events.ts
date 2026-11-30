@@ -1,4 +1,7 @@
-/** Community & events, newest first. Add one entry per event — the classic site renders them as ticket stubs. */
+/**
+ * Community & events, newest first — rendered as ticket stubs on the classic site.
+ * Add one from its public page: `npm run add-event -- <url> [--role Participant] [--kind "Build event"] [--note "…"]`
+ */
 export type Event = {
   date: string // YYYY-MM-DD
   name: string
