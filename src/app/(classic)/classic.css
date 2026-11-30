@@ -815,3 +815,10 @@ html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(
 .device:hover .dev-screen { box-shadow:0 0 0 3px var(--orange); }
 .dev-label kbd { font:inherit; padding:0 4px; border:1px solid var(--line); border-radius:3px; background:var(--card); color:var(--ink); }
 @media (prefers-reduced-motion: reduce) { .dev-prompt i { animation:none; } }
+
+/* footer: the four stripes run off into an ASCII fluid band; stir it with the cursor */
+.foot-stripes { position:relative; height:160px; justify-content:center; }
+.foot-stripes i { position:relative; z-index:1; width:46%; pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 70%,transparent); mask-image:linear-gradient(90deg,#000 70%,transparent); }
+.foot-ink { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:var(--ink); }
+@media (prefers-reduced-motion: reduce) { .foot-ink { display:none; } .foot-stripes i { width:100%; -webkit-mask-image:none; mask-image:none; } }

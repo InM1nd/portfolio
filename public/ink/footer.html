@@ -1,0 +1,392 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Footer ink · made with ASCII Ink</title></head><body><!-- ASCII Ink (https://ascii-ink.vercel.app) export, tuned to the portfolio stripes --><script>window.ASCII_CFG={"ramp": " .:-=+*#%@", "fontSize": 0.9, "bold": false, "dirs": true, "stars": false, "palette": ["#D7452E", "#F07C28", "#F2B33D", "#2E6F73", "#2E6F73", "#D7452E"], "bg": "#1a1a1a", "cycle": 0, "white": 0.2, "glow": 0.45, "scan": false, "curl": 0.4, "dyeFade": 0.982, "velFade": 0.994, "gravX": 0.25, "gravY": 0, "turb": 0.35, "brush": 2.4, "force": 1, "ink": 1.2, "mirror": 1, "ghostMode": "off", "ghosts": 0, "ghostSpeed": 1, "rain": 0, "emitters": [{"x": 0.02, "y": 0.397, "dx": 2.2, "dy": 0}, {"x": 0.02, "y": 0.466, "dx": 2.2, "dy": 0}, {"x": 0.02, "y": 0.534, "dx": 2.2, "dy": 0}, {"x": 0.02, "y": 0.603, "dx": 2.2, "dy": 0}], "text": "", "textHold": false}</script><script>
+(() => {
+  const FONT = 'ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,Menlo,monospace';
+  const DIRS = "-\\|/";
+  const PALETTES = {
+    "aurora":  ["#00ffc7", "#2680ff", "#a64dff", "#ff4da6", "#ff9e33"],
+    "magma":   ["#ff1f00", "#ff8000", "#ffd940", "#ff336b"],
+    "ice":     ["#59f2ff", "#1f61ff", "#d9f2ff", "#8059ff"],
+    "acid": ["#00ff66", "#bfff00", "#00ffcc", "#26bf4d"],
+    "spectrum":  ["#ff1a33", "#ffb300", "#4dff33", "#00e6ff", "#404dff", "#e633ff"],
+    "mono":    ["#ffffff", "#aab4d0"],
+  };
+  const DEF = {
+    ramp: " .:-=+*#%@", fontSize: 1, bold: false, dirs: true, stars: true,
+    palette: PALETTES["aurora"].slice(), bg: "#04050a", cycle: 1, white: 0.6, glow: 0.62, scan: true,
+    curl: 0.32, dyeFade: 0.992, velFade: 0.996, gravX: 0, gravY: 0, turb: 0,
+    brush: 2.4, force: 1, ink: 1, mirror: 1,
+    ghostMode: "idle", ghosts: 3, ghostSpeed: 1, rain: 0,
+    emitters: [], text: "", textHold: false,
+  };
+  const LIMITS = { fontSize: [0.7, 2.5], cycle: [0, 4], white: [0, 1], glow: [0, 1], curl: [0, 1], dyeFade: [0.9, 0.9995], velFade: [0.85, 1],
+    gravX: [-1, 1], gravY: [-1, 1], turb: [0, 2], brush: [1, 8], force: [0, 3], ink: [0, 3], mirror: [1, 4], ghosts: [0, 6], ghostSpeed: [0.1, 4], rain: [0, 1] };
+  const cfg = JSON.parse(JSON.stringify(DEF));
+  function merge(o) {
+    if (!o || typeof o !== "object") return;
+    for (const k in DEF) {
+      if (!(k in o) || typeof o[k] !== typeof DEF[k]) continue;
+      if (k === "palette") {
+        if (!Array.isArray(o[k])) continue;
+        const p = o[k].filter(c => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c)).slice(0, 8);
+        if (p.length) cfg.palette = p;
+      } else if (k === "emitters") {
+        if (!Array.isArray(o[k])) continue;
+        cfg.emitters = o[k].filter(e => e && [e.x, e.y, e.dx, e.dy].every(Number.isFinite)).slice(0, 12)
+          .map(e => ({ x: e.x, y: e.y, dx: e.dx, dy: e.dy }));
+      } else if (typeof DEF[k] === "number") {
+        if (!Number.isFinite(o[k])) continue;
+        const l = LIMITS[k]; cfg[k] = l ? Math.min(l[1], Math.max(l[0], o[k])) : o[k];
+      } else if (typeof DEF[k] === "string") {
+        cfg[k] = k === "bg" ? (/^#[0-9a-f]{6}$/i.test(o[k]) ? o[k] : cfg.bg) : o[k].slice(0, k === "text" ? 24 : 40);
+      } else cfg[k] = o[k];
+    }
+    if (cfg.ghostMode !== "always" && cfg.ghostMode !== "off") cfg.ghostMode = "idle";
+    cfg.mirror = cfg.mirror >= 4 ? 4 : cfg.mirror >= 2 ? 2 : 1;
+    cfg.ghosts = Math.round(cfg.ghosts);
+  }
+  merge(window.ASCII_CFG);
+
+  // ---------- stage ----------
+  const css = document.createElement("style");
+  css.textContent = "html,body{height:100%;margin:0}body{overflow:hidden}.aa-c{position:fixed;inset:0;width:100%;height:100%;display:block}" +
+    "#aa-glow{filter:blur(26px) saturate(1.6);transform:scale(1.08)}#aa-ascii{cursor:crosshair;touch-action:none}#aa-crt{position:fixed;inset:0;pointer-events:none}";
+  document.head.appendChild(css);
+  const glow = document.createElement("canvas"), cv = document.createElement("canvas"), crt = document.createElement("div");
+  glow.id = "aa-glow"; glow.className = "aa-c"; cv.id = "aa-ascii"; cv.className = "aa-c"; crt.id = "aa-crt";
+  cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "ASCII fluid that reacts to the cursor");
+  document.body.prepend(glow, cv, crt);
+  const gctx = glow.getContext("2d"), ctx = cv.getContext("2d");
+  const tintC = document.createElement("canvas"), tctx = tintC.getContext("2d");
+  const maskC = document.createElement("canvas"), mctx = maskC.getContext("2d", { willReadFrequently: true });
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let W, H, dpr, fs, cw, ch, cols, rows, sw = 0, sh = 0, S, fontStr;
+  let u, v, u0, v0, r, g, b, tmp, p, div, curl, stars, glowImg, tintImg;
+  let RAMP = [" ", "."], FAST = true, STOPS = [[1, 1, 1]], maskIdx = null, maskX = null, lines = [];
+  let phase = 0, gt = 4000;
+
+  const hex = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+  const col = [0, 0, 0];
+  function color(ph) {
+    const n = STOPS.length;
+    ph = ((ph % 1) + 1) % 1 * n;
+    const i = ph | 0, f = ph - i, a = STOPS[i % n], c = STOPS[(i + 1) % n];
+    col[0] = a[0] + (c[0] - a[0]) * f; col[1] = a[1] + (c[1] - a[1]) * f; col[2] = a[2] + (c[2] - a[2]) * f;
+    return col;
+  }
+
+  function apply() {
+    RAMP = Array.from(cfg.ramp); if (RAMP.length < 2) RAMP = [" ", "."];
+    FAST = RAMP.every(c => c.length === 1 && c.charCodeAt(0) < 127);
+    STOPS = cfg.palette.map(hex);
+    document.body.style.background = cfg.bg;
+    glow.style.opacity = cfg.glow; glow.style.display = cfg.glow > 0.01 ? "block" : "none";
+    crt.style.background = "radial-gradient(ellipse at center,transparent 55%," + cfg.bg + " 130%)" +
+      (cfg.scan ? ",repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.16) 2px 3px)" : "");
+    buildMask();
+  }
+
+  function resize(seed) {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(200, innerWidth); H = Math.max(200, innerHeight);
+    fs = Math.max(12, Math.min(20, W / 125)) * cfg.fontSize;
+    fontStr = (cfg.bold ? "700 " : "") + fs + "px " + FONT;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.font = fontStr;
+    cw = ctx.measureText("M".repeat(50)).width / 50; ch = cw * 2;
+    cols = Math.ceil(W / cw); rows = Math.ceil(H / ch);
+    sw = cols; sh = rows * 2; S = sw + 2;
+    const N = S * (sh + 2);
+    u = new Float32Array(N); v = new Float32Array(N); u0 = new Float32Array(N); v0 = new Float32Array(N);
+    r = new Float32Array(N); g = new Float32Array(N); b = new Float32Array(N); tmp = new Float32Array(N);
+    p = new Float32Array(N); div = new Float32Array(N); curl = new Float32Array(N);
+    stars = new Float32Array(cols * rows);
+    for (let i = 0; i < stars.length; i++) stars[i] = Math.random();
+    glow.width = tintC.width = cols; glow.height = tintC.height = rows;
+    glowImg = gctx.createImageData(cols, rows); tintImg = tctx.createImageData(cols, rows);
+    ghosts.forEach(q => q.init = false);
+    apply();
+    if (seed) for (let k = 0; k < 140; k++) { forces(cfg.ghostMode !== "off"); step(); }
+  }
+
+  // ---------- fluid ----------
+  function bnd(kind, a) {
+    for (let x = 1; x <= sw; x++) {
+      a[x] = kind === 2 ? -a[x + S] : a[x + S];
+      a[x + (sh + 1) * S] = kind === 2 ? -a[x + sh * S] : a[x + sh * S];
+    }
+    for (let y = 0; y <= sh + 1; y++) {
+      a[y * S] = kind === 1 ? -a[1 + y * S] : a[1 + y * S];
+      a[sw + 1 + y * S] = kind === 1 ? -a[sw + y * S] : a[sw + y * S];
+    }
+  }
+  function advect(d, d0, uu, vv, damp) {
+    const mx = sw + 0.5, my = sh + 0.5;
+    for (let y = 1; y <= sh; y++) for (let x = 1, i = y * S + 1; x <= sw; x++, i++) {
+      let px = x - uu[i], py = y - vv[i];
+      if (px < 0.5) px = 0.5; else if (px > mx) px = mx;
+      if (py < 0.5) py = 0.5; else if (py > my) py = my;
+      const x0 = px | 0, y0 = py | 0, fx = px - x0, fy = py - y0, j = x0 + y0 * S;
+      d[i] = damp * ((1 - fx) * ((1 - fy) * d0[j] + fy * d0[j + S]) + fx * ((1 - fy) * d0[j + 1] + fy * d0[j + 1 + S]));
+    }
+  }
+  function step() {
+    if (cfg.curl > 0) {
+      for (let y = 1; y <= sh; y++) for (let x = 1, i = y * S + 1; x <= sw; x++, i++)
+        curl[i] = 0.5 * ((v[i + 1] - v[i - 1]) - (u[i + S] - u[i - S]));
+      for (let y = 2; y < sh; y++) for (let x = 2, i = y * S + 2; x < sw; x++, i++) {
+        const gx = Math.abs(curl[i + 1]) - Math.abs(curl[i - 1]), gy = Math.abs(curl[i + S]) - Math.abs(curl[i - S]);
+        const c = curl[i] * cfg.curl / (Math.sqrt(gx * gx + gy * gy) + 1e-5);
+        u[i] += gy * c; v[i] -= gx * c;
+      }
+    }
+    u0.set(u); v0.set(v);
+    advect(u, u0, u0, v0, cfg.velFade); advect(v, v0, u0, v0, cfg.velFade);
+    bnd(1, u); bnd(2, v);
+    for (let y = 1; y <= sh; y++) for (let x = 1, i = y * S + 1; x <= sw; x++, i++)
+      div[i] = -0.5 * (u[i + 1] - u[i - 1] + v[i + S] - v[i - S]);
+    p.fill(0); bnd(0, div);
+    for (let k = 0; k < 14; k++) {
+      for (let y = 1; y <= sh; y++) for (let x = 1, i = y * S + 1; x <= sw; x++, i++)
+        p[i] = (div[i] + p[i - 1] + p[i + 1] + p[i - S] + p[i + S]) * 0.25;
+      bnd(0, p);
+    }
+    for (let y = 1; y <= sh; y++) for (let x = 1, i = y * S + 1; x <= sw; x++, i++) {
+      u[i] -= 0.5 * (p[i + 1] - p[i - 1]); v[i] -= 0.5 * (p[i + S] - p[i - S]);
+    }
+    bnd(1, u); bnd(2, v);
+    tmp.set(r); advect(r, tmp, u, v, cfg.dyeFade);
+    tmp.set(g); advect(g, tmp, u, v, cfg.dyeFade);
+    tmp.set(b); advect(b, tmp, u, v, cfg.dyeFade);
+  }
+  function splat(cx, cy, fx, fy, cr, cg, cb, rad) {
+    const x0 = Math.max(1, Math.floor(cx - rad * 2.5)), x1 = Math.min(sw, Math.ceil(cx + rad * 2.5));
+    const y0 = Math.max(1, Math.floor(cy - rad * 2.5)), y1 = Math.min(sh, Math.ceil(cy + rad * 2.5));
+    const ir = 1 / (rad * rad);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const dx = x - cx, dy = y - cy, w = Math.exp(-(dx * dx + dy * dy) * ir), i = x + y * S;
+      u[i] += fx * w; v[i] += fy * w; r[i] += cr * w; g[i] += cg * w; b[i] += cb * w;
+    }
+  }
+  function msplat(cx, cy, fx, fy, cr, cg, cb, rad) {
+    splat(cx, cy, fx, fy, cr, cg, cb, rad);
+    if (cfg.mirror >= 2) splat(sw + 1 - cx, cy, -fx, fy, cr, cg, cb, rad);
+    if (cfg.mirror >= 4) { splat(cx, sh + 1 - cy, fx, -fy, cr, cg, cb, rad); splat(sw + 1 - cx, sh + 1 - cy, -fx, -fy, cr, cg, cb, rad); }
+  }
+  const clamp = (x, m) => x < -m ? -m : x > m ? m : x;
+
+  // ---------- text mask ----------
+  function buildMask() {
+    maskIdx = null;
+    if (!sw || !cfg.text.trim()) return;
+    maskC.width = sw; maskC.height = sh;
+    let size = sh * 0.55;
+    const f = s => "900 " + s + 'px "Arial Black",Impact,system-ui,sans-serif';
+    mctx.font = f(size);
+    const w = mctx.measureText(cfg.text).width;
+    if (w > sw * 0.86) size *= sw * 0.86 / w;
+    mctx.font = f(size); mctx.textAlign = "center"; mctx.textBaseline = "middle"; mctx.fillStyle = "#fff";
+    mctx.fillText(cfg.text, sw / 2, sh / 2);
+    const d = mctx.getImageData(0, 0, sw, sh).data, idx = [], xs = [];
+    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++)
+      if (d[(x + y * sw) * 4 + 3] > 110) { idx.push(x + 1 + (y + 1) * S); xs.push(x / sw); }
+    maskIdx = idx; maskX = xs;
+  }
+  function feedMask(amt) {
+    if (!maskIdx) return;
+    for (let k = 0; k < maskIdx.length; k++) {
+      const c = color(phase + maskX[k] * 0.6), i = maskIdx[k];
+      r[i] += c[0] * amt; g[i] += c[1] * amt; b[i] += c[2] * amt;
+    }
+  }
+
+  // ---------- input ----------
+  const ptr = { x: 0, y: 0, px: 0, py: 0, active: false, down: false, charge: 0, last: -1e9 };
+  const ghosts = Array.from({ length: 6 }, () => ({ init: false, x: 0, y: 0 }));
+  let emStart = null;
+  const API = { cfg, DEF, PALETTES, tool: "brush", onChange: null };
+  addEventListener("pointermove", e => {
+    ptr.x = e.clientX; ptr.y = e.clientY;
+    if (!ptr.active) { ptr.px = ptr.x; ptr.py = ptr.y; ptr.active = true; }
+    ptr.last = performance.now();
+  });
+  cv.addEventListener("pointerdown", e => {
+    ptr.x = ptr.px = e.clientX; ptr.y = ptr.py = e.clientY; ptr.active = true; ptr.last = performance.now();
+    if (API.tool === "emitter") emStart = { x: e.clientX, y: e.clientY };
+    else { ptr.down = true; ptr.charge = 0; }
+  });
+  function release(e) {
+    if (emStart) {
+      let dx = (e.clientX - emStart.x) / cw, dy = (e.clientY - emStart.y) / cw, len = Math.sqrt(dx * dx + dy * dy);
+      if (len < 1) { dx = 0; dy = -1; len = 1; }
+      const s = Math.min(2.5, Math.max(0.5, len / 10)) / len;
+      if (cfg.emitters.length >= 12) cfg.emitters.shift();
+      cfg.emitters.push({ x: emStart.x / W, y: emStart.y / H, dx: dx * s, dy: dy * s });
+      emStart = null;
+      if (API.onChange) API.onChange();
+    }
+    if (ptr.down) { burst(ptr.x, ptr.y, ptr.charge); ptr.down = false; }
+    if (e.pointerType === "touch") ptr.active = false;
+  }
+  addEventListener("pointerup", release);
+  addEventListener("pointercancel", release);
+  const palNames = Object.keys(PALETTES);
+  let palI = 0;
+  addEventListener("keydown", e => {
+    if (e.code !== "Space" || e.repeat || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY)$/.test(e.target.tagName)) return;
+    e.preventDefault();
+    palI = (palI + 1) % palNames.length; cfg.palette = PALETTES[palNames[palI]].slice();
+    apply(); if (API.onChange) API.onChange();
+  });
+
+  function mouseInject() {
+    if (!ptr.active || emStart) return;
+    const dx = (ptr.x - ptr.px) / cw, dy = (ptr.y - ptr.py) / cw, dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist > 0.02) {
+      const n = Math.min(14, Math.ceil(dist / 1.5)), c = color(phase);
+      const amt = (0.05 + 0.3 * Math.min(1, dist / 3)) * cfg.ink, lim = 2.6 * Math.max(1, cfg.force);
+      const fx = clamp(dx * 0.14 * cfg.force, lim), fy = clamp(dy * 0.14 * cfg.force, lim);
+      for (let k = 1; k <= n; k++) {
+        const t = k / n;
+        msplat((ptr.px + (ptr.x - ptr.px) * t) / cw + 1, (ptr.py + (ptr.y - ptr.py) * t) / cw + 1, fx, fy, c[0] * amt, c[1] * amt, c[2] * amt, cfg.brush);
+      }
+    }
+    ptr.px = ptr.x; ptr.py = ptr.y;
+  }
+  function burst(px, py, c) {
+    const cx = px / cw + 1, cy = py / cw + 1, R = 9 + c * 20, k = color(phase + 0.45);
+    const f0 = (1.2 + 3.6 * c) * Math.max(0.3, cfg.force), d0 = (0.5 + 0.9 * c) * cfg.ink, ext = R * 1.6;
+    for (let y = Math.max(1, Math.floor(cy - ext)); y <= Math.min(sh, cy + ext); y++)
+      for (let x = Math.max(1, Math.floor(cx - ext)); x <= Math.min(sw, cx + ext); x++) {
+        const dx = x - cx, dy = y - cy, d = Math.sqrt(dx * dx + dy * dy) + 1e-3, q = (d - R * 0.45) / (R * 0.3);
+        const ring = Math.exp(-q * q), i = x + y * S;
+        u[i] += dx / d * f0 * ring; v[i] += dy / d * f0 * ring;
+        r[i] += k[0] * d0 * ring; g[i] += k[1] * d0 * ring; b[i] += k[2] * d0 * ring;
+      }
+  }
+  function vortex() {
+    ptr.charge = Math.min(1, ptr.charge + 0.018);
+    const cx = ptr.x / cw + 1, cy = ptr.y / cw + 1, R = 20, ext = R * 1.5;
+    for (let y = Math.max(1, Math.floor(cy - ext)); y <= Math.min(sh, cy + ext); y++)
+      for (let x = Math.max(1, Math.floor(cx - ext)); x <= Math.min(sw, cx + ext); x++) {
+        const dx = x - cx, dy = y - cy, d = Math.sqrt(dx * dx + dy * dy) + 1e-3;
+        const w = Math.exp(-d * d / (R * R)) * 0.5, nx = dx / d, ny = dy / d, i = x + y * S;
+        u[i] += (-nx * 0.18 - ny * 0.42) * w; v[i] += (-ny * 0.18 + nx * 0.42) * w;
+      }
+    const c = color(phase), a = 0.14 * cfg.ink;
+    splat(cx, cy, 0, 0, c[0] * a, c[1] * a, c[2] * a, 2);
+  }
+  function forces(auto) {
+    if (auto) {
+      gt += 16.6 * cfg.ghostSpeed;
+      for (let k = 0; k < cfg.ghosts; k++) {
+        const q = ghosts[k];
+        const x = 1 + sw * (0.5 + 0.38 * Math.sin(gt * 0.00031 * (1 + k * 0.23) + k * 2.1));
+        const y = 1 + sh * (0.5 + 0.36 * Math.sin(gt * 0.00047 * (1 - k * 0.11) + k * 1.3));
+        if (q.init) {
+          const c = color(phase + k * 0.31), a = 0.07 * cfg.ink;
+          msplat(x, y, clamp((x - q.x) * 1.6, 2.5), clamp((y - q.y) * 1.6, 2.5), c[0] * a, c[1] * a, c[2] * a, 2.6);
+        }
+        q.x = x; q.y = y; q.init = true;
+      }
+    } else ghosts.forEach(q => q.init = false);
+    for (let k = 0; k < cfg.emitters.length; k++) {
+      const e = cfg.emitters[k], c = color(phase + k * 0.17), a = 0.12 * cfg.ink;
+      splat(1 + e.x * sw, 1 + e.y * sh, e.dx * 0.35, e.dy * 0.35, c[0] * a, c[1] * a, c[2] * a, 2.2);
+    }
+    if (cfg.rain > 0 && Math.random() < cfg.rain * 0.5) {
+      const c = color(Math.random()), a = 0.6 * cfg.ink;
+      splat(1 + Math.random() * sw, 2, 0, 1.2 + Math.random() * 1.5, c[0] * a, c[1] * a, c[2] * a, 1.4);
+    }
+    if (cfg.turb > 0) {
+      const a = Math.random() * 6.283, f = cfg.turb * 1.2;
+      splat(1 + Math.random() * sw, 1 + Math.random() * sh, Math.cos(a) * f, Math.sin(a) * f, 0, 0, 0, 6);
+    }
+    if (cfg.gravX || cfg.gravY) {
+      const gx = cfg.gravX * 0.04, gy = cfg.gravY * 0.04;
+      for (let y = 1; y <= sh; y++) for (let x = 1, i = y * S + 1; x <= sw; x++, i++) {
+        let m = r[i] + g[i] + b[i];
+        if (m > 0.02) { if (m > 1.5) m = 1.5; u[i] += gx * m; v[i] += gy * m; }
+      }
+    }
+    if (cfg.textHold) feedMask(0.035 * cfg.ink);
+  }
+
+  // ---------- render ----------
+  function render(tt) {
+    const gd = glowImg.data, td = tintImg.data, nR = RAMP.length, Q = Math.PI / 4, wht = cfg.white;
+    const useDirs = cfg.dirs, useStars = cfg.stars;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#fff"; ctx.font = fontStr; ctx.textBaseline = "middle"; ctx.textAlign = FAST ? "left" : "center";
+    lines.length = rows;
+    for (let j = 0; j < rows; j++) {
+      let line = "";
+      const yy = (j + 0.5) * ch;
+      for (let i = 0; i < cols; i++) {
+        const a = i + 1 + (2 * j + 1) * S, c = a + S, k = (i + j * cols) * 4;
+        const R = (r[a] + r[c]) * 0.5, G = (g[a] + g[c]) * 0.5, B = (b[a] + b[c]) * 0.5;
+        const m = R > G ? (R > B ? R : B) : (G > B ? G : B);
+        const L = 1 - Math.exp(-m * 1.1);
+        let chr = " ", tr = 0, tg = 0, tb = 0;
+        if (m > 0.002) {
+          const inv = 1 / m, br = 255 * (0.42 + 0.58 * L), wh = L * L * L * wht;
+          tr = br * (R * inv + (1 - R * inv) * wh); tg = br * (G * inv + (1 - G * inv) * wh); tb = br * (B * inv + (1 - B * inv) * wh);
+        }
+        if (L < 0.045) {
+          if (useStars) {
+            const h = stars[i + j * cols];
+            if (h < 0.022) {
+              const tw = 0.5 + 0.5 * Math.sin(tt * (0.5 + h * 80) + h * 5000);
+              chr = tw > 0.8 ? "+" : tw > 0.3 ? "." : " ";
+              const s = 60 + 120 * tw; tr = s * 0.6; tg = s * 0.72; tb = s;
+            }
+          }
+        } else {
+          const U = (u[a] + u[c]) * 0.5, V = (v[a] + v[c]) * 0.5;
+          if (useDirs && L < 0.42 && U * U + V * V > 0.2) chr = DIRS[((Math.round(Math.atan2(V, U) / Q) % 4) + 4) % 4];
+          else chr = RAMP[Math.min(nR - 1, (L * nR) | 0)];
+        }
+        line += chr;
+        if (!FAST && chr !== " ") ctx.fillText(chr, (i + 0.5) * cw, yy);
+        td[k] = tr; td[k + 1] = tg; td[k + 2] = tb; td[k + 3] = 255;
+        gd[k] = 255 * (1 - Math.exp(-R * 1.1)); gd[k + 1] = 255 * (1 - Math.exp(-G * 1.1)); gd[k + 2] = 255 * (1 - Math.exp(-B * 1.1)); gd[k + 3] = 255;
+      }
+      if (FAST) ctx.fillText(line, 0, yy);
+      lines[j] = line;
+    }
+    tctx.putImageData(tintImg, 0, 0);
+    if (cfg.glow > 0.01) gctx.putImageData(glowImg, 0, 0);
+    ctx.globalCompositeOperation = "source-in";
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(tintC, 0, 0, cols * cw, rows * ch);
+  }
+
+  let last = performance.now(), acc = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(50, now - last); last = now; acc += dt;
+    phase += dt * 0.00009 * cfg.cycle;
+    mouseInject();
+    const auto = cfg.ghostMode === "always" || (cfg.ghostMode === "idle" && !reduced && now - ptr.last > 2500);
+    let n = 0;
+    while (acc >= 16.6 && n < 2) { if (ptr.down) vortex(); forces(auto); step(); acc -= 16.6; n++; }
+    if (acc > 34) acc = 0;
+    render(now * 0.001);
+  }
+  let rz;
+  addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => resize(false), 120); });
+
+  API.apply = apply;
+  API.resize = () => resize(false);
+  API.set = o => { const d = JSON.parse(JSON.stringify(DEF)); for (const k in d) cfg[k] = d[k]; merge(o); resize(false); };
+  API.stamp = () => { if (!maskIdx) buildMask(); feedMask(1.3 * Math.max(0.3, cfg.ink)); };
+  API.clear = () => { [u, v, r, g, b].forEach(a => a.fill(0)); };
+  API.frameText = () => lines.map(l => l.replace(/\s+$/, "")).join("\n");
+  window.ASCII = API;
+
+  resize(true);
+  requestAnimationFrame(frame);
+})();
+</script></body></html>

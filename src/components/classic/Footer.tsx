@@ -50,6 +50,8 @@ export default function Footer() {
         <i />
         <i />
         <i />
+        {/* the stripes run off into an ASCII fluid (made with ascii-ink.vercel.app) — hover to stir it */}
+        <iframe className="foot-ink" src="/ink/footer.html" title="" tabIndex={-1} loading="lazy" />
       </div>
       <div className="foot-bar mono">
         <span>© {new Date().getFullYear()} {PROFILE.name} · Vienna</span>
