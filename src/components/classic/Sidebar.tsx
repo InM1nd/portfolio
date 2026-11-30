@@ -7,10 +7,12 @@ const NAV = [
   ['contact', '03', 'Contact', 'p.4'],
 ] as const
 
-export default function Sidebar() {
+/** On the home page links are in-page anchors; elsewhere (case pages) they point back to `/`. */
+export default function Sidebar({ home = true }: { home?: boolean }) {
+  const base = home ? '' : '/'
   return (
     <aside className="side">
-      <a className="brand" href="#overview" aria-label={`${PROFILE.name} — back to top`}>
+      <a className="brand" href={home ? '#overview' : '/'} aria-label={`${PROFILE.name} — back to top`}>
         <b className="wide">
           Oleksandr
           <br />
@@ -23,7 +25,7 @@ export default function Sidebar() {
         <ol className="nav mono">
           {NAV.map(([id, no, label, page], i) => (
             <li key={id}>
-              <a href={`#${id}`} className={i === 0 ? 'on' : undefined}>
+              <a href={`${base}#${id}`} className={i === (home ? 0 : 1) ? 'on' : undefined}>
                 <span>{no}</span>
                 <span>{label}</span>
                 <span className="muted">{page}</span>
