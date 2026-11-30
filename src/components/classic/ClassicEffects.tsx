@@ -41,24 +41,6 @@ export default function ClassicEffects() {
     links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s) })
     cleanups.push(() => spy.disconnect())
 
-    // tilt: cards lean toward the pointer (mouse only, motion allowed)
-    if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      document.querySelectorAll<HTMLElement>('.glance, .stk').forEach((el) => {
-        const move = (e: PointerEvent) => {
-          const r = el.getBoundingClientRect()
-          const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
-          el.style.setProperty('--ry', `${(x - 0.5) * 12}deg`)
-          el.style.setProperty('--rx', `${(0.5 - y) * 10}deg`)
-          el.style.setProperty('--mx', `${x * 100}%`)
-          el.style.setProperty('--my', `${y * 100}%`)
-        }
-        const leave = () => ['--rx', '--ry'].forEach((v) => el.style.removeProperty(v))
-        el.addEventListener('pointermove', move)
-        el.addEventListener('pointerleave', leave)
-        cleanups.push(() => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave) })
-      })
-    }
-
     // Vienna local time
     const t = document.querySelector('.vt'), z = document.querySelector('.vz')
     const tick = () => {
