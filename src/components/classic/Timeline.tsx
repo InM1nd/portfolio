@@ -89,6 +89,27 @@ export default function Timeline({ now }: { now: string }) {
           </div>
         </div>
       </div>
+      {/* phones: the chart is too small to tap, so the same bars become a list */}
+      <div className="tl-mlist" role="group" aria-label="Roles and study">
+        {BARS.map((b) => (
+          <button
+            key={b.id}
+            type="button"
+            className={active === b.id ? 'on' : undefined}
+            aria-pressed={active === b.id}
+            onClick={(e) => {
+              setActive(b.id)
+              // the details sit below the list — bring them into view on a phone
+              const d = e.currentTarget.closest('.tl')?.querySelector('.tl-details')
+              requestAnimationFrame(() => d?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
+            }}
+          >
+            <i className={`c-${b.tone}`} aria-hidden="true" />
+            <span className="mono">{b.dates}</span>
+            <b>{b.title}</b>
+          </button>
+        ))}
+      </div>
       <div className="tl-details">
         {BARS.map((b) => (
           <div key={b.id} className={`tl-detail${active === b.id ? ' on' : ''}`}>

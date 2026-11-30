@@ -4,6 +4,8 @@ import { month } from './format'
 
 /** Five parallel stripes along the top that bend down the right edge. Drawn on load (CSS). */
 const SWOOSH = [0, 1, 2, 3, 4].map((i) => `M0 ${40 + 22 * i} H1220 A${140 - 22 * i} ${140 - 22 * i} 0 0 1 ${1360 - 22 * i} 180 V1400`)
+/** Phones: the same five stripes as a corner bracket — across the top, bending down to the kicker. */
+const SWOOSH_M = [0, 1, 2, 3, 4].map((i) => `M0 ${20 + 11 * i} H300 A${62 - 11 * i} ${62 - 11 * i} 0 0 1 ${362 - 11 * i} ${82} V${132 - 4 * i}`)
 
 export default function Hero() {
   const latest = EXPERIENCE[0]
@@ -11,6 +13,11 @@ export default function Hero() {
     <section className="sec hero" id="overview">
       <svg className="swoosh" aria-hidden="true" viewBox="0 0 1400 1400" preserveAspectRatio="xMaxYMin meet">
         {SWOOSH.map((d) => (
+          <path key={d} pathLength={1} d={d} />
+        ))}
+      </svg>
+      <svg className="swoosh-m" aria-hidden="true" viewBox="0 0 390 140" preserveAspectRatio="xMaxYMin meet">
+        {SWOOSH_M.map((d) => (
           <path key={d} pathLength={1} d={d} />
         ))}
       </svg>
@@ -34,7 +41,7 @@ export default function Hero() {
               Email me
             </a>
             <a className="btn ghost" href={PROFILE.caseStudiesPdf} download>
-              Case studies · PDF
+              Case studies<span className="hide-m"> · PDF</span>
             </a>
           </div>
           <button type="button" className="jd" data-term="scan">
