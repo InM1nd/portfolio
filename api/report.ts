@@ -62,15 +62,15 @@ export default async function handler(req: Req, res: Res) {
   const junk = junkReason(jd)
   if (junk) return res.status(422).json({ error: junk })
 
+  const user = process.env.GMAIL_USER, pass = process.env.GMAIL_APP_PASSWORD
+  if (!user || !pass) return res.status(503).json({ error: 'sending is not set up yet — use your mail app instead.' })
+
   const fwd = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() || 'unknown'
   if (limited(fwd)) return res.status(429).json({ error: 'too many sends from here — use your mail app instead.' })
 
   const sig = createHash('sha256').update(email.toLowerCase() + jd).digest('hex')
   if (Date.now() - (seen.get(sig) ?? 0) < 24 * HOUR) return res.status(200).json({ ok: true }) // same JD from same person: already delivered
   seen.set(sig, Date.now())
-
-  const user = process.env.GMAIL_USER, pass = process.env.GMAIL_APP_PASSWORD
-  if (!user || !pass) return res.status(503).json({ error: 'sending is not set up yet — use your mail app instead.' })
 
   const r = scan(jd)
   const total = r.hits.length + r.gaps.length
