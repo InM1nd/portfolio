@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import nodemailer from 'nodemailer'
 import { encodeResult, junkReason, scan } from '../src/components/classic/console/scan'
+import { reportHtml } from './_mail'
 
 /**
  * POST /api/report/ — the JD scanner's "Send to Oleksandr".
@@ -75,6 +76,7 @@ export default async function handler(req: Req, res: Res) {
   const r = scan(jd)
   const total = r.hits.length + r.gaps.length
   const site = origin.startsWith('http://localhost') ? 'https://inm1nd.vercel.app' : origin
+  const link = `${site}/#report=${encodeResult(r)}`
   const text = [
     `From: ${email}`,
     `Company · role: ${company}`,
@@ -87,7 +89,7 @@ export default async function handler(req: Req, res: Res) {
     r.lamps.length ? `Location / language: ${r.lamps.map((l) => `${l.label} (${l.tone})`).join(' · ')}` : '',
     `On record: ${r.hits.map((h) => h.name).join(', ') || '—'}`,
     r.gaps.length ? `Not on record: ${r.gaps.join(', ')}` : '',
-    `Full report: ${site}/#report=${encodeResult(r)}`,
+    `Full report: ${link}`,
     '',
     '──── job description ────',
     jd,
@@ -100,6 +102,7 @@ export default async function handler(req: Req, res: Res) {
       replyTo: email,
       subject: `[JD scan] ${company} — ${line(r.title)}`.slice(0, 160),
       text,
+      html: reportHtml({ email, company, message, jd, r, link }),
     })
   } catch {
     seen.delete(sig)
