@@ -3,7 +3,7 @@ import SiteAnalytics from "@/components/SiteAnalytics";
 
 const SITE_URL = "https://inm1nd.vercel.app";
 const DESCRIPTION =
-  "Full-stack product engineer in Vienna. React, Next.js, TypeScript — production sites, products and developer tooling, shipped since 2021.";
+  "Full-stack product engineer in Vienna. I design web products and build them — production sites, client portals and my own products. React, Next.js, TypeScript and Node since 2021.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -32,13 +32,14 @@ export const metadata: Metadata = {
     title: "Oleksandr Zabolotnyi — Full-stack Product Engineer",
     description: DESCRIPTION,
     locale: "en_US",
-    images: [{ url: "/og-portfolio-live.jpg", width: 1200, height: 630, alt: "Oleksandr Zabolotnyi — Full-stack Product Engineer" }],
+    // generated once with next/og from the classic design (Archivo + stripes); static so crawlers get a real .png
+    images: [{ url: "/og-classic.png", width: 1200, height: 630, alt: "Oleksandr Zabolotnyi — Full-stack product engineer, Vienna" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Oleksandr Zabolotnyi — Full-stack Product Engineer",
     description: DESCRIPTION,
-    images: ["/og-portfolio-live.jpg"],
+    images: ["/og-classic.png"],
   },
   robots: { index: true, follow: true },
 };
