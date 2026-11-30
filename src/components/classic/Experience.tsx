@@ -68,27 +68,26 @@ export default function Experience({ now }: { now: string }) {
           <h3 className="wide">Community &amp; events</h3>
           <span className="mono muted">Vienna · in person</span>
         </div>
-        <div className="evgrid">
+        <div className="stickers">
           {EVENTS.map((e) => {
             const { d, m } = day(e.date)
             const Tag = e.url ? 'a' : 'article'
             return (
-              <Tag key={e.date + e.name} className="ev" {...(e.url ? { href: e.url, target: '_blank', rel: 'noopener' } : {})}>
-                <div className="ev-date">
-                  <b>{d}</b>
+              <Tag key={e.date + e.name} className="stk" {...(e.url ? { href: e.url, target: '_blank', rel: 'noopener' } : {})}>
+                <span className="stk-kind mono">{e.kind}</span>
+                <span className="stk-date">
+                  <b className="wide">{d}</b>
                   <span className="mono">{m}</span>
-                </div>
-                <div className="ev-body">
-                  <span className="mono muted">
-                    {e.kind} · {e.organizer}
-                  </span>
-                  <b>{e.name}</b>
-                  {e.note && <span className="muted">{e.note}{e.url ? ' ↗' : ''}</span>}
-                  <span className="ev-tags">
-                    <span className="stag live mono">{e.role}</span>
-                  </span>
-                </div>
-                <span className="ev-stripe" aria-hidden="true" />
+                </span>
+                <b className="stk-name wide">{e.name}</b>
+                <span className="stk-org mono">
+                  {e.organizer}
+                  {e.note && <span>{e.note}</span>}
+                </span>
+                <span className="stk-role mono">
+                  {e.role}
+                  {e.url ? ' ↗' : ''}
+                </span>
               </Tag>
             )
           })}

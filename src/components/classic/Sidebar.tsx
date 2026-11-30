@@ -65,8 +65,14 @@ export default function Sidebar({ home = true }: { home?: boolean }) {
             <span>↗</span>
           </span>
           <span className="qr-body">
-            <img src="/qr-linkedin.svg" alt="QR code to my LinkedIn profile" width={132} height={132} />
-            <span className="mono muted">Scan with your phone · or click</span>
+            <span className="qr-frame">
+              <img src="/qr-linkedin.svg" alt="QR code to my LinkedIn profile" width={132} height={132} />
+              <i className="qr-laser" aria-hidden="true" />
+            </span>
+            <span className="qr-cap mono">
+              <span>in/{CONTACTS.linkedin.handle}</span>
+              <span className="muted">Scan · or click</span>
+            </span>
           </span>
         </a>
       </div>
