@@ -5,7 +5,7 @@ import { encodeResult, junkReason, scan } from '../src/components/classic/consol
 /**
  * POST /api/report/ — the JD scanner's "Send to Oleksandr".
  * The only server code in an otherwise static site. Mails the owner through Gmail SMTP
- * (env GMAIL_USER + GMAIL_APP_PASSWORD, set in the Vercel dashboard — never in the repo).
+ * (env GMAIL_USER + GMAIL_APP_PASSWORD, optional MAIL_TO inbox; set in the Vercel dashboard — never in the repo).
  * Nothing from the client is trusted: the scan is re-run here from the submitted JD text.
  */
 
@@ -96,7 +96,7 @@ export default async function handler(req: Req, res: Res) {
   try {
     await nodemailer.createTransport({ service: 'gmail', auth: { user, pass } }).sendMail({
       from: `"Portfolio JD scanner" <${user}>`,
-      to: user,
+      to: process.env.MAIL_TO || user,
       replyTo: email,
       subject: `[JD scan] ${company} — ${line(r.title)}`.slice(0, 160),
       text,

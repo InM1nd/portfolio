@@ -180,7 +180,7 @@ run under static export.
   specificity of a bare `a`. Keep it that way.
 - **One mail path only.** Contact channels are `mailto:` / external links. The single exception is the
   JD scanner's "Send to Oleksandr": `api/report.ts` mails the owner via Gmail SMTP (nodemailer,
-  env `GMAIL_USER` + `GMAIL_APP_PASSWORD` in Vercel). It re-runs the scan and the junk filter
+  env `GMAIL_USER` + `GMAIL_APP_PASSWORD`, optional `MAIL_TO` recipient, in Vercel). It re-runs the scan and the junk filter
   server-side, checks Origin, honeypot, timing, size and rate. Do not add EmailJS, Formspree or a
   second send path.
 - **Class-name collisions** in plain CSS: the console's `.ok` text colour once turned report lamps
