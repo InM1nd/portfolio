@@ -1,9 +1,18 @@
 # Project rules
 
-Personal portfolio of Oleksandr Zabolotnyi — frontend / product engineer, Vienna.
+Personal portfolio of Oleksandr Zabolotnyi — full-stack product engineer, Vienna.
 It exists to get him hired. Every decision below serves that, not decoration.
 
 Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind 3 · static export to Vercel.
+
+The site has **two versions** that share one content layer:
+
+| Version | Route | Look | Indexed |
+|---|---|---|---|
+| **Classic** (default) | `/`, `/projects/[slug]` | Retro-futurist field manual: cream paper, five-stripe swoosh, wide grotesque | yes |
+| **Legacy terminal** | `/terminal/**` | Pip-Boy green CRT, kept as-is for the future | no (`noindex`, canonical → classic) |
+
+The **field console** (drawer → full screen, JD scanner) is part of the classic version, not the legacy terminal.
 
 ---
 
@@ -18,128 +27,108 @@ Sources of truth, in order: the user's own statements in conversation → their 
 verification (`curl` the URL, check the repo). If a number is not in one of those, it does not
 go on the page.
 
-- Verified metrics that may be used: OBRIO "300+ employees", Quizzley "300+ users".
+- Verified metrics that may be used: OBRIO "300+ employees", Quizzley "300+ users",
+  Marswalk "~300 contract tests in CI". Never Marswalk traffic or visitor numbers.
+- Marswalk is shown as **Sep 2025 — present** (owner's decision; matches the CV).
 - Status labels must be true: `LIVE` / `DEMO` / `NDA` / `PRIVATE` / `FORK` / `ARCHIVED`.
   FitLoyalty is `DEMO` because its own site says "all data simulated" — not `LIVE`.
   T3 Code and Cyclop are `FORK`s of other people's repos — describe only the features in his own
   commits, never present them as his originals. Codebase Memory Plus has no licence file, so it is
   not "open source" / "MIT" until one is added.
+- Jobber: he is the product owner; AI coding agents write most of the code under his review.
+  Say exactly that. The repo is private and there is no screenshot — it gets an art placeholder.
 - Never add a live link without checking it responds. Dead links are worse than omissions.
 - No self-rated skill bars, no "CLEARANCE: EXPERT", no seniority claims the CV doesn't make.
 - The site must not contradict the CV. Experience starts 2021, not 2020.
+- **JD scanner:** its skill dictionary maps only to projects that actually use the skill.
+  Requirements not on his record are shown as gaps ("I won't claim it"), never hidden or upgraded.
+  German is A2 — if a JD requires fluent German it is reported as a gap.
 
 ---
 
-## 2. One screen, always
+## 2. Routing and prerender (both versions)
 
-The page never scrolls. The panel inside the device does.
-
-- `PipBoyShell` owns `h-[100dvh] overflow-hidden`. Use `100dvh`, never `100vh` — iOS Safari's
-  address bar eats the bottom strip otherwise.
-- Exactly one node per page carries `min-h-0 flex-1 overflow-y-auto`. Parents in that chain
-  need `min-h-0`, or flexbox refuses to shrink them and the page grows instead.
-- Below 500px of viewport *height* (phone landscape) the shell lets go and the page scrolls
-  normally: `[@media(max-height:500px)]`.
-- **Tailwind gotcha:** `max-[500px]` is a **width** query. For height you must write the
-  arbitrary variant `[@media(max-height:500px)]`. This bug shipped once already.
-
-Verify with a measurement, not by eye:
-
-```js
-document.documentElement.scrollHeight > window.innerHeight + 2  // must be false
-document.documentElement.scrollWidth  > window.innerWidth       // must be false
-```
-
-Check at 1440×900, 1280×800, 768×1024, 390×844.
-
----
-
-## 3. Routing and prerender
-
-**Tabs are routes, never state.** `{tab === 'work' && <Work/>}` would collapse 5 indexable URLs
-into 1 and throw away the per-route `title` / `description` / canonical in
-`src/app/*/layout.tsx`. Navigation is `TransitionLink` with the active tab styled from
-`usePathname()`.
+**Sections and tabs are routes or anchors, never state.** `{tab === 'work' && <Work/>}` throws
+away indexable URLs and per-route metadata.
 
 **Never put `ssr: false` on anything that carries content.** The whole app once rendered an
 empty `<body>` because `ClientPageTransition` wrapped everything in `dynamic(..., {ssr:false})`.
-`ssr: false` is allowed only for WebGL/canvas decoration (`FaultyTerminal`, `CRTEffect`).
+`ssr: false` is allowed only for decoration (`FaultyTerminal`, `CRTEffect`) and for the field
+console, which is an on-demand tool, not page content.
 
-Content must not be gated behind an effect or a timer either — a boot animation renders *over*
-already-rendered markup, never *instead of* it.
+Content must not be gated behind an effect or a timer — a boot animation or a reveal renders
+*over* already-rendered markup, never *instead of* it. Scroll reveals hide content only under
+`html.js`, so no-JS and crawlers see everything.
+
+The two versions have separate layouts under one bare root layout. **Switch between them with a
+full page load** (`<a href>`, not `next/link`): each version's CSS is global once loaded, and a
+client-side hop would carry one version's styles into the other.
 
 Verify after any render-path change:
 
 ```bash
 npm run build
-python3 -c "import re;h=open('out/projects/index.html',encoding='utf8').read();b=re.sub(r'<script.*?</script>','',h.split('<body',1)[1],flags=re.S);print(len(re.sub(r'\s+',' ',re.sub(r'<[^>]*>',' ',b)).strip()))"
-# projects ≈ 700+ chars of real text. If it prints ~40, prerender is broken.
+python3 -c "import re;h=open('out/index.html',encoding='utf8').read();b=re.sub(r'<script.*?</script>','',h.split('<body',1)[1],flags=re.S);print(len(re.sub(r'\s+',' ',re.sub(r'<[^>]*>',' ',b)).strip()))"
+# the classic home must print thousands of chars of real text. ~40 means prerender is broken.
 ```
 
 ---
 
-## 4. Visual language
+## 3. Classic version — visual language
 
-Retro terminal / Fallout Pip-Boy. Monochrome green on black.
+Retro-futurist field manual (cassette futurism). Style comes from a few strong signals, not from
+piling on decoration.
 
 | Token | Value | Use |
 |---|---|---|
-| `terminal-green` | `#36A689` | everything |
-| `terminal-online` | `#4AF626` | live / available status only |
-| `#FFB642` | amber | NDA, selection accents. Sparingly |
-| `terminal-danger` | `#DF2E30` | errors only — never for availability |
+| `--bg` | `#EAE6DF` | page, with a subtle grain |
+| `--card` / `--paper` | `#F7F5F0` / `#F2EFE9` | panels |
+| `--ink` | `#1A1A1A` | text, 1.5–2px borders, hard offset shadows |
+| `--muted` | `#57534C` | secondary text (passes AA on `--bg`) |
+| stripes | `#D7452E` `#F07C28` `#F2B33D` `#2E6F73` `#1A1A1A` | the swoosh, reveals, status, accents |
+| `--teal-ink` | `#245A5E` | teal used as **text** |
 
-Font: **Share Tech Mono only** (`font-mono`). There is exactly one font family in this project.
-Three were once loaded and two were unused.
+- **Contrast:** orange and mustard are fills only — never text on the cream background. Teal as
+  text uses `--teal-ink`. Every text node must measure ≥ 4.5:1 (large display text ≥ 3:1).
+- **Type:** Archivo (wide, `wdth` 112–125, uppercase) for display; Inter for body;
+  Space Mono uppercase for labels and meta. Nothing smaller than 10px; body 15–17px.
+- **Signals that each do a job:** the five-stripe swoosh (hero frame), status tabs on screenshots
+  (LIVE / DEMO / NDA), the control card with big action buttons, the timeline, ticket-stub events,
+  the sidebar status / QR / console device.
+- **Motion:** swoosh draws on load, screenshots reveal through stripe blinds, timeline bars grow.
+  Everything honours `prefers-reduced-motion` and ends in its final state when motion is off.
+- **Layout:** the page scrolls normally. The sidebar is sticky and must fit the viewport without
+  its own scrollbar — it sheds parts on short screens (status rows first, QR last).
+- Screenshots are real captures of the live product, in real colour, never tinted. Projects with
+  no public screen get the ring-art placeholder, never a fake UI.
 
-**Style comes from subtraction.** An earlier attempt was rejected as "наляписто" — cluttered.
-What caused it, and what to keep avoiding:
+## 4. Legacy terminal — visual language (`/terminal` only)
 
-- Frame inside frame inside frame. **One** outer border; inside it use hairline dividers
-  (`border-terminal-green/20`) and whitespace.
-- Raw background behind text. The device screen is tinted glass (`.crt-screen`: 55% dark +
-  `backdrop-filter: blur(4px)`), so the WebGL world shows through as soft glow. Never lower the
-  tint or drop the blur — the digits must not be crisp under the text. Don't hand-write
-  `-webkit-backdrop-filter`: the minifier then keeps only the prefixed one and Chrome ignores it.
-- Decoration with no function. The HP bar and diamonds were cut. The filter sub-tabs stayed —
-  they actually filter.
-- Everything at one visual weight. Build hierarchy with size, case and opacity, not with borders.
-  Text uses `terminal-text` (#8FDCC2), not `terminal-green`: heading 100% → body 80% → meta 70%
-  → label 60%. **60% is the floor** (~4.9:1). The old 35%/25% steps on `#36A689` measured 1.4–1.7:1
-  and 92% of /about failed WCAG AA. `terminal-green` stays for borders, lines, glow and large headings.
+Retro terminal / Fallout Pip-Boy, kept as it was. These rules apply **only** under `/terminal`:
 
-Pip-Boy signals that are correct because each does a job: two-level tabs (sections + filters),
-phosphor `text-shadow` glow, corner ticks, vertical position track, bottom status bar.
-
-Projects carry an `accent` from their own brand (`projects.data.ts`), but it is used sparingly —
-only the lamp, left bar and position track of the *selected* project. Everything else stays green;
-a rainbow of accents at once was rejected as "слишком цветасто". Screenshots are shown in real
-colour inside a browser-window frame with the product URL, nothing painted over them; the old
-green-tint filter made them unreadable. Capture them at `deviceScaleFactor: 2` on a ~1120×700
-viewport (UI stays legible when scaled down), save as 16:10, `sips -Z 1600` — never upscale. Projects with no public
-screen get an ASCII `schematic` (rendered in a system mono — Share Tech Mono has no box-drawing
-glyphs), built only from facts in the README or commit history.
-
-Minimum body text size is 12px (descriptions 13px); uppercase labels and meta may go to 11px,
-nothing smaller. Shrink padding and chrome, not legibility. Verify by measuring contrast of every
-text node in `<main>` against the screen (#060A08) — 0% of text may fall under 4.5:1.
+- One screen: `PipBoyShell` owns `h-[100dvh] overflow-hidden`; exactly one node per page carries
+  `min-h-0 flex-1 overflow-y-auto`. Below 500px of viewport height the shell lets go:
+  `[@media(max-height:500px)]` (note: `max-[500px]` is a **width** query — that bug shipped once).
+- Font: Share Tech Mono only. Text uses `terminal-text` (#8FDCC2) with 60% opacity as the floor.
+- One outer border, hairline dividers inside; no frame-in-frame; tinted glass over the WebGL world.
 
 ---
 
 ## 5. Layout
 
 ```
-src/components/pipboy/PipBoyShell.tsx     device frame, tabs, status bar; exports glow/glowStrong.
-                                          Mounted once in src/app/layout.tsx so the frame and WebGL
-                                          world persist; route changes animate <main> only (html[data-nav])
-src/components/Main/projects/
-  projects.data.ts                        single source of truth for all project content
-  ProjectRegister.tsx                     the register + detail panel
-src/app/<route>/layout.tsx                per-route metadata (server component)
-src/app/<route>/page.tsx                  thin: <Content/> (the shell is in the root layout)
+src/content/                  single source of truth for both versions
+  profile.ts                  hero, at-a-glance, status, contacts
+  projects.ts                 all projects (+ featured order, kind web/mobile)
+  experience.ts               roles and study, with months for the timeline
+  events.ts                   community & events (ticket stubs)
+  skills.ts                   JD-scanner dictionary → project ids
+src/lib/case-studies.ts       case-study copy and images
+src/app/(classic)/            classic layout, home, /projects/[slug]
+src/app/terminal/             legacy layout (PipBoyShell, boot, WebGL) and its pages
 ```
 
-Project content lives in `projects.data.ts` and nowhere else. There were once six near-identical
+Project content lives in the content layer and nowhere else. There were once six near-identical
 135-line component files per project; they were collapsed into data + one renderer. Do not
 recreate them.
 
@@ -152,36 +141,40 @@ npm run build          # must exit 0
 npx tsc --noEmit       # must be clean
 ```
 
-Plus: load every route in a browser, confirm 0 console errors, and re-run the scroll
-measurement from §2. `next build` passing proves it compiles and prerenders — it does **not**
-prove the page hydrates or fits. Those need the browser.
+Plus: load every route in a browser, confirm 0 console errors, no horizontal scroll at
+1440×900, 1280×800, 768×1024 and 390×844, and (under `/terminal`) the one-screen measurement:
 
-Screenshots for `public/projects/` are captured from the live product (the dashboard, the real
-screen), not the marketing landing page. Compress before committing: `sips -s format jpeg -s
-formatOptions 75 -Z 1200`. The repo once carried a 5.6MB portrait and a 20MB mp4.
+```js
+document.documentElement.scrollHeight > window.innerHeight + 2  // /terminal: must be false
+document.documentElement.scrollWidth  > window.innerWidth       // everywhere: must be false
+```
 
-Dependencies: add nothing that a few lines of CSS can do. `three`, `@react-three/*`,
-`face-api.js`, `devicon`, `postprocessing`, `sass` and `gh-pages` were all removed as unused.
+`next build` passing proves it compiles and prerenders — it does **not** prove the page hydrates,
+fits, or reads well. Those need the browser.
+
+Compress images before committing: `sips -s format jpeg -s formatOptions 75 -Z 1200`.
+Dependencies: add nothing that a few lines of CSS can do.
 
 ---
 
 ## 7. Deployment
 
 Single canonical URL: **https://inm1nd.vercel.app** — static export (`output: 'export'`).
-GitHub Pages is dead and must stay dead; it served a stale pre-migration build for a year.
-Do not reintroduce `basePath`, `gh-pages`, or a Pages workflow.
+GitHub Pages is dead and must stay dead. Do not reintroduce `basePath`, `gh-pages`, or a Pages workflow.
 
-`sitemap.ts` and `robots.ts` need `export const dynamic = 'force-static'` under `output: 'export'`.
+`sitemap.ts` and `robots.ts` need `export const dynamic = 'force-static'`. The sitemap lists only
+classic URLs. Redirects for retired routes live in `vercel.json` — Next's `redirects()` does not
+run under static export.
 
 ---
 
 ## 8. Known traps
 
 - **Global anchor rule.** The link rule in `globals.css` is wrapped in `:where()` so it has the
-  specificity of a bare `a`. Keep it that way. Tailwind 3's `@layer` is ordering, not real cascade
-  layers — as `a:not(.terminal-button):not(.sr-only)` it outranked every colour utility on every
-  link, so inactive tabs glowed like the active one and OPEN TO WORK lost its green.
-- **Contact has no mail relay.** Channels are `mailto:` / external links plus a clipboard copy.
-  Do not reintroduce EmailJS, Formspree, or any send-email SDK unless the owner actually uses it.
-- `PORTFOLIO_ANALYSIS.md` and `PIPBOY_PLAN.md` are current. **`REDESIGN_PLAN.md` is obsolete** —
-  it describes a 2024 concept that no longer matches the code. Don't take direction from it.
+  specificity of a bare `a`. Keep it that way.
+- **Contact has no mail relay.** Channels are `mailto:` / external links. Do not reintroduce
+  EmailJS, Formspree, or any send-email SDK.
+- **Class-name collisions** in plain CSS: the console's `.ok` text colour once turned report lamps
+  unreadable, and a `.tl` helper broke the timeline. Prefix component classes.
+- `PORTFOLIO_ANALYSIS.md` and `PIPBOY_PLAN.md` describe the legacy terminal.
+  **`REDESIGN_PLAN.md` is obsolete** — don't take direction from it.
