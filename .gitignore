@@ -55,4 +55,3 @@ tsconfig.tsbuildinfo
 .serena/
 .playwright-mcp/
 .codebase-memory/
-public/_demos/
