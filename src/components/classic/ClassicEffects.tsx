@@ -87,17 +87,6 @@ export default function ClassicEffects() {
       cleanups.push(() => { clearTimeout(t); removeEventListener('pointerdown', done); removeEventListener('keydown', done) })
     }
 
-    // in-page jumps flash the target section's kicker once it is on screen
-    const onJump = (e: MouseEvent) => {
-      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]')
-      if (!a || a.pathname !== location.pathname) return
-      const k = document.getElementById(a.hash.slice(1))?.querySelector('.kicker')
-      if (!k) return
-      setTimeout(() => { k.classList.remove('flash'); void (k as HTMLElement).offsetWidth; k.classList.add('flash') }, reduce ? 0 : 450)
-    }
-    document.addEventListener('click', onJump)
-    cleanups.push(() => document.removeEventListener('click', onJump))
-
     // mobile: the timeline scrolls sideways — start at today
     const tc = document.querySelector('.tl-chart')
     if (tc) tc.scrollLeft = tc.scrollWidth
