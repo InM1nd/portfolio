@@ -110,7 +110,7 @@ export default function CaseStudy({ study }: { study: Study }) {
         <ol className="cs-list">
           {study.decisions.map((d, i) => (
             <li key={d.emphasis} className="rv">
-              <span className="wide cs-no">{String(i + 1).padStart(2, '0')}</span>
+              <span className="wide cs-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <p>
                 <b>{d.emphasis}</b>
                 {d.text.slice(d.emphasis.length)}

@@ -12,7 +12,7 @@ export default function Sidebar({ home = true }: { home?: boolean }) {
   const base = home ? '' : '/'
   return (
     <aside className="side">
-      <a className="brand" href={home ? '#overview' : '/'} aria-label={`${PROFILE.name} — back to top`}>
+      <a className="brand" href={home ? '#overview' : '/'}>
         <b className="wide">
           Oleksandr
           <br />
@@ -69,7 +69,7 @@ export default function Sidebar({ home = true }: { home?: boolean }) {
         </a>
       </div>
 
-      <button className="device" type="button" data-term aria-label="Open the field console">
+      <button className="device" type="button" data-term>
         <span className="dev-screen" aria-hidden="true">
           <span className="dev-scroll mono">
             {['> boot oz-21', '> load portfolio', '> 4 units online', '> open to roles', '> type help_'].concat(

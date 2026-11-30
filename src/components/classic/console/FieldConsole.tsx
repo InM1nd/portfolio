@@ -36,7 +36,12 @@ export default function FieldConsole({ first }: { first: Intent }) {
   const lastFocus = useRef<Element | null>(null)
   const reduce = useRef(false)
 
-  const print = useCallback((node: ReactNode, cls?: string) => setItems((xs) => [...xs, { id: ++id.current, node, cls }]), [])
+  /** 'scan' while the newest item is a fresh scanner panel — re-opening the scanner then reuses it. */
+  const last = useRef<'scan' | 'other'>('other')
+  const print = useCallback((node: ReactNode, cls?: string) => {
+    last.current = 'other'
+    setItems((xs) => [...xs, { id: ++id.current, node, cls }])
+  }, [])
   const lines = useCallback((arr: ReactNode[], cls = 'dim', step = 90) => {
     arr.forEach((l, i) => (reduce.current ? print(l, cls) : setTimeout(() => print(l, cls), i * step)))
   }, [print])
@@ -50,7 +55,11 @@ export default function FieldConsole({ first }: { first: Intent }) {
     setTimeout(() => { setFull(true); print(<Report result={r} onAgain={() => scanUI()} />) }, reduce.current ? 0 : 1350)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [print, lines])
-  const scanUI = useCallback(() => print(<ScanPanel onRun={runScan} />), [print, runScan])
+  const scanUI = useCallback(() => {
+    if (last.current === 'scan') return void out.current?.querySelector<HTMLTextAreaElement>('.scan-ta:not(:disabled)')?.focus()
+    print(<ScanPanel onRun={runScan} />)
+    last.current = 'scan'
+  }, [print, runScan])
 
   const home = useCallback(() => print(
     <div className="t-home">
@@ -224,7 +233,7 @@ export default function FieldConsole({ first }: { first: Intent }) {
     <div className={`term open${shown ? ' shown' : ''}${full ? ' full' : ''}`} role="dialog" aria-modal={full} aria-label="Field console">
       <div className="term-in">
         <div className="term-bar">
-          <span className="term-plate"><i />OZ-21 · field console</span>
+          <span className="term-plate"><i />OZ-21<span className="tp-long"> · field console</span></span>
           <span className="term-hint">type help · tab completes · esc leaves</span>
           <button type="button" className="term-x term-fs" aria-pressed={full} onClick={() => { setFull((f) => !f); field.current?.focus() }}>
             {full ? '⤡ Drawer' : '⤢ Full screen'}

@@ -115,3 +115,11 @@
   .mx { grid-template-columns:120px repeat(var(--cols), minmax(18px, 1fr)); } .lamp-row { grid-template-columns:14px 110px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .term, .term *, .term-in { transition:none !important; animation:none !important; } .mx-c.on { transform:none; } .g-needle { transform:rotate(var(--deg)); } }
+/* small screens: keep the bar on one line */
+@media (max-width:760px) {
+  .term-bar { gap:8px; }
+  .term-plate { white-space:nowrap; font-size:10px; padding:6px 9px; letter-spacing:.1em; }
+  .term-plate i { width:18px; }
+  .term-x { padding:7px 10px; font-size:10px; white-space:nowrap; }
+}
+@media (max-width:760px) { .tp-long { display:none; } }
