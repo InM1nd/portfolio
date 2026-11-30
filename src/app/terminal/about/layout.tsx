@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About — Oleksandr Zabolotnyi',
     description: 'Frontend / product engineer in Vienna since 2021. Stack, experience and how I work.',
-    images: ['/og.png'],
+    images: ['/og-classic.png'],
     url: '/',
   },
 }

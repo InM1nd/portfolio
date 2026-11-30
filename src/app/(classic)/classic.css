@@ -660,3 +660,33 @@ html.js .tl-detail { display:none; } html.js .tl-detail.on { display:block; anim
 }
 @media (max-width:900px) { .mnav-acts .btn.dark { grid-column:1 / -1; } }
 @media (max-width:900px) { .hero .cta, .jd { max-width:620px; } }
+
+/* ───────── quality of life */
+::selection { background:var(--yellow); color:var(--ink); }
+.cl a, .cl button { -webkit-tap-highlight-color:transparent; }
+.chip.ok, .btn.ok { background:var(--teal); color:var(--paper); border-color:var(--teal); }
+.chan li.has-copy { display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px; border-bottom:1.5px solid #3E3C37; }
+.chan li.has-copy a { border-bottom:0; }
+.chan-copy { border-color:#5A5750; color:var(--paper); }
+.chan-copy:hover { background:var(--paper); color:var(--ink); }
+.foot-bar-r { display:flex; gap:18px; }
+@media (max-width:900px) {
+  .chip, .filters button { min-height:40px; padding-left:14px; padding-right:14px; }
+  .mnav-acts .btn.dark { grid-column:1 / -1; }
+}
+
+/* print: a clean one-column paper version of the manual */
+@media print {
+  .side, .runhead, .swoosh, .swoosh-m, .blinds, .jd, .foot-jd, .foot-stripes, .mbtn, .mnav, .tab, .filters, .acts, .macts, .tlinks, .cs-next, .skip, .chan-copy, .tl-mlist { display:none !important; }
+  .cl { display:block; background:#fff; }
+  html.js .rv, .rv { opacity:1 !important; transform:none !important; }
+  .sec { padding:24px 0; border-bottom:1px solid #999; break-inside:avoid-page; }
+  .hero { min-height:0; padding-top:0; }
+  .entry, .wcard, .ev, .cs-list li { break-inside:avoid; }
+  .foot { background:#fff; color:#000; min-height:0; }
+  .foot .muted, .foot p { color:#333; }
+  .glance, .ctrl, .frame, .wcard, .tl { box-shadow:none !important; }
+  a { color:inherit; text-decoration:none; }
+  .chan a span:nth-child(2)::after { content:''; }
+}
+@media (max-width:900px) { .mnav-acts > :last-child { grid-column:1 / -1; } }

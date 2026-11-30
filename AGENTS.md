@@ -153,6 +153,8 @@ document.documentElement.scrollWidth  > window.innerWidth       // everywhere: m
 fits, or reads well. Those need the browser.
 
 Compress images before committing: `sips -s format jpeg -s formatOptions 75 -Z 1200`.
+Brand images (favicon, app icons, per-case social previews in `public/og/cases/`) come from
+`npm run gen-images` — rerun it after changing a case study's title, and commit the PNGs.
 Dependencies: add nothing that a few lines of CSS can do.
 
 ---
