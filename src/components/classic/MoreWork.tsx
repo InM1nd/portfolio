@@ -28,7 +28,7 @@ export default function MoreWork() {
         <h3 className="wide">More work</h3>
         <div className="filters mono" role="group" aria-label="Filter projects">
           {(['all', 'web', 'mobile'] as const).map((f) => (
-            <button key={f} type="button" className={filter === f ? 'on' : undefined} aria-pressed={filter === f} onClick={() => pick(f)}>
+            <button key={f} type="button" data-track={`filter-${f}`} className={filter === f ? "on" : undefined} aria-pressed={filter === f} onClick={() => pick(f)}>
               {f === 'all' ? 'All' : f === 'web' ? 'Web' : 'Mobile'} <span>{count(f)}</span>
             </button>
           ))}

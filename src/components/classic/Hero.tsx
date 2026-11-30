@@ -73,7 +73,7 @@ export default function Hero() {
             </div>
           </div>
         </div>
-        <button type="button" className="jd" data-term="scan">
+        <button type="button" className="jd" data-term="scan" data-track="scan-a-jd">
           <span className="jd-ico" aria-hidden="true">
             <i />
             <i />

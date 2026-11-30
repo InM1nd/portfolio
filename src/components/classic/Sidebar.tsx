@@ -78,7 +78,7 @@ export default function Sidebar({ home = true }: { home?: boolean }) {
         </a>
       </div>
 
-      <button className="device" type="button" data-term>
+      <button className="device" type="button" data-term data-track="console">
         <span className="dev-screen" aria-hidden="true">
           <span className="dev-prompt mono">
             &gt;<i />

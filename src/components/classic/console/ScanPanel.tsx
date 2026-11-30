@@ -17,7 +17,7 @@ export default function ScanPanel({ onRun }: { onRun: (text: string) => void }) 
     <div className="scan">
       <div className="scan-hd">
         <b>JD scanner</b>
-        <span>runs in your browser · nothing is sent anywhere</span>
+        <span>runs in your browser · your text never leaves it</span>
       </div>
       <textarea ref={ta} className="scan-ta" placeholder="Paste a job description here…" aria-label="Job description" disabled={busy} />
       <div className="scan-row">

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { hit, slug } from '@/lib/track'
 
 /**
  * Progressive enhancement only — every piece of content is already in the HTML.
@@ -33,6 +34,18 @@ export default function ClassicEffects() {
         cleanups.push(() => fo.disconnect())
       }
     }
+
+    // click analytics: every link/button click → /e/<page>/<area>/<label> (see lib/track)
+    const onTrack = (e: MouseEvent) => {
+      const el = (e.target as Element).closest<HTMLElement>('a, button, [data-track]')
+      if (!el) return
+      const page = location.pathname.startsWith('/projects/') ? `case-${location.pathname.split('/')[2]}` : 'home'
+      const area = el.closest('.term') ? 'console' : el.closest('aside') ? 'sidebar' : el.closest('footer') ? 'footer'
+        : el.closest('.mnav') ? 'menu' : el.closest('section[id]')?.id ?? 'page'
+      hit(`${page}/${area}/${slug(el.dataset.track ?? el.getAttribute('aria-label') ?? el.textContent ?? '')}`)
+    }
+    document.addEventListener('click', onTrack, { capture: true })
+    cleanups.push(() => document.removeEventListener('click', onTrack, { capture: true }))
 
     // scrollspy: sidebar + running head
     const links = new Map<string, HTMLAnchorElement>()
