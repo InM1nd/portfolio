@@ -71,10 +71,6 @@ export default function Hero() {
               <span className="mono">Core stack</span>
               <b>{PROFILE.core}</b>
             </div>
-            <div className="w2 hl">
-              <span className="mono">Looking for</span>
-              <b>{PROFILE.status.looking}</b>
-            </div>
           </div>
         </div>
         <button type="button" className="jd" data-term="scan">
