@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Share_Tech_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import ClientPageTransition from "@/components/ClientPageTransition";
 import PipBoyShell from "@/components/pipboy/PipBoyShell";
+import SiteAnalytics from "@/components/SiteAnalytics";
 
 const shareTechMono = Share_Tech_Mono({ 
   subsets: ["latin"],
@@ -76,7 +76,7 @@ export default function RootLayout({
         <ClientPageTransition>
           <PipBoyShell>{children}</PipBoyShell>
         </ClientPageTransition>
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

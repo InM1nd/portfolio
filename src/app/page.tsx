@@ -56,8 +56,9 @@ export default function Home() {
             {subtitle}
           </p>
           <p className="max-w-2xl font-mono text-xs leading-relaxed text-terminal-text/80 sm:text-sm" style={glow}>
-            Shipping React and Next.js since 2021. Bilingual production sites, client portals,
-            and products I designed and shipped. I own the UX and the build.
+            Shipping React and Next.js since 2021, and Android apps with Expo. Bilingual
+            production sites, client portals, and products I designed and shipped. I own the UX
+            and the build.
           </p>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-terminal-text/60">
             Marswalk Media · OBRIO · Quizzley

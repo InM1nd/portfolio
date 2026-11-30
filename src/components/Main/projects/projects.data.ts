@@ -75,7 +75,7 @@ export const PROJECTS: Project[] = [
     status: 'LIVE',
     accent: '#F4F4F4',
     image: '/case-studies/marswalk/01-mockup.webp',
-    links: [{ label: 'OPEN', url: 'https://www.marswalk.media/' }],
+    links: [{ label: 'OPEN', url: 'https://marswalk.media/' }],
     caseSlug: 'marswalk',
   },
   {
@@ -127,6 +127,87 @@ export const PROJECTS: Project[] = [
     caseSlug: 'obrio',
   },
   {
+    id: '17',
+    code: 'BUZZLE_HIVE',
+    name: 'BUZZLE',
+    group: 'PRODUCTS',
+    tagline: 'Cozy hive idle game and daily puzzle',
+    year: '2026',
+    role: 'Solo — product, design, build',
+    outcome:
+      'Android app and Telegram Mini App. The hive makes honey while it is closed; a daily honeycomb puzzle earns more. No account, no ads, nothing to buy. English, Ukrainian and Russian.',
+    highlights: [
+      'Play in the browser, in Telegram, or from the Android APK (v1.6.0)',
+      'Offline hive progress, a flower garden, and a daily hex puzzle with a shared seed',
+      'Progress stays on the device, or in Telegram CloudStorage inside Telegram',
+    ],
+    stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'Telegram Mini App'],
+    status: 'LIVE',
+    accent: '#FFB51F',
+    image: '/projects/buzzle.jpg',
+    links: [
+      { label: 'OPEN', url: 'https://inm1nd.github.io/buzzle/' },
+      { label: 'REPO', url: 'https://github.com/InM1nd/buzzle' },
+    ],
+  },
+  {
+    id: '18',
+    code: 'KARTEN_DECK',
+    name: 'KARTEN',
+    group: 'PRODUCTS',
+    tagline: 'German cards, including Austrian words',
+    year: '2026',
+    role: 'Solo — product, design, build',
+    outcome:
+      'Android vocabulary app. A spaced-repetition deck of 390 words in 11 topics, 42 of them with the Austrian variant. Interface in Russian, English and Ukrainian; the card meanings stay Russian.',
+    highlights: [
+      'Daily queue from an SM-2-style scheduler, with streaks and swipe grading',
+      'der / die / das game, a speed round, and a typing drill',
+      'Own cards, a home-screen word widget, reminders, and in-app APK updates (v1.4.0)',
+    ],
+    stack: ['Expo SDK 57', 'React Native', 'TypeScript'],
+    status: 'LIVE',
+    accent: '#FF6B00',
+    schematic: ` deck ──▶ daily queue ──▶ swipe grade
+ 390 words · 11 topics
+ 42 austrian variants
+      │
+      ├── article game
+      ├── speed round
+      └── typing drill`,
+    links: [{ label: 'REPO', url: 'https://github.com/InM1nd/karten' }],
+  },
+  {
+    id: '19',
+    code: 'POLKA_SHELF',
+    name: 'POLKA',
+    group: 'PRODUCTS',
+    tagline: 'Pinbox — a shelf for saved posts',
+    year: '2026',
+    role: 'Solo — product, design, build',
+    outcome:
+      'Android organizer. Share a post from another app and it lands on a board with a preview, a short description and tags. Everything stays in SQLite on the phone. The build is private: the Gemini key is baked into the APK.',
+    highlights: [
+      'Share sheet for Instagram, TikTok, YouTube, X, Reddit, or any link',
+      'Preview from oEmbed, Open Graph or JSON-LD; Gemini files it onto a board',
+      'Boards, search, swipe to delete with undo, and a JSON backup',
+      'If a post is not public, an optional Instagram sign-in stays on the phone and can still read it',
+    ],
+    stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'SQLite', 'Gemini'],
+    status: 'PRIVATE',
+    accent: '#EF4444',
+    schematic: ` share sheet ──▶ preview
+ instagram · tiktok · youtube
+ x · reddit · any link
+        │
+        ▼
+ gemini: caption · tags · board
+        │
+        ▼
+ sqlite on the phone`,
+    links: [],
+  },
+  {
     id: '07',
     code: 'QUIZZLEY_AI',
     name: 'QUIZZLEY',
@@ -170,7 +251,7 @@ export const PROJECTS: Project[] = [
  sources ─────▶│ provenance   │──▶│ score           │──▶ Telegram
  scraper       │ change log   │   │ completeness    │    deduped
                └──────────────┘   └─────────────────┘`,
-    links: [{ label: 'REPO', url: 'https://github.com/InM1nd/AppScanner' }],
+    links: [],
     caseSlug: 'appscanner',
   },
   {

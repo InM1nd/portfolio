@@ -23,6 +23,18 @@ interface WeatherData {
   dt: number
 }
 
+const weatherUrl = (city: string) =>
+  `${BASE_URL}/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=${tempUnit}`
+
+const readWeather = async (city: string): Promise<WeatherData> => {
+  const response = await fetch(weatherUrl(city))
+  const data = await response.json()
+  if (!response.ok || !data?.main || !data?.weather?.[0]) {
+    throw new Error('Weather unavailable')
+  }
+  return data
+}
+
 const Weather = () => {
   const [weatherData, setWeatherData] = useState<WeatherData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -30,11 +42,7 @@ const Weather = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(
-          `${BASE_URL}/data/2.5/weather?q=Vienna&appid=${API_KEY}&units=${tempUnit}`
-        )
-        const data = await response.json()
-        setWeatherData(data)
+        setWeatherData(await readWeather('Vienna'))
       } catch (error) {
         console.error(error)
       } finally {
@@ -67,14 +75,9 @@ const Search = ({ setWeatherData, setIsLoading }: SearchProps) => {
     setIsLoading(true)
     
     try {
-      const response = await fetch(
-        `${BASE_URL}/data/2.5/weather?q=${city}&appid=${API_KEY}&units=${tempUnit}`
-      )
-      if (!response.ok) {
-        throw new Error('City not found!')
-      }
-      const data = await response.json()
-      setWeatherData(data)
+      const query = city.trim()
+      if (!query) throw new Error('City not found')
+      setWeatherData(await readWeather(query))
       setCity('')
       setStatus('READY')
     } catch (error) {

@@ -82,7 +82,7 @@ const PROOF = [
 ]
 
 const STACK: [string, string][] = [
-  ['FRONTEND', 'React · Next.js · TypeScript · Tailwind CSS'],
+  ['FRONTEND', 'React · Next.js · TypeScript · Tailwind CSS · React Native · Expo'],
   ['RUNTIME', 'Node.js · Three.js · GSAP · Motion'],
   ['DATA', 'PostgreSQL · MongoDB · Prisma · Supabase'],
   ['TOOLS', 'Git · GitHub · Docker · Vercel · Sanity CMS · Playwright'],
@@ -174,8 +174,9 @@ const Team = () => (
           <p className="mt-2 max-w-2xl font-mono text-[13px] leading-relaxed text-terminal-text/80" style={glow}>
             Building for the web since 2021, based in Vienna. I own product UX and the
             implementation: a bilingual Next.js platform, client portals, and products I ship
-            myself. I also built Quizzley, an AI quiz platform used by 300+ users. Hands-on with
-            PostgreSQL, MongoDB, Prisma, Docker, Vercel, and AI-assisted workflows. German A2.
+            myself. On Android I ship with Expo and React Native. I also built Quizzley, an AI
+            quiz platform used by 300+ users. Hands-on with PostgreSQL, MongoDB, Prisma, Docker,
+            Vercel, and AI-assisted workflows. German A2.
           </p>
         </header>
 
