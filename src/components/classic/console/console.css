@@ -114,6 +114,23 @@
   .term-out .grid { grid-template-columns:1fr; } .term-in { padding:8px; } .term-out { padding:14px; }
   .mx { grid-template-columns:120px repeat(var(--cols), minmax(18px, 1fr)); } .lamp-row { grid-template-columns:14px 110px 1fr; }
 }
+/* ───── send to Oleksandr (api/report) */
+.send { display:flex; flex-direction:column; gap:12px; padding:14px 16px 16px; background:#F7F3EB; border-top:2px solid #1A1A1A; }
+.send-hd { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+.send-hd b { font-family:var(--f-archivo), sans-serif; font-variation-settings:"wdth" 120; font-weight:800; font-size:16px; text-transform:uppercase; }
+.send-hd span { font-size:11.5px; color:#57534C; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:60ch; }
+.send label { display:flex; flex-direction:column; gap:5px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#57534C; }
+.send input, .send textarea { font:14px/1.45 var(--f-inter), sans-serif; letter-spacing:0; text-transform:none; color:#1A1A1A; background:#fff; border:1.5px solid #1A1A1A; border-radius:8px; padding:9px 11px; outline:none; resize:vertical; }
+.send input:focus-visible, .send textarea:focus-visible { box-shadow:0 0 0 3px #F2B33D; }
+.send-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.send-foot { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.send-note { margin:0; font-size:12px; color:#57534C; }
+.send-note.warn { color:#9A2E1A; }
+.send-ok { flex-direction:row; align-items:baseline; gap:10px; font-size:14px; }
+.send-ok b { color:#245A5E; }
+.send-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+@media (max-width:640px) { .send-row { grid-template-columns:1fr; } }
+
 /* ───── entry motion: every printed item eases in; text lines type out; cards rise; report assembles */
 @keyframes t-in { from { opacity:0; transform:translateY(10px); filter:blur(4px); } to { opacity:1; transform:none; filter:none; } }
 @keyframes t-type { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }

@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import { bySlug, PROJECTS } from '@/content/projects'
 import { CONTACTS, PROFILE } from '@/content/profile'
-import type { ScanResult } from './scan'
+import { encodeResult, type ScanResult } from './scan'
+import SendReport from './SendReport'
 
 const CODE: Record<string, string> = { marswalk: 'MW', jobber: 'JB', fitloyalty: 'FL', obrio: 'OB', piplet: 'PL', tripweave: 'TW', appscanner: 'AS', quizzley: 'QZ', buzzle: 'BZ', karten: 'KA' }
 const COLORS = ['#D7452E', '#F07C28', '#F2B33D', '#2E6F73', '#1A1A1A']
@@ -43,20 +44,36 @@ function Gauge({ n, total }: { n: number; total: number }) {
   )
 }
 
-export default function Report({ result, onAgain }: { result: ScanResult; onAgain: () => void }) {
+export default function Report({ result, onAgain, jd, shared = false }: { result: ScanResult; onAgain: () => void; jd?: string; shared?: boolean }) {
   const [live, setLive] = useState(false)
   useEffect(() => { const id = requestAnimationFrame(() => setLive(true)); return () => cancelAnimationFrame(id) }, [])
   const { title, hits, gaps, lamps } = result
   const total = hits.length + gaps.length
   const cols = PROJECTS.map((p) => p.slug).filter((s) => CODE[s] && hits.some((h) => h.projects.includes(s)))
-  const mail =
-    `Hi Oleksandr,\n\nI ran our role through your JD scanner: ${title}\nOn record: ${hits.map((h) => h.name).join(', ') || '—'}` +
-    (gaps.length ? `\nNot on record: ${gaps.join(', ')}` : '') + '\n\n'
+  const link = typeof window === 'undefined' ? '' : `${location.origin}/#report=${encodeResult(result)}`
+  const where = (h: (typeof hits)[number]) => h.projects.map((p) => bySlug(p)?.title).filter(Boolean).slice(0, 3).join(', ')
+  const mail = [
+    'Hi Oleksandr,',
+    '',
+    'I ran a role through your JD scanner.',
+    '',
+    `Role: ${title}`,
+    `Match: ${hits.length} of ${total} requirements on record`,
+    lamps.length ? `Location / language: ${lamps.map((l) => `${l.label} ${l.tone === 'ok' ? '✓' : l.tone === 'mid' ? '~' : '✕'}`).join(' · ')}` : '',
+    '',
+    hits.length ? 'On record:' : '',
+    ...hits.map((h) => `  • ${h.name}${where(h) ? ` (${where(h)})` : ''}`),
+    gaps.length ? `Not on record: ${gaps.join(', ')}` : '',
+    '',
+    `Full report: ${link}`,
+    '',
+    '',
+  ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n')
 
   return (
     <div className={`rep${live ? ' live' : ''}`}>
       <div className="rep-hd">
-        <span>Match report</span>
+        <span>{shared ? 'Shared match report' : 'Match report'}</span>
         <span>{title}</span>
       </div>
       <div className="rep-top">
@@ -130,16 +147,17 @@ export default function Report({ result, onAgain }: { result: ScanResult; onAgai
       )}
 
       <div className="rep-act">
-        <a className="t-btn go" href={`mailto:${CONTACTS.email}?subject=${encodeURIComponent('Role: ' + title)}&body=${encodeURIComponent(mail)}`}>
-          Email me this report
+        <a className={`t-btn${jd ? '' : ' go'}`} href={`mailto:${CONTACTS.email}?subject=${encodeURIComponent('[JD scan] ' + title)}&body=${encodeURIComponent(mail)}`}>
+          Email from my mail app
         </a>
         <a className="t-btn" href={PROFILE.cv} download>
           Download CV
         </a>
         <button type="button" className="t-btn" onClick={onAgain}>
-          Scan another
+          {shared ? 'Scan your own JD' : 'Scan another'}
         </button>
       </div>
+      {jd && !shared && <SendReport jd={jd} title={title} />}
     </div>
   )
 }

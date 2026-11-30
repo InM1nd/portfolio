@@ -8,10 +8,10 @@ import { PROJECTS, bySlug } from '@/content/projects'
 import { span } from '../format'
 import Report from './Report'
 import ScanPanel from './ScanPanel'
-import { scan } from './scan'
+import { decodeResult, scan } from './scan'
 import { hit } from '@/lib/track'
 
-export type Intent = 'scan' | 'home' | undefined
+export type Intent = 'scan' | 'home' | 'report' | undefined
 type Item = { id: number; node: ReactNode; cls?: string }
 
 const LISTED = PROJECTS.filter((p) => p.kind !== 'tool')
@@ -54,7 +54,7 @@ export default function FieldConsole({ first }: { first: Intent }) {
     hit(`jd/result/${r.hits.length}-skills-${r.gaps.length}-gaps`) // counts only, never the text
     print(<div className="t-prog"><i style={{ width: 0 }} ref={(el) => { if (el) requestAnimationFrame(() => (el.style.width = '100%')) }} /></div>)
     lines([`parsing ${r.words} words…`, 'matching against the skills on my record…', 'checking location and languages…'], 'dim', 380)
-    setTimeout(() => { setFull(true); print(<Report result={r} onAgain={() => scanUI()} />) }, reduce.current ? 0 : 1350)
+    setTimeout(() => { setFull(true); print(<Report result={r} jd={text} onAgain={() => scanUI()} />) }, reduce.current ? 0 : 1350)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [print, lines])
   const scanUI = useCallback(() => {
@@ -82,6 +82,12 @@ export default function FieldConsole({ first }: { first: Intent }) {
   const boot = useCallback((intent: Intent) => {
     if (booted.current) { if (intent === 'scan') scanUI(); return }
     booted.current = true
+    if (intent === 'report') {
+      const r = decodeResult(location.hash.slice('#report='.length))
+      if (r) { hit('jd/shared-open'); setFull(true); print(<Report result={r} shared onAgain={() => scanUI()} />); return }
+      print('that report link is broken — run your own scan below.', 'warn')
+      return void setTimeout(() => scanUI(), 300)
+    }
     lines([
       'OZ-21 FIELD CONSOLE · rev 2026',
       `portfolio loaded · ${PROJECTS.filter((p) => p.featured).length} units in service · ${PROJECTS.filter((p) => !p.featured).length} in the catalog`,
