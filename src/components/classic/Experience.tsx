@@ -1,38 +1,10 @@
 import { EDUCATION, LANGUAGES } from '@/content/experience'
-import { EVENTS, type Event } from '@/content/events'
+import { EVENTS } from '@/content/events'
 import { DEV_TOOLS } from '@/content/projects'
 import { actionsFor, ext } from './links'
 import Timeline from './Timeline'
 
 const day = (d: string) => ({ d: String(+d.slice(8, 10)), m: new Date(d + 'T12:00:00Z').toLocaleString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) })
-
-/** Organiser marks, redrawn as simple shapes in the site palette — not the original artwork. */
-function EventLogo({ logo }: { logo: NonNullable<Event['logo']> }) {
-  if (logo === 'codex')
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <g fill="none" strokeLinecap="round" strokeWidth="7">
-          <path d="M10 36 L20 11" stroke="var(--red)" />
-          <path d="M28 11 L39 31" stroke="var(--orange)" />
-          <path d="M15 42 L37 40" stroke="var(--teal)" />
-        </g>
-        <circle cx="24" cy="27" r="3.6" fill="var(--ink)" />
-      </svg>
-    )
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <defs>
-        <linearGradient id="aib-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--teal)" />
-          <stop offset="1" stopColor="var(--red)" />
-        </linearGradient>
-      </defs>
-      <path d="M24 4 L45 42 H3 Z" fill="var(--ink)" />
-      <path d="M24 13 L37.5 37 H10.5 Z" fill="url(#aib-g)" />
-      <path d="M24 24 L30 34.5 H18 Z" fill="var(--paper)" />
-    </svg>
-  )
-}
 
 export default function Experience({ now }: { now: string }) {
   return (
@@ -104,7 +76,7 @@ export default function Experience({ now }: { now: string }) {
               <Tag key={e.date + e.name} className="stk" {...(e.url ? { href: e.url, target: '_blank', rel: 'noopener' } : {})}>
                 {e.logo && (
                   <span className="stk-logo">
-                    <EventLogo logo={e.logo} />
+                    <img src={e.logo} alt="" width={140} height={140} loading="lazy" />
                   </span>
                 )}
                 <span className="stk-kind mono">{e.kind}</span>

@@ -10,7 +10,7 @@ export type Event = {
   role: 'Participant' | 'Speaker' | 'Attendee' | 'Organizer'
   note?: string
   url?: string // must respond — check before adding
-  logo?: 'codex' | 'aibuilders' // organiser mark, redrawn in the site palette (EventLogo)
+  logo?: string // organiser's own logo in /public/events, shown masked on the sticker
 }
 
 export const EVENTS: Event[] = [
@@ -22,7 +22,7 @@ export const EVENTS: Event[] = [
     role: 'Participant',
     note: 'Certificate of participation',
     url: 'https://codex-events.com/events/codex-build-vienna-2026-11-28/0e4159af-7998-4f37-aa66-5ff9eb38d985',
-    logo: 'codex',
+    logo: '/events/codex.png',
   },
   {
     date: '2026-11-26',
@@ -31,6 +31,6 @@ export const EVENTS: Event[] = [
     kind: 'Meetup',
     role: 'Attendee',
     url: 'https://aibuilders.club/',
-    logo: 'aibuilders',
+    logo: '/events/aibuilders.png',
   },
 ]
