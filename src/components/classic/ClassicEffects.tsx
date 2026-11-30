@@ -23,6 +23,17 @@ export default function ClassicEffects() {
       cleanups.push(() => io.disconnect())
     }
 
+    // footer stripes sit at the very bottom, past the reveal margin: own observer
+    const fs = document.querySelector('.foot-stripes')
+    if (fs) {
+      if (reduce || !('IntersectionObserver' in window)) fs.classList.add('in')
+      else {
+        const fo = new IntersectionObserver((es) => { if (es[0].isIntersecting) { fs.classList.add('in'); fo.disconnect() } }, { threshold: 0.5 })
+        fo.observe(fs)
+        cleanups.push(() => fo.disconnect())
+      }
+    }
+
     // scrollspy: sidebar + running head
     const links = new Map<string, HTMLAnchorElement>()
     document.querySelectorAll<HTMLAnchorElement>('.nav a').forEach((a) => links.set(a.hash.slice(1), a))

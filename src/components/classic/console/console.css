@@ -14,7 +14,7 @@
 .term-bar::before { content:""; position:absolute; left:50%; top:6px; width:44px; height:4px; margin-left:-22px; border-radius:2px; background:rgba(26,26,26,.25); }
 .term.full .term-bar::before { display:none; }
 .term-plate { display:inline-flex; align-items:center; gap:10px; background:#1A1A1A; color:#F2EFE9; padding:7px 12px; border-radius:6px; font-weight:700; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
-.term-plate i { width:28px; height:10px; background:linear-gradient(180deg, #D7452E 0 25%, #F07C28 0 50%, #F2B33D 0 75%, #2E6F73 0); border-radius:2px; }
+.term-plate i { width:13px; height:13px; background:radial-gradient(circle at 0 100%, transparent 3px, #2E6F73 0 5px, #F2B33D 0 7.5px, #F07C28 0 10px, #D7452E 0 12.5px, transparent 0); } /* the swoosh bend, not a flag */
 .term-hint { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#57534C; }
 .term-x { display:inline-flex; align-items:center; gap:8px; background:#F7F5F0; border:2px solid #1A1A1A; border-radius:999px; padding:8px 14px; box-shadow:0 3px 0 #1A1A1A;
   font:700 11px/1 var(--f-mono), monospace; letter-spacing:.08em; text-transform:uppercase; color:#1A1A1A; cursor:pointer; }

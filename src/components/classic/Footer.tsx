@@ -40,7 +40,7 @@ export default function Footer() {
                 <span>{handle}</span>
                 <span aria-hidden="true">{arrow}</span>
               </a>
-              {label === 'Email' && <CopyButton text={CONTACTS.email} className="chip chan-copy" />}
+              {label === 'Email' && <CopyButton text={CONTACTS.email} label="Copy email" done="Email copied" className="chan-copy" icon />}
             </li>
           ))}
         </ul>
@@ -50,8 +50,6 @@ export default function Footer() {
         <i />
         <i />
         <i />
-        {/* the stripes run off into an ASCII fluid (made with ascii-ink.vercel.app) — hover to stir it */}
-        <iframe className="foot-ink" src="/ink/footer.html" title="" tabIndex={-1} loading="lazy" />
       </div>
       <div className="foot-bar mono">
         <span>© {new Date().getFullYear()} {PROFILE.name} · Vienna</span>

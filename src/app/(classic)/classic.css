@@ -654,8 +654,9 @@ html.js .tl-detail { display:none; } html.js .tl-detail.on { display:block; anim
 .chip.ok, .btn.ok { background:var(--teal); color:var(--paper); border-color:var(--teal); }
 .chan li.has-copy { display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px; border-bottom:1.5px solid #3E3C37; }
 .chan li.has-copy a { border-bottom:0; }
-.chan-copy { border-color:#5A5750; color:var(--paper); }
-.chan-copy:hover { background:var(--paper); color:var(--ink); }
+.chan-copy { display:inline-grid; place-items:center; width:34px; height:34px; padding:0; border:1.5px solid #5A5750; border-radius:999px; background:transparent; color:var(--paper); cursor:pointer; transition:background .15s, color .15s, border-color .15s; }
+.chan-copy:hover { background:var(--paper); color:var(--ink); border-color:var(--paper); }
+.chan-copy.ok { background:var(--teal); border-color:var(--teal); color:var(--paper); }
 .foot-bar-r { display:flex; gap:18px; }
 @media (max-width:900px) {
   .chip, .filters button { min-height:40px; padding-left:14px; padding-right:14px; }
@@ -816,9 +817,14 @@ html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(
 .dev-label kbd { font:inherit; padding:0 4px; border:1px solid var(--line); border-radius:3px; background:var(--card); color:var(--ink); }
 @media (prefers-reduced-motion: reduce) { .dev-prompt i { animation:none; } }
 
-/* footer: the four stripes run off into an ASCII fluid band; stir it with the cursor */
-.foot-stripes { position:relative; height:160px; justify-content:center; }
-.foot-stripes i { position:relative; z-index:1; width:46%; pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,#000 70%,transparent); mask-image:linear-gradient(90deg,#000 70%,transparent); }
-.foot-ink { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:var(--ink); }
-@media (prefers-reduced-motion: reduce) { .foot-ink { display:none; } .foot-stripes i { width:100%; -webkit-mask-image:none; mask-image:none; } }
+/* footer stripes: grow in from the left when reached, then a slow light passes along them now and then */
+.foot-stripes i { position:relative; overflow:hidden; }
+.foot-stripes i::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.38) 50%, transparent); width:22%; transform:translateX(-120%); }
+html.js .foot-stripes i { transform:scaleX(0); }
+html.js .foot-stripes.in i { transform:scaleX(1); transition:transform 1.4s cubic-bezier(.65,0,.15,1); }
+.foot-stripes.in i:nth-child(2) { transition-delay:.08s; } .foot-stripes.in i:nth-child(3) { transition-delay:.16s; } .foot-stripes.in i:nth-child(4) { transition-delay:.24s; }
+.foot-stripes.in i::after { animation:stripe-sheen 7s cubic-bezier(.45,0,.2,1) 1.8s infinite; }
+.foot-stripes.in i:nth-child(2)::after { animation-delay:1.95s; } .foot-stripes.in i:nth-child(3)::after { animation-delay:2.1s; } .foot-stripes.in i:nth-child(4)::after { animation-delay:2.25s; }
+@keyframes stripe-sheen { 0% { transform:translateX(-120%); } 40%, 100% { transform:translateX(560%); } }
+@media (prefers-reduced-motion: reduce) { html.js .foot-stripes i { transform:none; } .foot-stripes i::after { display:none; } }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
