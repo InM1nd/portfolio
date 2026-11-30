@@ -3,12 +3,12 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Projects',
   description: 'Selected work — production sites, products and developer tooling.',
-  alternates: { canonical: '/projects' },
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'Projects — Oleksandr Zabolotnyi',
     description: 'Selected work — production sites, products and developer tooling.',
     images: ['/og.png'],
-    url: '/projects',
+    url: '/',
   },
 }
 

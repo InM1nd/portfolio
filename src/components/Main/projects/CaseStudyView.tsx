@@ -3,6 +3,7 @@ import { glow, glowStrong } from '@/components/pipboy/PipBoyShell'
 import { caseNav, type CaseLine, type CaseStudy } from '@/lib/case-studies'
 import CaseCopyScroll from './CaseCopyScroll'
 import CaseFigure from './CaseFigure'
+import { t } from '@/lib/terminal'
 
 const Lead = ({ line }: { line: CaseLine }) => {
   const rest = line.text.startsWith(line.emphasis) ? line.text.slice(line.emphasis.length) : ''
@@ -21,18 +22,18 @@ const CaseNav = ({ study }: { study: CaseStudy }) => {
 
   return (
     <nav className="flex items-baseline justify-between gap-3 font-mono text-[12px] uppercase tracking-[0.12em]">
-      <TransitionLink href="/projects" className="shrink-0 text-terminal-text/70 hover:text-terminal-green">
+      <TransitionLink href={t('/projects')} className="shrink-0 text-terminal-text/70 hover:text-terminal-green">
         ◂ All work
       </TransitionLink>
       <div className="flex min-w-0 items-baseline justify-end gap-3">
-        <TransitionLink href={`/projects/${prev.slug}`} className="min-w-0 truncate">
+        <TransitionLink href={t(`/projects/${prev.slug}`)} className="min-w-0 truncate">
           ◂ {prev.name}
         </TransitionLink>
         <span className="shrink-0 whitespace-nowrap" aria-label={`${index + 1} of ${total}`}>
           <span className="text-terminal-green">{n}</span>
           <span className="text-terminal-text/60"> / {of}</span>
         </span>
-        <TransitionLink href={`/projects/${next.slug}`} className="min-w-0 truncate">
+        <TransitionLink href={t(`/projects/${next.slug}`)} className="min-w-0 truncate">
           {next.name} ▸
         </TransitionLink>
       </div>

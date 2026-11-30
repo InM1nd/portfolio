@@ -1,15 +1,5 @@
 import type { Metadata } from "next";
-import { Share_Tech_Mono } from "next/font/google";
-import "./globals.css";
-import ClientPageTransition from "@/components/ClientPageTransition";
-import PipBoyShell from "@/components/pipboy/PipBoyShell";
 import SiteAnalytics from "@/components/SiteAnalytics";
-
-const shareTechMono = Share_Tech_Mono({ 
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-mono",
-});
 
 const SITE_URL = "https://inm1nd.vercel.app";
 const DESCRIPTION =
@@ -58,25 +48,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Bare on purpose: the classic site and /terminal bring their own fonts, CSS and chrome.
   return (
     <html lang="en">
       <head>
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
       </head>
-      <body className={shareTechMono.variable} suppressHydrationWarning>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-1/2 focus:top-2 focus:z-[999] focus:-translate-x-1/2 focus:bg-terminal-green focus:px-6 focus:py-3 focus:font-mono focus:font-bold focus:text-black"
-        >
-          Skip to main content
-        </a>
-        <ClientPageTransition>
-          <PipBoyShell>{children}</PipBoyShell>
-        </ClientPageTransition>
+      <body suppressHydrationWarning>
+        {children}
         <SiteAnalytics />
       </body>
     </html>
