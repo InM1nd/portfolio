@@ -95,7 +95,7 @@ export default async function handler(req: Req, res: Res) {
 
   try {
     await nodemailer.createTransport({ service: 'gmail', auth: { user, pass } }).sendMail({
-      from: `"Portfolio JD scanner" <${user}>`,
+      from: `"${email.replace(/"/g, "")} via JD scanner" <${user}>`, // Gmail forces the address; the name shows who wrote
       to: process.env.MAIL_TO || user,
       replyTo: email,
       subject: `[JD scan] ${company} — ${line(r.title)}`.slice(0, 160),
