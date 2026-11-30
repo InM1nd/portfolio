@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import SiteAnalytics from "@/components/SiteAnalytics";
 
 const SITE_URL = "https://inm1nd.vercel.app";
@@ -42,6 +42,20 @@ export const metadata: Metadata = {
     images: ["/og-classic.png"],
   },
   robots: { index: true, follow: true },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
+  appleWebApp: { title: "Zabolotnyi" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#EAE6DF",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -52,9 +66,6 @@ export default function RootLayout({
   // Bare on purpose: the classic site and /terminal bring their own fonts, CSS and chrome.
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" type="image/png" href="/favicon.png" />
-      </head>
       <body suppressHydrationWarning>
         {children}
         <SiteAnalytics />

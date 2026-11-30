@@ -2,6 +2,7 @@ import { bySlug } from '@/content/projects'
 import { PROFILE } from '@/content/profile'
 import { caseNav, type CaseImage, type CaseStudy as Study } from '@/lib/case-studies'
 import { actionsFor, ext, statusTab } from './links'
+import ShareButton from './ShareButton'
 
 const Blinds = () => (
   <span className="blinds" aria-hidden="true">
@@ -99,6 +100,7 @@ export default function CaseStudy({ study }: { study: Study }) {
                 <span>All case studies · PDF</span>
                 <span aria-hidden="true">↓</span>
               </a>
+              <ShareButton title={`${name}: ${study.title} — Oleksandr Zabolotnyi`} />
             </div>
           </aside>
         </div>

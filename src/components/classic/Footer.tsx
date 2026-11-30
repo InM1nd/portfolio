@@ -1,4 +1,5 @@
 import { CONTACTS, PROFILE } from '@/content/profile'
+import CopyButton from './CopyButton'
 
 export default function Footer() {
   const rows = [
@@ -33,12 +34,13 @@ export default function Footer() {
         </div>
         <ul className="chan">
           {rows.map(([label, handle, href, arrow]) => (
-            <li key={label}>
+            <li key={label} className={label === 'Email' ? 'has-copy' : undefined}>
               <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
                 <span className="mono muted">{label}</span>
                 <span>{handle}</span>
                 <span aria-hidden="true">{arrow}</span>
               </a>
+              {label === 'Email' && <CopyButton text={CONTACTS.email} className="chip chan-copy" />}
             </li>
           ))}
         </ul>
@@ -51,9 +53,14 @@ export default function Footer() {
       </div>
       <div className="foot-bar mono">
         <span>© {new Date().getFullYear()} {PROFILE.name} · Vienna</span>
-        <button type="button" className="foot-jd" data-term>
-          Field console ~
-        </button>
+        <span className="foot-bar-r">
+          <button type="button" className="foot-jd" data-term>
+            Field console ~
+          </button>
+          <a className="foot-jd" href="#main-content">
+            Back to top ↑
+          </a>
+        </span>
       </div>
     </footer>
   )

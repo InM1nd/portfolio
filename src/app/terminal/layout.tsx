@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Share_Tech_Mono } from 'next/font/google'
 import '../globals.css'
 import ClientPageTransition from '@/components/ClientPageTransition'
@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   alternates: { canonical: '/' },
 }
+
+export const viewport: Viewport = { themeColor: '#000000', colorScheme: 'dark' }
 
 export default function TerminalLayout({ children }: { children: React.ReactNode }) {
   return (

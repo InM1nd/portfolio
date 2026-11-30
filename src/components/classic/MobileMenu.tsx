@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { CONTACTS, PROFILE } from '@/content/profile'
+import CopyButton from './CopyButton'
 
 const SECTIONS = [
   ['overview', '00', 'Overview'],
@@ -103,6 +104,7 @@ export default function MobileMenu({ home = true }: { home?: boolean }) {
           <a className="btn" href={`mailto:${CONTACTS.email}`} onClick={close}>
             Email me
           </a>
+          <CopyButton text={CONTACTS.email} label="Copy email" className="btn" />
           <button type="button" className="btn" data-term onClick={close}>
             Field console
           </button>
