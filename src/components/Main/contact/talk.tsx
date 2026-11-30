@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { glow, glowStrong } from '@/components/pipboy/PipBoyShell'
+import { CONTACTS } from '@/content/profile'
 
 type ChannelId = 'EMAIL' | 'LINKEDIN' | 'GITHUB' | 'TELEGRAM'
 type CopyState = 'IDLE' | 'COPIED' | 'FAILED'
@@ -23,9 +24,9 @@ const CHANNELS: Channel[] = [
     id: 'EMAIL',
     label: 'EMAIL',
     code: 'MAIL_CHANNEL',
-    handle: 'iamzabolotnyi@gmail.com',
-    url: 'mailto:iamzabolotnyi@gmail.com',
-    copyValue: 'iamzabolotnyi@gmail.com',
+    handle: CONTACTS.email,
+    url: `mailto:${CONTACTS.email}`,
+    copyValue: CONTACTS.email,
     action: 'OPEN MAIL',
     note: 'Direct. Roles, intros, anything that should land in a mailbox.',
     external: false,
@@ -34,9 +35,9 @@ const CHANNELS: Channel[] = [
     id: 'LINKEDIN',
     label: 'LINKEDIN',
     code: 'LINKEDIN_CHANNEL',
-    handle: 'in/oleksandr-zabolotnyi1',
-    url: 'https://www.linkedin.com/in/oleksandr-zabolotnyi1/',
-    copyValue: 'https://www.linkedin.com/in/oleksandr-zabolotnyi1/',
+    handle: `in/${CONTACTS.linkedin.handle}`,
+    url: CONTACTS.linkedin.url,
+    copyValue: CONTACTS.linkedin.url,
     action: 'OPEN PROFILE',
     note: 'Hiring managers and recruiters.',
     external: true,
@@ -45,9 +46,9 @@ const CHANNELS: Channel[] = [
     id: 'GITHUB',
     label: 'GITHUB',
     code: 'GITHUB_CHANNEL',
-    handle: 'github.com/InM1nd',
-    url: 'https://github.com/InM1nd',
-    copyValue: 'https://github.com/InM1nd',
+    handle: `github.com/${CONTACTS.github.handle}`,
+    url: CONTACTS.github.url,
+    copyValue: CONTACTS.github.url,
     action: 'OPEN PROFILE',
     note: 'Public work and commits.',
     external: true,
@@ -56,9 +57,9 @@ const CHANNELS: Channel[] = [
     id: 'TELEGRAM',
     label: 'TELEGRAM',
     code: 'TELEGRAM_CHANNEL',
-    handle: '@InM1nd',
-    url: 'https://t.me/InM1nd',
-    copyValue: 'https://t.me/InM1nd',
+    handle: CONTACTS.telegram.handle,
+    url: CONTACTS.telegram.url,
+    copyValue: CONTACTS.telegram.url,
     action: 'OPEN CHAT',
     note: 'Quick messages. Not the hiring path.',
     external: true,

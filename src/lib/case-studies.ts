@@ -94,7 +94,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     kicker: 'marswalk media · Frontend Developer & Designer · Sep 2025 – now',
     lead:
       'One of two developers at a 50-person Vienna agency. Rebuilt the website from Webflow on Next.js and Sanity, in German and English: bold type, video everywhere, an interactive 3D footer, and case pages the team fills in themselves.',
-    live: 'https://www.marswalk.media/',
+    live: 'https://marswalk.media/',
     stack: ['Next.js App Router', 'Sanity', 'TypeScript', 'Vercel', 'Playwright', 'GitHub Actions'],
     decisions: [
       {

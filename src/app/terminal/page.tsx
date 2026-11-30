@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react'
 import TransitionLink from '@/components/TransitionLink'
 import { useTransition } from '@/components/TransitionContext'
 import { glow, glowStrong } from '@/components/pipboy/PipBoyShell'
+import { t } from '@/lib/terminal'
 
 const fullText = 'OLEKSANDR ZABOLOTNYI'
-const subtitle = 'FRONTEND / PRODUCT ENGINEER — VIENNA'
+const subtitle = 'FULL-STACK PRODUCT ENGINEER — VIENNA'
 
 export default function Home() {
   const { isBootComplete } = useTransition()
@@ -56,15 +57,16 @@ export default function Home() {
             {subtitle}
           </p>
           <p className="max-w-2xl font-mono text-xs leading-relaxed text-terminal-text/80 sm:text-sm" style={glow}>
-            Shipping React and Next.js since 2021. Bilingual production sites, client portals,
-            and products I designed and shipped. I own the UX and the build.
+            Shipping React and Next.js since 2021, and Android apps with Expo. Bilingual
+            production sites, client portals, and products I designed and shipped. I own the UX
+            and the build.
           </p>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-terminal-text/60">
             Marswalk Media · OBRIO · Quizzley
           </p>
           <div className="flex flex-wrap gap-2">
             <TransitionLink
-              href="/projects"
+              href={t('/projects')}
               className="terminal-button inline-flex border border-terminal-green bg-terminal-green px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-black transition-colors hover:bg-terminal-green/80"
             >
               [▸] OPEN WORK
@@ -84,7 +86,7 @@ export default function Home() {
               CASE STUDIES (PDF)
             </a>
             <TransitionLink
-              href="/contact"
+              href={t('/contact')}
               className="terminal-button inline-flex border border-terminal-green/45 bg-transparent px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-terminal-green hover:bg-terminal-green hover:text-black"
             >
               GET IN TOUCH

@@ -3,6 +3,8 @@
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import TransitionLink from '@/components/TransitionLink'
+import { CONTACTS } from '@/content/profile'
+import { t } from '@/lib/terminal'
 
 const FaultyTerminal = dynamic(() => import('@/components/FaultyTerminal'), { ssr: false })
 
@@ -11,10 +13,10 @@ export const glow = { textShadow: '0 0 6px rgba(54,166,137,0.45)' }
 export const glowStrong = { textShadow: '0 0 10px rgba(54,166,137,0.7)' }
 
 const TABS = [
-  { href: '/projects', label: 'WORK' },
-  { href: '/about', label: 'PROFILE' },
-  { href: '/applications', label: 'LAB' },
-  { href: '/contact', label: 'CONTACT' },
+  { href: t('/projects'), label: 'WORK' },
+  { href: t('/about'), label: 'PROFILE' },
+  { href: t('/applications'), label: 'LAB' },
+  { href: t('/contact'), label: 'CONTACT' },
 ]
 
 const CornerTicks = () => (
@@ -64,7 +66,7 @@ const StatusBar = () => (
       <span className="text-terminal-text/70">SINCE 2021</span>
     </div>
     <a
-      href="mailto:iamzabolotnyi@gmail.com"
+      href={`mailto:${CONTACTS.email}`}
       className="ml-auto flex items-center gap-1.5 text-terminal-online transition-opacity hover:opacity-80"
       style={{ textShadow: '0 0 6px rgba(74,246,38,.5)' }}
     >

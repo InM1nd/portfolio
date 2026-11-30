@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { TransitionProvider, useTransition } from './TransitionContext'
+import { TERMINAL } from '@/lib/terminal'
 
 const BootSequence = dynamic(() => import('@/components/BootSequence'), { ssr: false })
 
@@ -12,7 +13,9 @@ const PageTransitionInner = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname()
   const { completeBoot, isTransitioning, endTransition } = useTransition()
   // true from the first frame on "/" so the overlay never arrives after the content paints
-  const [showBoot, setShowBoot] = useState(pathname === '/')
+  // the boot plays on the terminal's front page only
+  const isFront = (p: string | null) => (p ?? '').replace(/\/$/, '') === TERMINAL
+  const [showBoot, setShowBoot] = useState(isFront(pathname))
   const wasTransitioningRef = useRef(false)
   const prevPathnameRef = useRef(pathname)
 
@@ -20,7 +23,7 @@ const PageTransitionInner = ({ children }: { children: React.ReactNode }) => {
   // so the markup stays in the prerendered HTML.
   useEffect(() => {
     if (
-      pathname !== '/' ||
+      !isFront(pathname) ||
       sessionStorage.getItem('hasSeenBoot') === 'true' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {

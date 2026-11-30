@@ -2,8 +2,30 @@ export type ProjectStatus = 'LIVE' | 'DEMO' | 'NDA' | 'PRIVATE' | 'FORK' | 'ARCH
 
 export type ProjectGroup = 'CASE STUDIES' | 'PRODUCTS' | 'DEV TOOLS'
 
+/** Single source of truth for project content — read by both the classic site and /terminal. */
 export type Project = {
   id: string
+  /** Stable key used by the classic site, the console and the JD scanner. */
+  slug: string
+  /** Display name in normal case (the terminal shows `name` in caps). */
+  title: string
+  /** Classic site: web or mobile filter; dev tools are listed separately. */
+  kind: 'web' | 'mobile' | 'tool'
+  /** Classic site: position in "Selected work" (1–4). Others go to "More work". */
+  featured?: number
+  /** Classic site copy for a featured project: the long entry with its control card. */
+  classic?: {
+    kicker: string
+    summary: string
+    note?: [string, string]
+    image?: string
+    caption: string
+    statusLine: string
+    spec: string
+    tiles: [string, string][]
+  }
+  /** Classic site copy for a "More work" card. */
+  card?: { meta: string; blurb: string }
   code: string
   name: string
   group: ProjectGroup
@@ -32,6 +54,20 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     id: '01',
+    slug: 'fitloyalty',
+    title: 'FitLoyalty',
+    kind: 'web',
+    featured: 3,
+    classic: {
+      kicker: 'Own product · 2026',
+      summary:
+        'White-label retention platform for independent DACH fitness studios: it turns attendance data into a daily retention briefing for the owner.',
+      note: ['Note', 'Working demo — all data is simulated.'],
+      caption: 'Owner dashboard',
+      statusLine: 'Demo · simulated data',
+      spec: 'FL-26',
+      tiles: [['Role', 'Solo'], ['Year', '2026'], ['Stack', 'Next.js 16 · Recharts'], ['Languages', 'EN / DE']],
+    },
     code: 'FITLOYALTY_OS',
     name: 'FITLOYALTY',
     group: 'CASE STUDIES',
@@ -58,6 +94,19 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '02',
+    slug: 'marswalk',
+    title: 'Marswalk Media',
+    kind: 'web',
+    featured: 1,
+    classic: {
+      kicker: 'Agency · Sep 2025 — present',
+      summary:
+        "Rebuilt a 50-person Vienna agency's site from Webflow on Next.js 16 and Sanity 5, in German and English. I led the SEO side of the migration — 308 redirects, hreflang, sitemap, JSON-LD and crawler-readable SSR.",
+      caption: 'marswalk.media',
+      statusLine: 'In production',
+      spec: 'MW-25',
+      tiles: [['Role', '1 of 2 devs'], ['Since', 'Sep 2025'], ['Stack', 'Next.js 16 · Sanity 5'], ['Quality', '~300 CI tests']],
+    },
     code: 'MARSWALK_MEDIA',
     name: 'MARSWALK',
     group: 'CASE STUDIES',
@@ -75,11 +124,15 @@ export const PROJECTS: Project[] = [
     status: 'LIVE',
     accent: '#F4F4F4',
     image: '/case-studies/marswalk/01-mockup.webp',
-    links: [{ label: 'OPEN', url: 'https://www.marswalk.media/' }],
+    links: [{ label: 'OPEN', url: 'https://marswalk.media/' }],
     caseSlug: 'marswalk',
   },
   {
     id: '03',
+    slug: 'piplet',
+    title: 'Piplet',
+    kind: 'web',
+    card: { meta: '2026 · design + frontend', blurb: 'One brief becomes 5–10 ad variants across AI video providers, tracked until ready.' },
     code: 'PIPLET_ADS',
     name: 'PIPLET',
     group: 'CASE STUDIES',
@@ -102,6 +155,20 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '04',
+    slug: 'obrio',
+    title: 'OBRIO',
+    kind: 'web',
+    featured: 4,
+    classic: {
+      kicker: 'Contract · 2025',
+      summary: 'Internal org-structure dashboard used by 300+ employees, behind Google sign-in restricted to the company domain.',
+      note: ['NDA', 'Internal tool — no public link.'],
+      image: '/case-studies/obrio/02-org.webp',
+      caption: 'Org view',
+      statusLine: 'NDA · internal',
+      spec: 'OB-25',
+      tiles: [['Role', 'Contract'], ['Year', '2025'], ['Users', '300+ employees'], ['Auth', 'Google SSO']],
+    },
     code: 'OBRIO_NAV',
     name: 'OBRIO',
     group: 'CASE STUDIES',
@@ -127,7 +194,141 @@ export const PROJECTS: Project[] = [
     caseSlug: 'obrio',
   },
   {
+    id: '20',
+    slug: 'jobber',
+    title: 'Jobber',
+    kind: 'web',
+    featured: 2,
+    classic: {
+      kicker: 'Own product',
+      summary:
+        "A job-search assistant and tracker I built for my own search. I'm the product owner — specs and key decisions. AI coding agents write most of the code under my review, and my agents use its API.",
+      caption: 'jobber-check.vercel.app',
+      statusLine: 'Live',
+      spec: 'JB-26',
+      tiles: [['Role', 'Product owner'], ['Type', 'Own product'], ['Build', 'AI agents, my review'], ['API', 'Used by my agents']],
+    },
+    code: 'JOBBER_TRACK',
+    name: 'JOBBER',
+    group: 'PRODUCTS',
+    tagline: 'Job-search assistant and tracker',
+    year: '2026',
+    role: 'Product owner — specs and key decisions',
+    outcome:
+      'A job-search assistant and tracker built for my own search. I write the specs and make the key decisions; AI coding agents write most of the code under my review.',
+    highlights: [
+      'I own the product: specs, priorities and every key decision',
+      'AI coding agents write most of the code; I review it',
+      'Exposes an API that my own AI agents use',
+    ],
+    stack: ['Next.js', 'TypeScript', 'API for agents'],
+    status: 'LIVE',
+    accent: '#F07C28',
+    schematic: ` spec ──▶ AI coding agents ──▶ my review
+                                   │
+                                   ▼
+   my agents ──── API ────▶  job tracker`,
+    links: [{ label: 'OPEN', url: 'https://jobber-check.vercel.app/' }],
+  },
+  {
+    id: '17',
+    slug: 'buzzle',
+    title: 'Buzzle',
+    kind: 'mobile',
+    card: { meta: '2026 · Expo', blurb: 'Android app and Telegram Mini App. No account, no ads, nothing to buy.' },
+    code: 'BUZZLE_HIVE',
+    name: 'BUZZLE',
+    group: 'PRODUCTS',
+    tagline: 'Cozy hive idle game and daily puzzle',
+    year: '2026',
+    role: 'Solo — product, design, build',
+    outcome:
+      'Android app and Telegram Mini App. The hive makes honey while it is closed; a daily honeycomb puzzle earns more. No account, no ads, nothing to buy. English, Ukrainian and Russian.',
+    highlights: [
+      'Play in the browser, in Telegram, or from the Android APK (v1.6.0)',
+      'Offline hive progress, a flower garden, and a daily hex puzzle with a shared seed',
+      'Progress stays on the device, or in Telegram CloudStorage inside Telegram',
+    ],
+    stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'Telegram Mini App'],
+    status: 'LIVE',
+    accent: '#FFB51F',
+    image: '/projects/buzzle.jpg',
+    links: [
+      { label: 'OPEN', url: 'https://inm1nd.github.io/buzzle/' },
+      { label: 'REPO', url: 'https://github.com/InM1nd/buzzle' },
+    ],
+  },
+  {
+    id: '18',
+    slug: 'karten',
+    title: 'Karten',
+    kind: 'mobile',
+    card: { meta: '2026 · Expo', blurb: 'Spaced repetition: 390 words in 11 topics, 42 with the Austrian variant.' },
+    code: 'KARTEN_DECK',
+    name: 'KARTEN',
+    group: 'PRODUCTS',
+    tagline: 'German cards, including Austrian words',
+    year: '2026',
+    role: 'Solo — product, design, build',
+    outcome:
+      'Android vocabulary app. A spaced-repetition deck of 390 words in 11 topics, 42 of them with the Austrian variant. Interface in Russian, English and Ukrainian; the card meanings stay Russian.',
+    highlights: [
+      'Daily queue from an SM-2-style scheduler, with streaks and swipe grading',
+      'der / die / das game, a speed round, and a typing drill',
+      'Own cards, a home-screen word widget, reminders, and in-app APK updates (v1.4.0)',
+    ],
+    stack: ['Expo SDK 57', 'React Native', 'TypeScript'],
+    status: 'LIVE',
+    accent: '#FF6B00',
+    schematic: ` deck ──▶ daily queue ──▶ swipe grade
+ 390 words · 11 topics
+ 42 austrian variants
+      │
+      ├── article game
+      ├── speed round
+      └── typing drill`,
+    links: [{ label: 'REPO', url: 'https://github.com/InM1nd/karten' }],
+  },
+  {
+    id: '19',
+    slug: 'polka',
+    title: 'Polka',
+    kind: 'mobile',
+    card: { meta: '2026 · Expo', blurb: 'Share a post from any app; it lands on a board with preview and tags. Data stays on the phone.' },
+    code: 'POLKA_SHELF',
+    name: 'POLKA',
+    group: 'PRODUCTS',
+    tagline: 'Pinbox — a shelf for saved posts',
+    year: '2026',
+    role: 'Solo — product, design, build',
+    outcome:
+      'Android organizer. Share a post from another app and it lands on a board with a preview, a short description and tags. Everything stays in SQLite on the phone. The build is private: the Gemini key is baked into the APK.',
+    highlights: [
+      'Share sheet for Instagram, TikTok, YouTube, X, Reddit, or any link',
+      'Preview from oEmbed, Open Graph or JSON-LD; Gemini files it onto a board',
+      'Boards, search, swipe to delete with undo, and a JSON backup',
+      'If a post is not public, an optional Instagram sign-in stays on the phone and can still read it',
+    ],
+    stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'SQLite', 'Gemini'],
+    status: 'PRIVATE',
+    accent: '#EF4444',
+    schematic: ` share sheet ──▶ preview
+ instagram · tiktok · youtube
+ x · reddit · any link
+        │
+        ▼
+ gemini: caption · tags · board
+        │
+        ▼
+ sqlite on the phone`,
+    links: [],
+  },
+  {
     id: '07',
+    slug: 'quizzley',
+    title: 'Quizzley',
+    kind: 'web',
+    card: { meta: '2025 · solo', blurb: 'Used by 300+ users. Offline now — the source is on GitHub.' },
     code: 'QUIZZLEY_AI',
     name: 'QUIZZLEY',
     group: 'PRODUCTS',
@@ -148,6 +349,10 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '05',
+    slug: 'appscanner',
+    title: 'AppScanner',
+    kind: 'web',
+    card: { meta: '2025 · solo full stack', blurb: 'Aggregates 6 listing sources, dedupes, compares up to 4 flats, scores commute.' },
     code: 'APPSCANNER_PROP',
     name: 'APPSCANNER',
     group: 'CASE STUDIES',
@@ -170,11 +375,15 @@ export const PROJECTS: Project[] = [
  sources ─────▶│ provenance   │──▶│ score           │──▶ Telegram
  scraper       │ change log   │   │ completeness    │    deduped
                └──────────────┘   └─────────────────┘`,
-    links: [{ label: 'REPO', url: 'https://github.com/InM1nd/AppScanner' }],
+    links: [],
     caseSlug: 'appscanner',
   },
   {
     id: '06',
+    slug: 'tripweave',
+    title: 'TripWeave',
+    kind: 'web',
+    card: { meta: '2026 · solo', blurb: 'Shared itinerary, budget, documents and maps, with AI place suggestions. PWA.' },
     code: 'TRIPWEAVE_PLAN',
     name: 'TRIPWEAVE',
     group: 'CASE STUDIES',
@@ -210,6 +419,9 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '08',
+    slug: 'codebase-memory-plus',
+    title: 'Codebase Memory Plus',
+    kind: 'tool',
     code: 'CODEBASE_MEM',
     name: 'CODEBASE-MEMORY-PLUS',
     group: 'DEV TOOLS',
@@ -234,6 +446,9 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '09',
+    slug: 't3-code',
+    title: 'T3 Code',
+    kind: 'tool',
     code: 'T3CODE_FORK',
     name: 'T3 CODE FORK',
     group: 'DEV TOOLS',
@@ -259,6 +474,9 @@ pingdotgg/t3code ─fork──▶│ Board ◀──▶ MCP   files         │
   },
   {
     id: '10',
+    slug: 'cyclop',
+    title: 'Cyclop Enhanced',
+    kind: 'tool',
     code: 'CYCLOP_NOTCH',
     name: 'CYCLOP ENHANCED',
     group: 'DEV TOOLS',
@@ -325,3 +543,12 @@ export const ARCHIVE: {
     year: 'JAN 2024 — DEC 2024',
   },
 ]
+
+/** Classic site helpers. */
+export const FEATURED = PROJECTS.filter((p) => p.featured).sort((a, b) => a.featured! - b.featured!)
+const MORE_ORDER = ['piplet', 'tripweave', 'appscanner', 'quizzley', 'buzzle', 'karten', 'polka']
+export const MORE_WORK = PROJECTS.filter((p) => !p.featured && p.kind !== 'tool').sort(
+  (a, b) => MORE_ORDER.indexOf(a.slug) - MORE_ORDER.indexOf(b.slug),
+)
+export const DEV_TOOLS = PROJECTS.filter((p) => p.kind === 'tool')
+export const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug)

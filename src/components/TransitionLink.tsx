@@ -4,6 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import { useTransition } from './TransitionContext'
+import { withUtm } from './SiteAnalytics'
 
 interface TransitionLinkProps extends React.ComponentProps<typeof Link> {
   children: React.ReactNode
@@ -43,7 +44,7 @@ const TransitionLink = ({ children, href, onClick, ...props }: TransitionLinkPro
     await startTransition()
 
     // 2. Navigate
-    router.push(href)
+    router.push(withUtm(href))
   }
 
   return (
