@@ -69,8 +69,13 @@ export function decodeResult(s: string): ScanResult | null {
 }
 
 /* ───── junk filter: shared by the send button (client) and api/report (server, authoritative) */
+const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+// two sentences of the built-in example: whichever survives editing gives the demo away
+const DEMO = ['we build a b2b saas dashboard', 'nice to have graphql aws docker']
+
 export function junkReason(txt: string): string | null {
   const t = txt.trim()
+  if (/example jd \(made up/i.test(t) || DEMO.some((d) => squash(t).includes(d))) return 'this is the demo job description — paste a real one to send it.'
   const words = t.split(/\s+/).filter(Boolean)
   if (t.length > 20000) return 'that is longer than any job description — trim it to the role itself.'
   if (words.length < 60) return 'paste the full job description (at least ~60 words) to send it.'
