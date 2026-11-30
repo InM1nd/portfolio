@@ -1,0 +1,34 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { EXAMPLE } from './scan'
+
+export default function ScanPanel({ onRun }: { onRun: (text: string) => void }) {
+  const ta = useRef<HTMLTextAreaElement>(null)
+  const [busy, setBusy] = useState(false)
+  const [warn, setWarn] = useState(false)
+  useEffect(() => { ta.current?.focus() }, [])
+  const run = () => {
+    const v = ta.current?.value.trim() ?? ''
+    if (v.length < 40) return setWarn(true)
+    setWarn(false); setBusy(true); onRun(v)
+  }
+  return (
+    <div className="scan">
+      <div className="scan-hd">
+        <b>JD scanner</b>
+        <span>runs in your browser · nothing is sent anywhere</span>
+      </div>
+      <textarea ref={ta} className="scan-ta" placeholder="Paste a job description here…" aria-label="Job description" disabled={busy} />
+      <div className="scan-row">
+        <button type="button" className="t-btn go" onClick={run} disabled={busy}>
+          Run scan ▸
+        </button>
+        <button type="button" className="t-btn" disabled={busy} onClick={() => { if (ta.current) { ta.current.value = EXAMPLE; ta.current.focus() } }}>
+          Use an example
+        </button>
+        {warn && <span className="warn" style={{ alignSelf: 'center' }}>paste a bit more of the job description first.</span>}
+      </div>
+    </div>
+  )
+}
