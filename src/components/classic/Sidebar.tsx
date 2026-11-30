@@ -1,4 +1,5 @@
 import { CONTACTS, PROFILE } from '@/content/profile'
+import MobileMenu from './MobileMenu'
 
 const NAV = [
   ['overview', '00', 'Overview', 'p.1'],
@@ -14,12 +15,13 @@ export default function Sidebar({ home = true }: { home?: boolean }) {
     <aside className="side">
       <a className="brand" href={home ? '#overview' : '/'}>
         <b className="wide">
-          Oleksandr
+          Oleksandr{' '}
           <br />
           Zabolotnyi
         </b>
         <span className="mono muted">{PROFILE.role}</span>
       </a>
+      <MobileMenu home={home} />
 
       <nav aria-label="Sections">
         <ol className="nav mono">
