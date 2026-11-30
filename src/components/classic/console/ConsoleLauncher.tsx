@@ -1,5 +1,6 @@
 'use client'
 
+import { hit } from '@/lib/track'
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import type { Intent } from './FieldConsole'
@@ -20,7 +21,7 @@ export default function ConsoleLauncher() {
     }
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement).tagName
-      if ((e.key === '`' || e.key === '~') && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); setFirst('home') }
+      if ((e.key === '`' || e.key === '~') && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); hit('console/open-key'); setFirst('home') }
     }
     document.addEventListener('click', onClick)
     document.addEventListener('keydown', onKey)

@@ -65,28 +65,30 @@ export default function Sidebar({ home = true }: { home?: boolean }) {
             <span>↗</span>
           </span>
           <span className="qr-body">
-            <img src="/qr-linkedin.svg" alt="QR code to my LinkedIn profile" width={132} height={132} />
-            <span className="mono muted">Scan with your phone · or click</span>
+            <span className="qr-frame">
+              <img src="/qr-linkedin.svg" alt="QR code to my LinkedIn profile" width={132} height={132} />
+              <i className="qr-laser" aria-hidden="true" />
+            </span>
+            <span className="qr-txt">
+              <span className="qr-k mono">Scan · or tap</span>
+              <b className="wide">Say hi</b>
+              <span className="qr-h mono">in/{CONTACTS.linkedin.handle}</span>
+            </span>
           </span>
         </a>
       </div>
 
-      <button className="device" type="button" data-term>
+      <button className="device" type="button" data-term data-track="console">
         <span className="dev-screen" aria-hidden="true">
-          <span className="dev-scroll mono">
-            {['> boot oz-21', '> load portfolio', '> 4 units online', '> open to roles', '> type help_'].concat(
-              ['> boot oz-21', '> load portfolio', '> 4 units online', '> open to roles', '> type help_'],
-            ).map((l, i) => (
-              <span key={i}>
-                {l}
-                <br />
-              </span>
-            ))}
+          <span className="dev-prompt mono">
+            &gt;<i />
           </span>
         </span>
         <span className="dev-label mono">
           <b>Field console</b>
-          <span className="muted">Open ~</span>
+          <span className="muted">
+            JD scanner · press <kbd>~</kbd>
+          </span>
         </span>
       </button>
     </aside>

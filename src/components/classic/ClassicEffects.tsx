@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { hit, slug } from '@/lib/track'
 
 /**
  * Progressive enhancement only — every piece of content is already in the HTML.
@@ -22,6 +23,29 @@ export default function ClassicEffects() {
       rv.forEach((el) => io.observe(el))
       cleanups.push(() => io.disconnect())
     }
+
+    // footer stripes sit at the very bottom, past the reveal margin: own observer
+    const fs = document.querySelector('.foot-stripes')
+    if (fs) {
+      if (reduce || !('IntersectionObserver' in window)) fs.classList.add('in')
+      else {
+        const fo = new IntersectionObserver((es) => { if (es[0].isIntersecting) { fs.classList.add('in'); fo.disconnect() } }, { threshold: 0.5 })
+        fo.observe(fs)
+        cleanups.push(() => fo.disconnect())
+      }
+    }
+
+    // click analytics: every link/button click → /e/<page>/<area>/<label> (see lib/track)
+    const onTrack = (e: MouseEvent) => {
+      const el = (e.target as Element).closest<HTMLElement>('a, button, [data-track]')
+      if (!el) return
+      const page = location.pathname.startsWith('/projects/') ? `case-${location.pathname.split('/')[2]}` : 'home'
+      const area = el.closest('.term') ? 'console' : el.closest('aside') ? 'sidebar' : el.closest('footer') ? 'footer'
+        : el.closest('.mnav') ? 'menu' : el.closest('section[id]')?.id ?? 'page'
+      hit(`${page}/${area}/${slug(el.dataset.track ?? el.getAttribute('aria-label') ?? el.textContent ?? '')}`)
+    }
+    document.addEventListener('click', onTrack, { capture: true })
+    cleanups.push(() => document.removeEventListener('click', onTrack, { capture: true }))
 
     // scrollspy: sidebar + running head
     const links = new Map<string, HTMLAnchorElement>()
@@ -52,6 +76,27 @@ export default function ClassicEffects() {
     tick()
     const iv = setInterval(tick, 20000)
     cleanups.push(() => clearInterval(iv))
+
+    // intro: a tap or key skips it; it ends itself anyway
+    const root = document.documentElement
+    if (root.classList.contains('intro-on')) {
+      const done = () => root.classList.add('intro-done')
+      const t = setTimeout(done, 1900)
+      addEventListener('pointerdown', done, { once: true })
+      addEventListener('keydown', done, { once: true })
+      cleanups.push(() => { clearTimeout(t); removeEventListener('pointerdown', done); removeEventListener('keydown', done) })
+    }
+
+    // in-page jumps flash the target section's kicker once it is on screen
+    const onJump = (e: MouseEvent) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]')
+      if (!a || a.pathname !== location.pathname) return
+      const k = document.getElementById(a.hash.slice(1))?.querySelector('.kicker')
+      if (!k) return
+      setTimeout(() => { k.classList.remove('flash'); void (k as HTMLElement).offsetWidth; k.classList.add('flash') }, reduce ? 0 : 450)
+    }
+    document.addEventListener('click', onJump)
+    cleanups.push(() => document.removeEventListener('click', onJump))
 
     // mobile: the timeline scrolls sideways — start at today
     const tc = document.querySelector('.tl-chart')

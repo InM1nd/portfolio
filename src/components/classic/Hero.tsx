@@ -11,7 +11,7 @@ export default function Hero() {
   const latest = EXPERIENCE[0]
   return (
     <section className="sec hero" id="overview">
-      <svg className="swoosh" aria-hidden="true" viewBox="0 0 1400 1400" preserveAspectRatio="xMaxYMin meet">
+      <svg className="swoosh" aria-hidden="true" viewBox="0 28 1400 1400" preserveAspectRatio="xMaxYMin meet">
         {SWOOSH.map((d) => (
           <path key={d} pathLength={1} d={d} />
         ))}
@@ -44,22 +44,9 @@ export default function Hero() {
               Case studies<span className="hide-m"> · PDF</span>
             </a>
           </div>
-          <button type="button" className="jd" data-term="scan">
-            <span className="jd-ico" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="jd-txt">
-              <span className="mono">Hiring? Try this first</span>
-              <b>Paste your job description — see how I match, with proof</b>
-            </span>
-            <span className="jd-go mono">Scan a JD ▸</span>
-          </button>
         </div>
 
+        <div className="hero-side">
         <div className="glance">
           <div className="glance-hd mono">
             <span>At a glance</span>
@@ -84,11 +71,22 @@ export default function Hero() {
               <span className="mono">Core stack</span>
               <b>{PROFILE.core}</b>
             </div>
-            <div className="w2 hl">
-              <span className="mono">Looking for</span>
-              <b>{PROFILE.status.looking}</b>
-            </div>
           </div>
+        </div>
+        <button type="button" className="jd" data-term="scan" data-track="scan-a-jd">
+          <span className="jd-ico" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="jd-txt">
+            <span className="mono">Hiring? Try this first</span>
+            <b>Paste your job description — see how I match, with proof</b>
+          </span>
+          <span className="jd-go mono">Scan a JD ▸</span>
+        </button>
         </div>
       </div>
     </section>

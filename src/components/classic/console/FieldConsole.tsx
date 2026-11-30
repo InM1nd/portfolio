@@ -9,6 +9,7 @@ import { span } from '../format'
 import Report from './Report'
 import ScanPanel from './ScanPanel'
 import { scan } from './scan'
+import { hit } from '@/lib/track'
 
 export type Intent = 'scan' | 'home' | undefined
 type Item = { id: number; node: ReactNode; cls?: string }
@@ -50,6 +51,7 @@ export default function FieldConsole({ first }: { first: Intent }) {
 
   const runScan = useCallback((text: string) => {
     const r = scan(text)
+    hit(`jd/result/${r.hits.length}-skills-${r.gaps.length}-gaps`) // counts only, never the text
     print(<div className="t-prog"><i style={{ width: 0 }} ref={(el) => { if (el) requestAnimationFrame(() => (el.style.width = '100%')) }} /></div>)
     lines([`parsing ${r.words} words…`, 'matching against the skills on my record…', 'checking location and languages…'], 'dim', 380)
     setTimeout(() => { setFull(true); print(<Report result={r} onAgain={() => scanUI()} />) }, reduce.current ? 0 : 1350)

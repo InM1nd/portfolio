@@ -40,7 +40,7 @@ export default function Footer() {
                 <span>{handle}</span>
                 <span aria-hidden="true">{arrow}</span>
               </a>
-              {label === 'Email' && <CopyButton text={CONTACTS.email} className="chip chan-copy" />}
+              {label === 'Email' && <CopyButton text={CONTACTS.email} label="Copy email" done="Email copied" className="chan-copy" icon />}
             </li>
           ))}
         </ul>
