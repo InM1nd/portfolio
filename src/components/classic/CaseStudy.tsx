@@ -14,12 +14,12 @@ const Blinds = () => (
   </span>
 )
 
-function Figure({ image, n, tab }: { image: CaseImage; n: number; tab?: [string, string] }) {
+function Figure({ image, n, tab, vt }: { image: CaseImage; n: number; tab?: [string, string]; vt?: string }) {
   return (
     <figure className={`fig cs-fig${n > 1 ? ' rv' : ''}${image.narrow ? ' narrow' : ''}`}>
       {tab && <span className={`tab ${tab[0]}`}>{tab[1]}</span>}
       <div className="frame">
-        <div className="shot">
+        <div className="shot" style={vt ? { viewTransitionName: vt } : undefined}>
           <img src={image.src} alt={image.caption} width={image.width} height={image.height} loading={n === 1 ? 'eager' : 'lazy'} decoding="async" />
           {n > 1 && <Blinds />}
         </div>
@@ -104,7 +104,7 @@ export default function CaseStudy({ study }: { study: Study }) {
             </div>
           </aside>
         </div>
-        {hero && <Figure image={hero} n={1} tab={tab} />}
+        {hero && <Figure image={hero} n={1} tab={tab} vt={`shot-${study.slug}`} />}
       </section>
 
       <section className="sec cs-decisions">

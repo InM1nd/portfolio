@@ -36,7 +36,7 @@ function Entry({ p, index }: { p: Project; index: number }) {
       <figure className="fig">
         <span className={`tab ${tabClass}`}>{tabLabel}</span>
         <div className="frame">
-          <div className="shot">
+          <div className="shot" style={p.caseSlug && image ? { viewTransitionName: `shot-${p.caseSlug}` } : undefined}>
             {image ? (
               <img src={image} alt={`${p.title} — ${p.tagline}`} loading="lazy" decoding="async" width={1600} height={1000} />
             ) : (

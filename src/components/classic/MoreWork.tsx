@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { ARCHIVE, MORE_WORK } from '@/content/projects'
 import Art from './Art'
 import { actionsFor, ext, statusTab } from './links'
@@ -10,6 +11,15 @@ type Filter = 'all' | 'web' | 'mobile'
 /** Cards render on the server too (client components prerender); the filter only toggles `hidden`. */
 export default function MoreWork() {
   const [filter, setFilter] = useState<Filter>('all')
+  /** cards glide to their new places where View Transitions exist; instant elsewhere */
+  const pick = (f: Filter) => {
+    type VT = { ready: Promise<void>; finished: Promise<void> }
+    const d = document as Document & { startViewTransition?: (cb: () => void) => VT }
+    if (!d.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return setFilter(f)
+    const t = d.startViewTransition(() => flushSync(() => setFilter(f)))
+    // a transition skipped by the browser (hidden tab, navigation) rejects — harmless, the state already changed
+    t.ready.catch(() => {}); t.finished.catch(() => {})
+  }
   const count = (f: Filter) => MORE_WORK.filter((p) => f === 'all' || p.kind === f).length
 
   return (
@@ -18,7 +28,7 @@ export default function MoreWork() {
         <h3 className="wide">More work</h3>
         <div className="filters mono" role="group" aria-label="Filter projects">
           {(['all', 'web', 'mobile'] as const).map((f) => (
-            <button key={f} type="button" className={filter === f ? 'on' : undefined} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+            <button key={f} type="button" className={filter === f ? 'on' : undefined} aria-pressed={filter === f} onClick={() => pick(f)}>
               {f === 'all' ? 'All' : f === 'web' ? 'Web' : 'Mobile'} <span>{count(f)}</span>
             </button>
           ))}
@@ -30,7 +40,7 @@ export default function MoreWork() {
           const [tabClass, tabLabel] = statusTab(p.status)
           const acts = actionsFor(p, true)
           return (
-            <article key={p.slug} className="wcard" data-kind={p.kind} hidden={filter !== 'all' && p.kind !== filter}>
+            <article key={p.slug} className="wcard" data-kind={p.kind} hidden={filter !== 'all' && p.kind !== filter} style={{ viewTransitionName: `card-${p.slug}` }}>
               <span className="wthumb">
                 {p.image ? (
                   <img src={p.image} alt="" loading="lazy" decoding="async" width={1600} height={1000} />

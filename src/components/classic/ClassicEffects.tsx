@@ -53,6 +53,27 @@ export default function ClassicEffects() {
     const iv = setInterval(tick, 20000)
     cleanups.push(() => clearInterval(iv))
 
+    // intro: a tap or key skips it; it ends itself anyway
+    const root = document.documentElement
+    if (root.classList.contains('intro-on')) {
+      const done = () => root.classList.add('intro-done')
+      const t = setTimeout(done, 1900)
+      addEventListener('pointerdown', done, { once: true })
+      addEventListener('keydown', done, { once: true })
+      cleanups.push(() => { clearTimeout(t); removeEventListener('pointerdown', done); removeEventListener('keydown', done) })
+    }
+
+    // in-page jumps flash the target section's kicker once it is on screen
+    const onJump = (e: MouseEvent) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]')
+      if (!a || a.pathname !== location.pathname) return
+      const k = document.getElementById(a.hash.slice(1))?.querySelector('.kicker')
+      if (!k) return
+      setTimeout(() => { k.classList.remove('flash'); void (k as HTMLElement).offsetWidth; k.classList.add('flash') }, reduce ? 0 : 450)
+    }
+    document.addEventListener('click', onJump)
+    cleanups.push(() => document.removeEventListener('click', onJump))
+
     // mobile: the timeline scrolls sideways — start at today
     const tc = document.querySelector('.tl-chart')
     if (tc) tc.scrollLeft = tc.scrollWidth

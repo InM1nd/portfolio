@@ -690,3 +690,46 @@ html.js .tl-detail { display:none; } html.js .tl-detail.on { display:block; anim
   .chan a span:nth-child(2)::after { content:''; }
 }
 @media (max-width:900px) { .mnav-acts > :last-child { grid-column:1 / -1; } }
+
+/* ───────── motion: first-visit intro */
+.intro { position:fixed; inset:0; z-index:3000; display:grid; place-items:center; background:var(--bg) var(--grain); clip-path:inset(0 0 0 0);
+  animation:intro-out .6s cubic-bezier(.7,0,.2,1) 1.15s forwards; }
+html.intro-skip .intro, html.intro-done .intro { display:none; }
+.intro-in { display:flex; flex-direction:column; align-items:flex-start; gap:14px; width:min(620px, 84vw); }
+.intro-k { color:var(--red-ink); animation:intro-up .5s cubic-bezier(.2,.8,.2,1) .15s both; }
+.intro-stripes { display:flex; flex-direction:column; gap:5px; width:100%; }
+.intro-stripes i { height:11px; border-radius:2px; transform-origin:left; animation:intro-grow .7s cubic-bezier(.2,.8,.2,1) both; }
+.intro-stripes i:nth-child(1){background:var(--red);animation-delay:.05s} .intro-stripes i:nth-child(2){background:var(--orange);animation-delay:.12s}
+.intro-stripes i:nth-child(3){background:var(--yellow);animation-delay:.19s} .intro-stripes i:nth-child(4){background:var(--teal);animation-delay:.26s}
+.intro-stripes i:nth-child(5){background:var(--ink);animation-delay:.33s}
+.intro-name { font-size:clamp(26px,4.4vw,54px); line-height:1; animation:intro-up .55s cubic-bezier(.2,.8,.2,1) .35s both; }
+.intro-r { color:var(--muted); animation:intro-up .5s cubic-bezier(.2,.8,.2,1) .5s both; }
+@keyframes intro-grow { from { transform:scaleX(0); } }
+@keyframes intro-up { from { opacity:0; transform:translateY(10px); } }
+@keyframes intro-out { to { clip-path:inset(0 0 100% 0); visibility:hidden; } }
+/* the hero swoosh draws after the intro leaves, so the stripes hand over */
+html.intro-on .swoosh path:nth-child(1), html.intro-on .swoosh-m path:nth-child(1) { animation-delay:1.45s; }
+html.intro-on .swoosh path:nth-child(2), html.intro-on .swoosh-m path:nth-child(2) { animation-delay:1.53s; }
+html.intro-on .swoosh path:nth-child(3), html.intro-on .swoosh-m path:nth-child(3) { animation-delay:1.61s; }
+html.intro-on .swoosh path:nth-child(4), html.intro-on .swoosh-m path:nth-child(4) { animation-delay:1.69s; }
+html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(5) { animation-delay:1.77s; }
+
+/* ───────── motion: page transitions (cross-document View Transitions; ignored where unsupported) */
+@view-transition { navigation:auto; }
+.side { view-transition-name:side; }
+::view-transition-group(side) { animation:none; }
+::view-transition-old(root) { animation:vt-out .25s ease both; }
+::view-transition-new(root) { animation:vt-in .5s cubic-bezier(.2,.8,.2,1) both; }
+::view-transition-group(*) { animation-duration:.5s; animation-timing-function:cubic-bezier(.2,.8,.2,1); }
+@keyframes vt-out { to { opacity:0; transform:translateY(-12px); } }
+@keyframes vt-in { from { opacity:0; transform:translateY(18px); } }
+
+/* ───────── motion: section jumps flash their kicker */
+.kicker.flash { background:linear-gradient(90deg, var(--yellow), var(--yellow)) no-repeat 0 100% / 0% 6px; animation:kicker-flash 1.1s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes kicker-flash { 30% { background-size:100% 6px; } 100% { background-size:100% 6px; background-color:transparent; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display:none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important; }
+  .kicker.flash { animation:none; }
+}
