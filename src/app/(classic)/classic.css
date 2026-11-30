@@ -788,3 +788,9 @@ html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(
 .btn:active, .act:active, .mbtn:active { transform:translateY(3px); box-shadow:0 0 0 var(--base), inset 0 2px 4px rgba(0,0,0,.18); transition-duration:.06s; }
 .act:hover span:last-child { transform:translateX(5px); }
 @media (prefers-reduced-motion: reduce) { .btn, .act, .mbtn { transition:background .2s; } }
+
+/* organiser mark: a small paper sticker stuck on the event sticker */
+.stk-logo { position:absolute; top:-4px; right:-2px; z-index:1; width:70px; height:70px; border-radius:50%; display:grid; place-items:center; background:var(--paper);
+  box-shadow:0 0 0 4px #fff, 0 0 0 5px rgba(26,26,26,.16), 3px 5px 0 4px rgba(26,26,26,.14); transform:rotate(14deg); transition:transform .35s cubic-bezier(.3,1.5,.5,1); }
+.stk-logo svg { width:40px; height:40px; }
+.stk:hover .stk-logo, .stk:focus-visible .stk-logo { transform:rotate(-6deg) scale(1.08); }
