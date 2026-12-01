@@ -4,7 +4,7 @@ import './console.css'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { EXPERIENCE } from '@/content/experience'
 import { CONTACTS, PROFILE } from '@/content/profile'
-import { PROJECTS, bySlug } from '@/content/projects'
+import { CATALOG, FEATURED, PROJECTS, bySlug } from '@/content/projects'
 import { span } from '../format'
 import Report from './Report'
 import ScanPanel from './ScanPanel'
@@ -90,7 +90,7 @@ export default function FieldConsole({ first }: { first: Intent }) {
     }
     lines([
       'OZ-21 FIELD CONSOLE · rev 2026',
-      `portfolio loaded · ${PROJECTS.filter((p) => p.featured).length} units in service · ${PROJECTS.filter((p) => !p.featured).length} in the catalog`,
+      `portfolio loaded · ${FEATURED.length} featured projects · ${CATALOG.length} in the catalog`,
       <span key="o"><span className="ok">● {PROFILE.status.label.toLowerCase()}</span> — {PROFILE.status.looking}</span>,
     ], 'dim', 110)
     setTimeout(() => (intent === 'scan' ? scanUI() : home()), reduce.current ? 0 : 380)

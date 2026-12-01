@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="foot-grid">
         <div>
           <span className="kicker">03 — Contact</span>
-          <h2 className="wide">Let&apos;s talk.</h2>
+          <h2 className="wide">Contact</h2>
           <p>Open to full-stack and product engineering roles — Vienna hybrid or office first, remote second.</p>
           <p>
             <button type="button" className="foot-jd" data-term="scan">

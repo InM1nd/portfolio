@@ -1,5 +1,6 @@
 import { EDUCATION, LANGUAGES } from '@/content/experience'
 import { EVENTS } from '@/content/events'
+import { REFERENCES } from '@/content/profile'
 import { DEV_TOOLS } from '@/content/projects'
 import { actionsFor, ext } from './links'
 import Timeline from './Timeline'
@@ -9,9 +10,30 @@ const day = (d: string) => ({ d: String(+d.slice(8, 10)), m: new Date(d + 'T12:0
 export default function Experience({ now }: { now: string }) {
   return (
     <section className="sec" id="log">
-      <span className="kicker">02 — Experience</span>
-      <h2 className="wide sec-title ink2">Service log · 2021 → now</h2>
+      <span className="kicker">02 — Experience · 2021 → now</span>
+      <h2 className="wide sec-title ink2">Experience</h2>
       <Timeline now={now} />
+
+      {REFERENCES.map((r) => (
+        <figure key={r.from} className="ref">
+          <blockquote>
+            <p>“{r.quote}”</p>
+          </blockquote>
+          <figcaption>
+            <span>
+              <b>{r.from}</b>
+              <span className="mono muted">{r.role}</span>
+            </span>
+            <span className="ref-docs">
+              {r.docs.map((d) => (
+                <a key={d.href} className="chip" href={d.href} target="_blank" rel="noopener" data-track={`ref-${d.lang.toLowerCase()}`}>
+                  {d.label} · {d.lang} ↗
+                </a>
+              ))}
+            </span>
+          </figcaption>
+        </figure>
+      ))}
 
       <div className="three">
         <div>

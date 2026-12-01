@@ -14,8 +14,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { ImageResponse } from 'next/dist/compiled/@vercel/og/index.node.js'
-import { CASE_STUDIES } from '../src/lib/case-studies.ts'
-import { PROJECTS } from '../src/content/projects.ts'
+import { orderClassicCases } from '../src/lib/case-studies.ts'
+import { HOME_CASE_ORDER, PROJECTS } from '../src/content/projects.ts'
 
 const root = new URL('../public/', import.meta.url).pathname
 // satori wants display:flex on every div; single children are passed unwrapped
@@ -63,7 +63,8 @@ writeFileSync(join(root, 'icon-512.png'), await png(mark(512, false), 512, 512))
 console.log('icons written')
 
 /* ── case-study social previews */
-const titles = CASE_STUDIES.map((c) => c.title).join('') + PROJECTS.map((p) => p.title.toUpperCase()).join('')
+const cases = orderClassicCases(HOME_CASE_ORDER)
+const titles = cases.map((c) => c.classicTitle).join('') + PROJECTS.map((p) => p.title.toUpperCase()).join('')
 const [archivo, mono, inter] = await Promise.all([
   font('Archivo:wdth,wght@125,800', titles + 'CASEFILE'),
   font('Space+Mono:wght@700', `CASE FILE · 0123456789/ INM1ND.VERCEL.APP OLEKSANDR ZABOLOTNYI ${titles.toUpperCase()}`),
@@ -75,21 +76,31 @@ const fonts = [
   { name: 'Inter', data: inter, weight: 500 },
 ]
 mkdirSync(join(root, 'og/cases'), { recursive: true })
-for (const [i, c] of CASE_STUDIES.entries()) {
+for (const [i, c] of cases.entries()) {
   const name = (PROJECTS.find((p) => p.slug === c.slug)?.title ?? c.name).toUpperCase()
-  const tmp = join(tmpdir(), `og-${c.slug}.png`)
-  execFileSync('sips', ['-s', 'format', 'png', '-Z', '1000', join(root, c.images[0].src.slice(1)), '--out', tmp], { stdio: 'ignore' })
-  const shot = `data:image/png;base64,${readFileSync(tmp).toString('base64')}`
+  const [hero] = c.images
+  let artwork
+  if (hero) {
+    const tmp = join(tmpdir(), `og-${c.slug}.png`)
+    execFileSync('sips', ['-s', 'format', 'png', '-Z', '1000', join(root, hero.src.slice(1)), '--out', tmp], { stdio: 'ignore' })
+    const shot = `data:image/png;base64,${readFileSync(tmp).toString('base64')}`
+    artwork = h('img', { src: shot, width: 470, height: 330, style: { objectFit: 'cover', objectPosition: 'top' } })
+  } else {
+    artwork = h('div', { style: { display: 'flex', position: 'relative', width: '100%', height: '100%', alignItems: 'flex-end', padding: 28, background: '#F2EFE9', color: '#1A1A1A', fontFamily: 'Archivo', fontSize: 88, fontWeight: 800 } },
+      h('svg', { width: 470, height: 330, viewBox: '0 0 470 330', style: { position: 'absolute', top: 0, left: 0 } },
+        ...[STRIPES[4], STRIPES[3], STRIPES[2], STRIPES[1]].map((color, i) => h('circle', { cx: 370, cy: 70, r: 95 + i * 27, stroke: color, strokeWidth: 24, fill: 'none' }))),
+      name.slice(0, 2))
+  }
   const el = h('div', { style: { width: 1200, height: 630, display: 'flex', background: '#EAE6DF', position: 'relative', fontFamily: 'Inter' } },
     h('svg', { width: 1200, height: 630, viewBox: '0 0 1200 630', style: { position: 'absolute', left: 0, top: 0 } },
       ...STRIPES.map((col, k) => h('path', { d: `M-10 ${30 + 16 * k} H1060 A${110 - 16 * k} ${110 - 16 * k} 0 0 1 ${1170 - 16 * k} ${140} V640`, stroke: col, strokeWidth: 11, fill: 'none' }))),
     h('div', { style: { display: 'flex', flexDirection: 'column', justifyContent: 'center', width: 560, padding: '120px 0 60px 64px' } },
-      h('div', { style: { fontFamily: 'Space Mono', fontSize: 20, letterSpacing: 2, color: '#B5371F' } }, `CASE FILE · ${String(i + 1).padStart(2, '0')}/${String(CASE_STUDIES.length).padStart(2, '0')}`),
+      h('div', { style: { fontFamily: 'Space Mono', fontSize: 20, letterSpacing: 2, color: '#B5371F' } }, `CASE FILE · ${String(i + 1).padStart(2, '0')}/${String(cases.length).padStart(2, '0')}`),
       h('div', { style: { fontFamily: 'Archivo', fontSize: name.length > 12 ? 50 : 64, color: '#1A1A1A', marginTop: 14, lineHeight: 1, letterSpacing: -1 } }, name),
-      h('div', { style: { fontSize: 34, color: '#2B2925', marginTop: 20, lineHeight: 1.2 } }, c.title),
+      h('div', { style: { fontSize: 34, color: '#2B2925', marginTop: 20, lineHeight: 1.2 } }, c.classicTitle),
       h('div', { style: { fontFamily: 'Space Mono', fontSize: 16, letterSpacing: 2, color: '#57534C', marginTop: 'auto' } }, 'OLEKSANDR ZABOLOTNYI · INM1ND.VERCEL.APP')),
     h('div', { style: { position: 'absolute', right: 120, top: 200, width: 470, height: 330, display: 'flex', border: '4px solid #1A1A1A', borderRadius: 18, overflow: 'hidden', background: '#fff', boxShadow: '10px 10px 0 rgba(26,26,26,.18)' } },
-      h('img', { src: shot, width: 470, height: 330, style: { objectFit: 'cover', objectPosition: 'top' } })))
+      artwork))
   writeFileSync(join(root, `og/cases/${c.slug}.png`), await png(el, 1200, 630, fonts))
   console.log(`og/cases/${c.slug}.png`)
 }

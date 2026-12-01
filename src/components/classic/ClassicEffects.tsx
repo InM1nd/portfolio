@@ -12,16 +12,18 @@ export default function ClassicEffects() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     const cleanups: (() => void)[] = []
 
-    // reveals
-    const rv = document.querySelectorAll('.rv')
-    if (reduce || !('IntersectionObserver' in window)) rv.forEach((el) => el.classList.add('in'))
-    else {
-      const io = new IntersectionObserver(
-        (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }),
-        { rootMargin: '0px 0px -15% 0px' },
-      )
-      rv.forEach((el) => io.observe(el))
-      cleanups.push(() => io.disconnect())
+    // Screenshots start opening before they enter the viewport.
+    for (const [selector, rootMargin] of [['.rv', '0px 0px -15% 0px'], ['.shot-reveal', '120px 0px']]) {
+      const elements = document.querySelectorAll(selector)
+      if (reduce || !('IntersectionObserver' in window)) elements.forEach((el) => el.classList.add('in'))
+      else if (elements.length) {
+        const io = new IntersectionObserver(
+          (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }),
+          { rootMargin },
+        )
+        elements.forEach((el) => io.observe(el))
+        cleanups.push(() => io.disconnect())
+      }
     }
 
     // footer stripes sit at the very bottom, past the reveal margin: own observer
