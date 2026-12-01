@@ -18,7 +18,7 @@ function Entry({ p, index }: { p: Project; index: number }) {
   const image = c.image ?? p.image
   const dot = p.status === 'LIVE' ? 'live' : p.status === 'NDA' ? 'nda' : 'demo'
   return (
-    <article className="entry rv">
+    <article className="entry">
       <div>
         <span className="no mono muted">
           <i />
@@ -36,13 +36,13 @@ function Entry({ p, index }: { p: Project; index: number }) {
       <figure className="fig">
         <span className={`tab ${tabClass}`}>{tabLabel}</span>
         <div className="frame">
-          <div className="shot" style={p.caseSlug && image ? { viewTransitionName: `shot-${p.caseSlug}` } : undefined}>
+          <div className={image ? 'shot shot-reveal' : 'shot'} style={p.caseSlug && image ? { viewTransitionName: `shot-${p.caseSlug}` } : undefined}>
             {image ? (
-              <img src={image} alt={`${p.title} — ${p.tagline}`} loading="lazy" decoding="async" width={1600} height={1000} />
+              <img src={image} alt={`${p.title} — ${p.tagline}`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" width={1600} height={1000} />
             ) : (
               <Art name={p.title} label="no public screen" tone={index} />
             )}
-            <Blinds />
+            {image && <Blinds />}
           </div>
           <figcaption className="mono muted">
             <span>Fig. 1.{index + 1}</span>
