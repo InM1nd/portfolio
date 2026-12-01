@@ -413,6 +413,9 @@ summary:hover .plus { background:var(--yellow); }
 .wmeta { display:block; font-size:10px; margin-bottom:6px; }
 .wbody b { font-size:18px; }
 .wcard .macts { padding:0 16px 16px; }
+.w-apps { list-style:none; margin:10px 0 0; padding:0; }
+.w-apps li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 0; border-top:1px solid var(--line); font-size:14px; }
+.w-apps .chip { flex:none; }
 
 /* experience: timeline */
 .tl { border:2px solid var(--ink); border-radius:var(--r); background:var(--card); overflow:hidden; }

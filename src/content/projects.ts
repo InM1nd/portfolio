@@ -550,5 +550,17 @@ const MORE_ORDER = ['piplet', 'tripweave', 'appscanner', 'quizzley', 'buzzle', '
 export const MORE_WORK = PROJECTS.filter((p) => !p.featured && p.kind !== 'tool').sort(
   (a, b) => MORE_ORDER.indexOf(a.slug) - MORE_ORDER.indexOf(b.slug),
 )
+const MOBILE_APPS = ['buzzle', 'karten', 'polka']
+const mobileApps = MORE_WORK.filter((p) => MOBILE_APPS.includes(p.slug))
+export const CATALOG = [
+  ...MORE_WORK.filter((p) => !MOBILE_APPS.includes(p.slug)),
+  {
+    slug: 'mobile-apps',
+    kind: 'mobile' as const,
+    title: 'Mobile apps (Expo · Android)',
+    image: mobileApps.find((p) => p.slug === 'buzzle')?.image,
+    apps: mobileApps,
+  },
+]
 export const DEV_TOOLS = PROJECTS.filter((p) => p.kind === 'tool')
 export const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug)
