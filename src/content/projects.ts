@@ -42,6 +42,8 @@ export type Project = {
   accent: string
   /** Real screenshot of the product (not the marketing page). */
   image?: string
+  /** Smaller square/compact thumbnail when rendered as an app icon. */
+  thumb?: string
   /** Terminal schematic, shown when there is no public screen to capture. */
   schematic?: string
   /** Brand mark shown with a schematic (not a product screenshot). */
@@ -86,7 +88,7 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js 16', 'TypeScript', 'Tailwind v4', 'Motion', 'Recharts', 'Zod', 'Vitest', 'EN/DE'],
     status: 'DEMO',
     accent: '#FF7A1A',
-    image: '/projects/fitloyalty.jpg',
+    image: '/projects/fitloyalty.webp',
     links: [
       { label: 'OPEN', url: 'https://fit-loyality.vercel.app/overview' },
       { label: 'REPO', url: 'https://github.com/InM1nd/FitLoyality' },
@@ -261,7 +263,8 @@ export const PROJECTS: Project[] = [
     stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'Telegram Mini App'],
     status: 'LIVE',
     accent: '#FFB51F',
-    image: '/projects/buzzle.jpg',
+    image: '/projects/buzzle.webp',
+    thumb: '/projects/buzzle-thumb.webp',
     links: [
       { label: 'OPEN', url: 'https://inm1nd.github.io/buzzle/' },
       { label: 'REPO', url: 'https://github.com/InM1nd/buzzle' },
@@ -355,7 +358,7 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'TypeScript', 'NextAuth', 'LangChain', 'Drizzle', 'PostgreSQL', 'Supabase', 'Stripe'],
     status: 'ARCHIVED',
     accent: '#EA580C',
-    image: '/projects/quizzley.jpg',
+    image: '/projects/quizzley.webp',
     links: [{ label: 'REPO', url: 'https://github.com/InM1nd/quizzley' }],
   },
   {
@@ -430,7 +433,7 @@ export const PROJECTS: Project[] = [
     ],
     status: 'LIVE',
     accent: '#F59A6A',
-    image: '/projects/tripweave.jpg',
+    image: '/projects/tripweave.webp',
     links: [
       { label: 'OPEN', url: 'https://tripweave-six.vercel.app/' },
       { label: 'REPO', url: 'https://github.com/InM1nd/tripweave' },
@@ -458,7 +461,7 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'TypeScript', 'MCP', 'Vercel'],
     status: 'LIVE',
     accent: '#2DD6B8',
-    image: '/projects/codebase-memory-plus.jpg',
+    image: '/projects/codebase-memory-plus.webp',
     links: [
       { label: 'OPEN', url: 'https://codebase-memory-plus.vercel.app/' },
       { label: 'REPO', url: 'https://github.com/InM1nd/codebase-memory-plus' },
@@ -578,7 +581,6 @@ export const CATALOG = [
     slug: 'mobile-apps',
     kind: 'mobile' as const,
     title: 'Mobile apps (Expo · Android)',
-    image: mobileApps.find((p) => p.slug === 'buzzle')?.image,
     apps: mobileApps,
   },
 ]

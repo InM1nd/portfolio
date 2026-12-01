@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { flushSync } from 'react-dom'
-import { ARCHIVE, CATALOG, type Project } from '@/content/projects'
+import { ARCHIVE, CATALOG, MORE_WORK, type Project } from '@/content/projects'
 import Art from './Art'
 import { actionsFor, ext, statusTab } from './links'
 
@@ -10,11 +10,20 @@ type Filter = 'all' | 'web' | 'mobile'
 
 function ProjectCardBody({ project }: { project: Project }) {
   const actions = actionsFor(project, true)
+  const primary = actions[0]
   return (
     <>
       <div className="wbody">
         <span className="mono muted wmeta">{project.card?.meta}</span>
-        <b className="wide">{project.title}</b>
+        <b className="wide">
+          {primary ? (
+            <a className="card-link" href={primary.href} {...ext(primary.external)}>
+              {project.title}
+            </a>
+          ) : (
+            project.title
+          )}
+        </b>
         <span className="mtag">{project.tagline}</span>
         <span className="mdesc">{project.card?.blurb}</span>
         {project.highlights.length > 0 && (
@@ -52,20 +61,40 @@ function MobileApps({ title, apps }: { title: string; apps: Project[] }) {
       <div className="mapps-row">
         {apps.map((app, i) => {
           const [tabClass, tabLabel] = statusTab(app.status)
+          const acts = actionsFor(app, true)
+          const primary = acts[0]
+          const thumbSrc = app.thumb ?? app.image
+          const thumb = thumbSrc ? (
+            <img src={thumbSrc} alt={`${app.title} screenshot`} loading="lazy" decoding="async" width={256} height={256} />
+          ) : (
+            <Art name={app.title} label="" tone={i + 1} />
+          )
           return (
             <article key={app.slug} className="mapp" style={{ viewTransitionName: `card-${app.slug}` }}>
-              <span className="mapp-thumb">
-                {app.image ? <img src={app.image} alt={`${app.title} screenshot`} loading="lazy" decoding="async" width={320} height={320} /> : <Art name={app.title} label="" tone={i + 1} />}
-              </span>
+              {primary ? (
+                <a className="mapp-thumb" href={primary.href} tabIndex={-1} {...ext(primary.external)}>
+                  {thumb}
+                </a>
+              ) : (
+                <span className="mapp-thumb">{thumb}</span>
+              )}
               <span className="mapp-body">
                 <span className="mapp-top">
-                  <b className="wide">{app.title}</b>
+                  <b className="wide">
+                    {primary ? (
+                      <a className="card-link" href={primary.href} {...ext(primary.external)}>
+                        {app.title}
+                      </a>
+                    ) : (
+                      app.title
+                    )}
+                  </b>
                   <span className={`stag ${tabClass} mono`}>{tabLabel}</span>
                 </span>
                 <span className="mtag">{app.tagline}</span>
                 {app.card?.blurb && <span className="mapp-desc">{app.card.blurb}</span>}
                 <span className="mapp-acts">
-                  {actionsFor(app, true).map((l) => (
+                  {acts.map((l) => (
                     <a key={l.href} className="chip" href={l.href} aria-label={`${app.title} · ${l.label}`} {...ext(l.external)}>
                       {l.label}
                     </a>
@@ -81,7 +110,7 @@ function MobileApps({ title, apps }: { title: string; apps: Project[] }) {
 }
 
 /** Cards render on the server too (client components prerender); the filter only toggles `hidden`. */
-export default function MoreWork() {
+export default function MoreWork({ shotNames }: { shotNames: Record<string, string> }) {
   const [filter, setFilter] = useState<Filter>('all')
   /** cards glide to their new places where View Transitions exist; instant elsewhere */
   const pick = (f: Filter) => {
@@ -92,7 +121,9 @@ export default function MoreWork() {
     // a transition skipped by the browser (hidden tab, navigation) rejects — harmless, the state already changed
     t.ready.catch(() => {}); t.finished.catch(() => {})
   }
-  const count = (f: Filter) => CATALOG.filter((p) => f === 'all' || p.kind === f).length
+  const count = (f: Filter) => MORE_WORK.filter((p) => f === 'all' || p.kind === f).length
+  const webWork = MORE_WORK.filter((p) => p.kind === 'web')
+  const mobileGroups = CATALOG.filter((p): p is Extract<(typeof CATALOG)[number], { apps: Project[] }> => 'apps' in p)
 
   return (
     <div className="more">
@@ -107,38 +138,49 @@ export default function MoreWork() {
         </div>
       </div>
 
-      <div className="wgrid">
-        {CATALOG.filter((p) => !('apps' in p)).map((p, i) => {
-          const tab = 'apps' in p ? null : statusTab(p.status)
+      <div className="wgrid" hidden={filter === 'mobile'}>
+        {webWork.map((p, i) => {
+          const tab = statusTab(p.status)
+          const primary = actionsFor(p, true)[0]
+          const vt = shotNames[p.slug]
+          const thumbInner = (
+            <>
+              {p.image ? (
+                <img
+                  src={p.image}
+                  alt={`${p.title} screenshot`}
+                  loading="lazy"
+                  decoding="async"
+                  width={1600}
+                  height={1000}
+                />
+              ) : (
+                <Art name={p.title} label="no public screen" tone={i} />
+              )}
+              <span className={`stag ${tab[0]} mono`}>{tab[1]}</span>
+            </>
+          )
           return (
-            <article key={p.slug} className="wcard" data-kind={p.kind} hidden={filter !== 'all' && p.kind !== filter} style={{ viewTransitionName: `card-${p.slug}` }}>
-              <span className="wthumb">
-                {p.image ? (
-                  <img
-                    src={p.image}
-                    alt={'apps' in p ? 'Buzzle gameplay' : `${p.title} screenshot`}
-                    loading="lazy"
-                    decoding="async"
-                    width={1600}
-                    height={1000}
-                  />
-                ) : (
-                  <Art name={p.title} label={p.kind === 'mobile' ? 'Expo · Android' : 'no public screen'} tone={i} />
-                )}
-                {tab && <span className={`stag ${tab[0]} mono`}>{tab[1]}</span>}
-              </span>
-              {'apps' in p ? <MobileApps title={p.title} apps={p.apps} /> : <ProjectCardBody project={p} />}
+            <article key={p.slug} className="wcard" data-kind={p.kind} style={{ viewTransitionName: `card-${p.slug}` }}>
+              {primary ? (
+                <a className="wthumb" href={primary.href} tabIndex={-1} style={vt ? { viewTransitionName: vt } : undefined} {...ext(primary.external)}>
+                  {thumbInner}
+                </a>
+              ) : (
+                <span className="wthumb" style={vt ? { viewTransitionName: vt } : undefined}>
+                  {thumbInner}
+                </span>
+              )}
+              <ProjectCardBody project={p} />
             </article>
           )
         })}
       </div>
-      {CATALOG.filter((p) => 'apps' in p).map((g) =>
-        'apps' in g ? (
-          <div key={g.slug} hidden={filter === 'web'}>
-            <MobileApps title={g.title} apps={g.apps} />
-          </div>
-        ) : null,
-      )}
+      {mobileGroups.map((g) => (
+        <div key={g.slug} hidden={filter === 'web'} style={{ viewTransitionName: `group-${g.slug}` }}>
+          <MobileApps title={g.title} apps={g.apps} />
+        </div>
+      ))}
 
       <details className="arch">
         <summary>

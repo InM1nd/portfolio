@@ -1,4 +1,5 @@
 import { FEATURED, type Project } from '@/content/projects'
+import { shotTransitionName } from '@/lib/classic-case-studies'
 import Art from './Art'
 import { actionsFor, ext, statusTab } from './links'
 
@@ -17,6 +18,19 @@ function Entry({ p, index }: { p: Project; index: number }) {
   const [tabClass, tabLabel] = statusTab(p.status)
   const image = c.image ?? p.image
   const dot = p.status === 'LIVE' ? 'live' : p.status === 'NDA' ? 'nda' : 'demo'
+  const acts = actionsFor(p)
+  const primary = acts[0]
+  const vt = shotTransitionName(p)
+  const shotInner = (
+    <>
+      {image ? (
+        <img src={image} alt={`${p.title} — ${p.tagline}`} loading="lazy" decoding="async" width={1600} height={1000} />
+      ) : (
+        <Art name={p.title} label="no public screen" tone={index} />
+      )}
+      {image && <Blinds />}
+    </>
+  )
   return (
     <article className="entry">
       <div>
@@ -24,7 +38,15 @@ function Entry({ p, index }: { p: Project; index: number }) {
           <i />
           1.{index + 1} · {c.kicker}
         </span>
-        <h3 className="wide">{p.title}</h3>
+        <h3 className="wide">
+          {primary ? (
+            <a className="entry-link" href={primary.href} {...ext(primary.external)}>
+              {p.title}
+            </a>
+          ) : (
+            p.title
+          )}
+        </h3>
         <p>{c.summary}</p>
         {c.note && (
           <div className="note">
@@ -36,14 +58,21 @@ function Entry({ p, index }: { p: Project; index: number }) {
       <figure className="fig">
         <span className={`tab ${tabClass}`}>{tabLabel}</span>
         <div className="frame">
-          <div className={image ? 'shot shot-reveal' : 'shot'} style={p.caseSlug && image ? { viewTransitionName: `shot-${p.caseSlug}` } : undefined}>
-            {image ? (
-              <img src={image} alt={`${p.title} — ${p.tagline}`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" width={1600} height={1000} />
-            ) : (
-              <Art name={p.title} label="no public screen" tone={index} />
-            )}
-            {image && <Blinds />}
-          </div>
+          {primary ? (
+            <a
+              className={image ? 'shot shot-link shot-reveal' : 'shot shot-link'}
+              href={primary.href}
+              tabIndex={-1}
+              style={vt ? { viewTransitionName: vt } : undefined}
+              {...ext(primary.external)}
+            >
+              {shotInner}
+            </a>
+          ) : (
+            <div className={image ? 'shot shot-reveal' : 'shot'} style={vt ? { viewTransitionName: vt } : undefined}>
+              {shotInner}
+            </div>
+          )}
           <figcaption className="mono muted">
             <span>Fig. 1.{index + 1}</span>
             <span>{c.caption}</span>
@@ -65,7 +94,7 @@ function Entry({ p, index }: { p: Project; index: number }) {
           ))}
         </dl>
         <div className="acts">
-          {actionsFor(p).map((a) => (
+          {acts.map((a) => (
             <a key={a.href} className={`act${a.primary ? ' primary' : ''}`} href={a.href} {...ext(a.external)}>
               <span>{a.label}</span>
               <span aria-hidden="true">{a.external ? '↗' : '→'}</span>

@@ -1,8 +1,9 @@
 import { bySlug } from '@/content/projects'
 import { PROFILE, REFERENCES } from '@/content/profile'
 import type { CaseImage, ClassicCaseStudy as Study } from '@/lib/case-studies'
-import { classicCaseNav } from '@/lib/classic-case-studies'
+import { classicCaseNav, shotTransitionName } from '@/lib/classic-case-studies'
 import Art from './Art'
+import CaseLightbox from './CaseLightbox'
 import { actionsFor, ext, statusTab } from './links'
 import ShareButton from './ShareButton'
 
@@ -21,10 +22,25 @@ function Figure({ image, n, tab, vt }: { image: CaseImage; n: number; tab?: [str
     <figure className={`fig cs-fig${image.narrow ? ' narrow' : ''}`}>
       {tab && <span className={`tab ${tab[0]}`}>{tab[1]}</span>}
       <div className="frame">
-        <div className={n > 1 ? 'shot shot-reveal' : 'shot'} style={vt ? { viewTransitionName: vt } : undefined}>
-          <img src={image.src} alt={image.caption} width={image.width} height={image.height} loading={n === 1 ? 'eager' : 'lazy'} decoding="async" />
+        <a
+          href={image.src}
+          className={n > 1 ? 'shot shot-link shot-zoom shot-reveal' : 'shot shot-link shot-zoom'}
+          data-lb={n - 1}
+          aria-label={`Inspect Fig. ${n}: ${image.caption}`}
+          style={vt ? { viewTransitionName: vt } : undefined}
+        >
+          <img
+            src={image.src}
+            alt={image.caption}
+            width={image.width}
+            height={image.height}
+            loading={n === 1 ? 'eager' : 'lazy'}
+            fetchPriority={n === 1 ? 'high' : undefined}
+            decoding="async"
+          />
+          <span className="cs-zoom mono" aria-hidden="true">Inspect ⤢</span>
           {n > 1 && <Blinds />}
-        </div>
+        </a>
         <figcaption className="mono muted">
           <span>Fig. {n}</span>
           <span>{image.caption}</span>
@@ -67,6 +83,7 @@ export default function CaseStudy({ study }: { study: Study }) {
     if (short(i) && short(i + 1)) { wide[i] = false; wide[i + 1] = false; i++ } else wide[i] = true
   }
   const docs = REFERENCES.filter((r) => r.project === study.slug).flatMap((r) => r.docs)
+  const vt = shotTransitionName(project)
 
   return (
     <>
@@ -128,9 +145,9 @@ export default function CaseStudy({ study }: { study: Study }) {
           </aside>
         </div>
         {hero ? (
-          <Figure image={hero} n={1} tab={tab} vt={`shot-${study.slug}`} />
+          <Figure image={hero} n={1} tab={tab} vt={vt} />
         ) : (
-          <div className="frame cs-art">
+          <div className="frame cs-art" style={vt ? { viewTransitionName: vt } : undefined}>
             <Art name={name} label="no public screen" tone={nav.index} />
           </div>
         )}
@@ -191,6 +208,7 @@ export default function CaseStudy({ study }: { study: Study }) {
           </a>
         )}
       </nav>
+      <CaseLightbox images={study.images} />
     </>
   )
 }

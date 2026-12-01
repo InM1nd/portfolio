@@ -49,23 +49,25 @@ export default function ClassicEffects() {
     document.addEventListener('click', onTrack, { capture: true })
     cleanups.push(() => document.removeEventListener('click', onTrack, { capture: true }))
 
-    // scrollspy: sidebar + running head
+    // scrollspy: sidebar + running head (home page only — case pages have a static "← All work" link)
     const links = new Map<string, HTMLAnchorElement>()
-    document.querySelectorAll<HTMLAnchorElement>('.nav a').forEach((a) => links.set(a.hash.slice(1), a))
-    const rh = document.querySelector('.rh-sec')
-    const spy = new IntersectionObserver(
-      (es) => es.forEach((e) => {
-        if (!e.isIntersecting) return
-        links.forEach((a) => { a.classList.remove('on'); a.removeAttribute('aria-current') })
-        const a = links.get(e.target.id)
-        if (!a) return
-        a.classList.add('on'); a.setAttribute('aria-current', 'true')
-        if (rh) rh.textContent = `${a.children[0].textContent} — ${a.children[1].textContent}`
-      }),
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s) })
-    cleanups.push(() => spy.disconnect())
+    document.querySelectorAll<HTMLAnchorElement>('.nav a[href^="#"]').forEach((a) => links.set(a.hash.slice(1), a))
+    const rh = document.querySelector('span.rh-sec')
+    if (links.size && 'IntersectionObserver' in window) {
+      const spy = new IntersectionObserver(
+        (es) => es.forEach((e) => {
+          if (!e.isIntersecting) return
+          links.forEach((a) => { a.classList.remove('on'); a.removeAttribute('aria-current') })
+          const a = links.get(e.target.id)
+          if (!a) return
+          a.classList.add('on'); a.setAttribute('aria-current', 'true')
+          if (rh) rh.textContent = `${a.children[0].textContent} — ${a.children[1].textContent}`
+        }),
+        { rootMargin: '-45% 0px -50% 0px' },
+      )
+      links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s) })
+      cleanups.push(() => spy.disconnect())
+    }
 
     // Vienna local time
     const t = document.querySelector('.vt'), z = document.querySelector('.vz')
@@ -87,6 +89,44 @@ export default function ClassicEffects() {
       addEventListener('pointerdown', done, { once: true })
       addEventListener('keydown', done, { once: true })
       cleanups.push(() => { clearTimeout(t); removeEventListener('pointerdown', done); removeEventListener('keydown', done) })
+    }
+
+    // Let the browser resolve any initial fragment before animating later in-page jumps.
+    if (!reduce) {
+      let frame = 0
+      const enableSmooth = () => { frame = requestAnimationFrame(() => document.documentElement.classList.add('smooth')) }
+      if (document.readyState === 'complete') enableSmooth()
+      else window.addEventListener('load', enableSmooth, { once: true })
+      cleanups.push(() => {
+        window.removeEventListener('load', enableSmooth)
+        cancelAnimationFrame(frame)
+        document.documentElement.classList.remove('smooth')
+      })
+    }
+
+    // fallback prefetch for browsers without Speculation Rules (Safari, Firefox)
+    const supportsSpec = typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports?.('speculationrules')
+    if (!supportsSpec) {
+      const seen = new Set<string>()
+      const onIntent = (e: Event) => {
+        const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]')
+        if (!a) return
+        const raw = a.getAttribute('href') ?? ''
+        if (!raw.startsWith('/projects/') && raw !== '/' && !raw.startsWith('/#')) return
+        const url = raw.split('#')[0] || '/'
+        if (seen.has(url) || url === location.pathname) return
+        seen.add(url)
+        const link = Object.assign(document.createElement('link'), { rel: 'prefetch', href: url })
+        document.head.appendChild(link)
+      }
+      document.addEventListener('pointerover', onIntent, { passive: true })
+      document.addEventListener('touchstart', onIntent, { passive: true })
+      document.addEventListener('focusin', onIntent)
+      cleanups.push(() => {
+        document.removeEventListener('pointerover', onIntent)
+        document.removeEventListener('touchstart', onIntent)
+        document.removeEventListener('focusin', onIntent)
+      })
     }
 
     // mobile: the timeline scrolls sideways — start at today

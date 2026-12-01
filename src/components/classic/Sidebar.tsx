@@ -8,7 +8,7 @@ const NAV = [
   ['contact', '03', 'Contact', 'p.4'],
 ] as const
 
-/** On the home page links are in-page anchors; elsewhere (case pages) they point back to `/`. */
+const CLOCK = `(function(){try{var d=new Date(),tz='Europe/Vienna',t=document.querySelector('.vt'),z=document.querySelector('.vz');if(t)t.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(d);var p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,timeZoneName:'short'}).formatToParts(d).find(function(x){return x.type==='timeZoneName'});if(z&&p)z.textContent=p.value.replace('GMT+1','CET').replace('GMT+2','CEST')}catch(e){}})()`
 export default function Sidebar({ home = true }: { home?: boolean }) {
   const base = home ? '' : '/'
   return (
@@ -50,9 +50,11 @@ export default function Sidebar({ home = true }: { home?: boolean }) {
             <dd>{PROFILE.status.mode}</dd>
             <dt>Local time</dt>
             <dd>
-              <time className="vt">--:--</time> <span className="vz" />
+              <time className="vt" suppressHydrationWarning>--:--</time>{' '}
+              <span className="vz" suppressHydrationWarning />
             </dd>
           </dl>
+          <script dangerouslySetInnerHTML={{ __html: CLOCK }} />
           <a className="panel-act mono" href={PROFILE.cv} download>
             <span>Download CV</span>
             <span>PDF ↓</span>
