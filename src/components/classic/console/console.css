@@ -1,6 +1,7 @@
 /* Field console — loaded with the console chunk on first open. Ported from the approved demo. */
 /* Field console — a 70s instrument: cream hardware frame, warm charcoal screen, amber phosphor.
    Opens as a drawer; .full makes it take the whole viewport. */
+html.term-lock { overflow:hidden; }
 .term { position:fixed; left:0; right:0; bottom:0; height:min(64vh,620px); z-index:1000; display:none; font:14.5px/1.6 var(--f-mono), ui-monospace, monospace; color:#EDE6D6;
   transition:height .45s cubic-bezier(.2,.8,.2,1); }
 .term.open { display:block; }
@@ -60,6 +61,7 @@
 .term-out a.t-btn, .term-out a.t-btn:hover { color:#1A1A1A; text-decoration:none; }
 .t-btn:active { transform:translateY(3px); box-shadow:none; }
 .t-btn.go { background:#F07C28; } .t-btn:hover { filter:brightness(1.07); }
+.t-btn.t-btn-copied { background:#2E6F73; color:#F2EFE9; }
 .t-prog { height:14px; margin:10px 0 4px; max-width:1100px; border:1.5px solid #F2B33D; border-radius:4px; overflow:hidden; }
 .t-prog i { display:block; height:100%; width:0; background:repeating-linear-gradient(-45deg, #F2B33D 0 8px, #F07C28 8px 16px); transition:width 1.3s cubic-bezier(.6,0,.3,1); }
 

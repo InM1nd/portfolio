@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { bySlug, PROJECTS } from '@/content/projects'
 import { CONTACTS, PROFILE } from '@/content/profile'
+import { hit } from '@/lib/track'
 import { encodeResult, type ScanResult } from './scan'
 import SendReport from './SendReport'
 
@@ -46,11 +47,42 @@ function Gauge({ n, total }: { n: number; total: number }) {
 
 export default function Report({ result, onAgain, jd, shared = false }: { result: ScanResult; onAgain: () => void; jd?: string; shared?: boolean }) {
   const [live, setLive] = useState(false)
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
   useEffect(() => { const id = requestAnimationFrame(() => setLive(true)); return () => cancelAnimationFrame(id) }, [])
+  useEffect(() => {
+    if (copyStatus === 'idle') return
+    const timer = setTimeout(() => setCopyStatus('idle'), 1800)
+    return () => clearTimeout(timer)
+  }, [copyStatus])
   const { title, hits, gaps, lamps } = result
   const total = hits.length + gaps.length
   const cols = PROJECTS.map((p) => p.slug).filter((s) => CODE[s] && hits.some((h) => h.projects.includes(s)))
   const link = typeof window === 'undefined' ? '' : `${location.origin}/#report=${encodeResult(result)}`
+  const copyLink = async () => {
+    if (!link) return
+    let success = false
+    try {
+      await navigator.clipboard.writeText(link)
+      success = true
+    } catch {
+      const active = document.activeElement
+      const field = Object.assign(document.createElement('textarea'), { value: link, readOnly: true })
+      field.style.position = 'fixed'
+      field.style.opacity = '0'
+      document.body.append(field)
+      try {
+        field.select()
+        success = document.execCommand('copy')
+      } catch {
+        success = false
+      } finally {
+        field.remove()
+        if (active instanceof HTMLElement) active.focus({ preventScroll: true })
+      }
+    }
+    if (success) hit('jd/copy-link')
+    setCopyStatus(success ? 'copied' : 'failed')
+  }
   const where = (h: (typeof hits)[number]) => h.projects.map((p) => bySlug(p)?.title).filter(Boolean).slice(0, 3).join(', ')
   const mail = [
     'Hi Oleksandr,',
@@ -150,6 +182,9 @@ export default function Report({ result, onAgain, jd, shared = false }: { result
         <a className={`t-btn${jd ? '' : ' go'}`} href={`mailto:${CONTACTS.email}?subject=${encodeURIComponent('[JD scan] ' + title)}&body=${encodeURIComponent(mail)}`}>
           Email from my mail app
         </a>
+        <button type="button" className={`t-btn${copyStatus === 'copied' ? ' t-btn-copied' : ''}`} onClick={copyLink}>
+          <span aria-live="polite">{copyStatus === 'copied' ? 'Report link copied ✓' : copyStatus === 'failed' ? 'Could not copy link' : 'Copy report link'}</span>
+        </button>
         <a className="t-btn" href={PROFILE.cv} download>
           Download CV
         </a>

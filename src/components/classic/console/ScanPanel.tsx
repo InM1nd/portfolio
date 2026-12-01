@@ -9,6 +9,7 @@ export default function ScanPanel({ onRun }: { onRun: (text: string) => void }) 
   const [warn, setWarn] = useState(false)
   useEffect(() => { ta.current?.focus() }, [])
   const run = () => {
+    if (busy) return
     const v = ta.current?.value.trim() ?? ''
     if (v.length < 40) return setWarn(true)
     setWarn(false); setBusy(true); onRun(v)
@@ -19,7 +20,19 @@ export default function ScanPanel({ onRun }: { onRun: (text: string) => void }) 
         <b>JD scanner</b>
         <span>runs in your browser · nothing is sent unless you choose to</span>
       </div>
-      <textarea ref={ta} className="scan-ta" placeholder="Paste a job description here…" aria-label="Job description" disabled={busy} />
+      <textarea
+        ref={ta}
+        className="scan-ta"
+        placeholder="Paste a job description here… (⌘/Ctrl+Enter to scan)"
+        aria-label="Job description"
+        disabled={busy}
+        onKeyDown={(e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+            e.preventDefault()
+            run()
+          }
+        }}
+      />
       <div className="scan-row">
         <button type="button" className="t-btn go" onClick={run} disabled={busy}>
           Run scan ▸

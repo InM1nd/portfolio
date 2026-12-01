@@ -4,7 +4,7 @@ import './console.css'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { EXPERIENCE } from '@/content/experience'
 import { CONTACTS, PROFILE } from '@/content/profile'
-import { CATALOG, FEATURED, PROJECTS, bySlug } from '@/content/projects'
+import { FEATURED, MORE_WORK, PROJECTS, bySlug } from '@/content/projects'
 import { span } from '../format'
 import Report from './Report'
 import ScanPanel from './ScanPanel'
@@ -36,6 +36,22 @@ export default function FieldConsole({ first }: { first: Intent }) {
   const out = useRef<HTMLDivElement>(null)
   const lastFocus = useRef<Element | null>(null)
   const reduce = useRef(false)
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>())
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const revealFrame = useRef(0)
+
+  const clearTimers = useCallback(() => {
+    timers.current.forEach(clearTimeout)
+    timers.current.clear()
+  }, [])
+  const later = useCallback((fn: () => void, ms: number) => {
+    if (ms <= 0) { fn(); return }
+    const timer = setTimeout(() => {
+      timers.current.delete(timer)
+      fn()
+    }, ms)
+    timers.current.add(timer)
+  }, [])
 
   /** 'scan' while the newest item is a fresh scanner panel — re-opening the scanner then reuses it. */
   const last = useRef<'scan' | 'other'>('other')
@@ -44,19 +60,22 @@ export default function FieldConsole({ first }: { first: Intent }) {
     setItems((xs) => [...xs, { id: ++id.current, node, cls }])
   }, [])
   const lines = useCallback((arr: ReactNode[], cls = 'dim', step = 90) => {
-    arr.forEach((l, i) => (reduce.current ? print(l, cls) : setTimeout(() => print(l, cls), i * step)))
-  }, [print])
+    arr.forEach((l, i) => (reduce.current ? print(l, cls) : later(() => print(l, cls), i * step)))
+  }, [print, later])
 
   useEffect(() => { out.current?.scrollTo({ top: out.current.scrollHeight }) }, [items])
-
+  useEffect(() => {
+    document.documentElement.classList.toggle('term-lock', open && full)
+    return () => document.documentElement.classList.remove('term-lock')
+  }, [open, full])
   const runScan = useCallback((text: string) => {
     const r = scan(text)
     hit(`jd/result/${r.hits.length}-skills-${r.gaps.length}-gaps`) // counts only, never the text
     print(<div className="t-prog"><i style={{ width: 0 }} ref={(el) => { if (el) requestAnimationFrame(() => (el.style.width = '100%')) }} /></div>)
     lines([`parsing ${r.words} words…`, 'matching against the skills on my record…', 'checking location and languages…'], 'dim', 380)
-    setTimeout(() => { setFull(true); print(<Report result={r} jd={text} onAgain={() => scanUI()} />) }, reduce.current ? 0 : 1350)
+    later(() => { setFull(true); print(<Report result={r} jd={text} onAgain={() => scanUI()} />) }, reduce.current ? 0 : 1350)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [print, lines])
+  }, [print, lines, later])
   const scanUI = useCallback(() => {
     if (last.current === 'scan') return void out.current?.querySelector<HTMLTextAreaElement>('.scan-ta:not(:disabled)')?.focus()
     print(<ScanPanel onRun={runScan} />)
@@ -80,35 +99,56 @@ export default function FieldConsole({ first }: { first: Intent }) {
   ), [print])
 
   const boot = useCallback((intent: Intent) => {
-    if (booted.current) { if (intent === 'scan') scanUI(); return }
-    booted.current = true
     if (intent === 'report') {
+      clearTimers()
+      booted.current = true
       const r = decodeResult(location.hash.slice('#report='.length))
       if (r) { hit('jd/shared-open'); setFull(true); print(<Report result={r} shared onAgain={() => scanUI()} />); return }
       print('that report link is broken — run your own scan below.', 'warn')
-      return void setTimeout(() => scanUI(), 300)
+      return void later(() => scanUI(), 300)
     }
+    if (booted.current) { if (intent === 'scan') scanUI(); return }
     lines([
       'OZ-21 FIELD CONSOLE · rev 2026',
-      `portfolio loaded · ${FEATURED.length} featured projects · ${CATALOG.length} in the catalog`,
+      `portfolio loaded · ${FEATURED.length} featured projects · ${MORE_WORK.length} in the catalog`,
       <span key="o"><span className="ok">● {PROFILE.status.label.toLowerCase()}</span> — {PROFILE.status.looking}</span>,
     ], 'dim', 110)
-    setTimeout(() => (intent === 'scan' ? scanUI() : home()), reduce.current ? 0 : 380)
-  }, [lines, scanUI, home])
+    later(() => {
+      booted.current = true
+      if (intent === 'scan') scanUI()
+      else home()
+    }, reduce.current ? 0 : 380)
+  }, [lines, scanUI, home, later, clearTimers])
 
   const show = useCallback((intent: Intent) => {
-    lastFocus.current = document.activeElement
+    if (closeTimer.current !== null) {
+      clearTimeout(closeTimer.current)
+      closeTimer.current = null
+    } else if (!stateRef.current.open) {
+      lastFocus.current = document.activeElement
+    }
     setOpen(true)
-    requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)))
+    cancelAnimationFrame(revealFrame.current)
+    revealFrame.current = requestAnimationFrame(() => {
+      revealFrame.current = requestAnimationFrame(() => setShown(true))
+    })
     boot(intent)
     // the scanner focuses its own textarea
-    if (intent !== 'scan') setTimeout(() => field.current?.focus({ preventScroll: true }), 60)
-  }, [boot])
+    if (intent !== 'scan') later(() => field.current?.focus({ preventScroll: true }), 60)
+  }, [boot, later])
 
   const close = useCallback(() => {
+    if (closeTimer.current !== null) return
+    clearTimers()
+    cancelAnimationFrame(revealFrame.current)
     setShown(false)
-    setTimeout(() => { setOpen(false); setFull(false); (lastFocus.current as HTMLElement | null)?.focus?.() }, reduce.current ? 0 : 400)
-  }, [])
+    closeTimer.current = setTimeout(() => {
+      closeTimer.current = null
+      setOpen(false)
+      setFull(false)
+      if (lastFocus.current instanceof HTMLElement) lastFocus.current.focus({ preventScroll: true })
+    }, reduce.current ? 0 : 400)
+  }, [clearTimers])
 
   const run: Record<string, (arg: string) => void> = {
     scan: () => scanUI(),
@@ -149,7 +189,7 @@ export default function FieldConsole({ first }: { first: Intent }) {
       const u = p && linkFor(p.slug)
       if (!u) return print(<>open: {a || '?'}: no such project — try <b>ls</b></>, 'warn')
       print(<>opening {p!.title} → <A href={u}>{u}</A></>, 'dim')
-      setTimeout(() => (/^https?:/.test(u) ? window.open(u, '_blank', 'noopener') : (location.href = u)), 350)
+      later(() => (/^https?:/.test(u) ? window.open(u, '_blank', 'noopener') : (location.href = u)), 350)
     },
     whoami: () => lines([`${PROFILE.name} — ${PROFILE.role.toLowerCase()}, Vienna.`, PROFILE.pitch], ''),
     experience: () => print(
@@ -172,16 +212,16 @@ export default function FieldConsole({ first }: { first: Intent }) {
     goto: (a) => {
       if (!GOTO[a]) return print('goto: try work, experience or contact', 'warn')
       const el = document.getElementById(GOTO[a])
-      if (!el) { print(`→ /#${GOTO[a]}`, 'dim'); setTimeout(() => (location.href = `/#${GOTO[a]}`), 300); return }
+      if (!el) { print(`→ /#${GOTO[a]}`, 'dim'); later(() => (location.href = `/#${GOTO[a]}`), 300); return }
       setFull(false); el.scrollIntoView({ behavior: reduce.current ? 'auto' : 'smooth' }); print(`→ ${a}`, 'dim')
     },
-    clear: () => setItems([]),
+    clear: () => { clearTimers(); last.current = 'other'; setItems([]) },
     exit: () => close(),
-    legacy: () => { print('loading the 2024–26 terminal…', 'dim'); setTimeout(() => (location.href = '/terminal/'), 400) },
+    legacy: () => { print('loading the 2024–26 terminal…', 'dim'); later(() => (location.href = '/terminal/'), 400) },
     sudo: (a) => {
       if (!/^hire( oleksandr)?$/.test(a)) return print(<>sudo: try <b>sudo hire oleksandr</b></>, 'dim')
       lines(['[sudo] password for guest: ********', <span key="g"><span className="hi">permission granted.</span> opening a mail draft…</span>])
-      setTimeout(() => (location.href = `mailto:${CONTACTS.email}?subject=${encodeURIComponent("Let's talk")}`), 900)
+      later(() => (location.href = `mailto:${CONTACTS.email}?subject=${encodeURIComponent("Let's talk")}`), 900)
     },
     coffee: () => print('Vienna, so: a Melange. ☕', 'dim'),
     rm: () => print('nice try.', 'warn'),
@@ -197,13 +237,13 @@ export default function FieldConsole({ first }: { first: Intent }) {
   // first open + later triggers from the page
   useEffect(() => {
     reduce.current = matchMedia('(prefers-reduced-motion: reduce)').matches
-    show(first)
+    const firstFrame = requestAnimationFrame(() => show(first))
     const onClick = (e: MouseEvent) => {
       const t = (e.target as Element).closest<HTMLElement>('[data-term]')
       if (!t) return
       e.preventDefault()
       if (t.dataset.term !== 'scan') return toggle()
-      if (stateRef.current.open) scanUI()
+      if (stateRef.current.open && closeTimer.current === null) scanUI()
       else show('scan')
     }
     const onKey = (e: KeyboardEvent) => {
@@ -211,16 +251,28 @@ export default function FieldConsole({ first }: { first: Intent }) {
       const tag = (e.target as HTMLElement).tagName
       if ((e.key === '`' || e.key === '~') && tag !== 'TEXTAREA' && (tag !== 'INPUT' || e.target === field.current)) { e.preventDefault(); toggle() }
     }
+    const onHashChange = () => {
+      if (location.hash.startsWith('#report=')) show('report')
+    }
     document.addEventListener('click', onClick)
     document.addEventListener('keydown', onKey)
-    return () => { document.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey) }
+    window.addEventListener('hashchange', onHashChange)
+    return () => {
+      cancelAnimationFrame(firstFrame)
+      cancelAnimationFrame(revealFrame.current)
+      if (closeTimer.current !== null) clearTimeout(closeTimer.current)
+      clearTimers()
+      document.removeEventListener('click', onClick)
+      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('hashchange', onHashChange)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // stable view of state for the global listeners
   const stateRef = useRef({ open, full })
   stateRef.current = { open, full }
-  const toggle = () => (stateRef.current.open ? close() : show(undefined))
+  const toggle = () => (stateRef.current.open && closeTimer.current === null ? close() : show(undefined))
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     const h = hist.current
