@@ -12,6 +12,7 @@ export default function CaseLightbox({ images }: { images: CaseImage[] }) {
   const closeButton = useRef<HTMLButtonElement>(null)
   const triggerRef = useRef<HTMLAnchorElement | null>(null)
   const [idx, setIdx] = useState<number | null>(null)
+  const touch = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
     if (!images.length) return
@@ -93,7 +94,20 @@ export default function CaseLightbox({ images }: { images: CaseImage[] }) {
               </button>
             </span>
           </div>
-          <div className="cs-lb-stage" onClick={(e) => { if (e.target === e.currentTarget) close() }}>
+          <div
+            className="cs-lb-stage"
+            onClick={(e) => { if (e.target === e.currentTarget) close() }}
+            onTouchStart={(e) => { touch.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null }}
+            onTouchEnd={(e) => {
+              // one-finger swipe: sideways flips, down closes; pinch-zoom (two fingers) is left to the browser
+              const start = touch.current
+              touch.current = null
+              if (!start || (window.visualViewport?.scale ?? 1) > 1.01) return // zoomed in: a drag is panning
+              const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y
+              if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && images.length > 1) move(dx < 0 ? 1 : -1)
+              else if (dy > 80 && dy > Math.abs(dx)) close()
+            }}
+          >
             <img src={current.src} alt={current.caption} width={current.width} height={current.height} decoding="async" />
           </div>
         </div>

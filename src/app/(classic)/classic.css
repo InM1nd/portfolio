@@ -445,7 +445,8 @@ summary:hover .plus { background:var(--yellow); }
 .tl-details { padding:20px 22px 22px; min-height:200px; }
 html.js .tl-detail { display:none; } html.js .tl-detail.on { display:block; animation:fadeup .35s ease both; }
 .tl-detail + .tl-detail { margin-top:24px; } html.js .tl-detail + .tl-detail { margin-top:0; }
-.tl-dh { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:12px; }
+.tl-dh { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:12px; width:100%; padding:0; border:0; background:none; font:inherit; color:inherit; text-align:left; cursor:default; }
+.tl-dh i { display:none; }
 .tl-dh b { font-size:22px; }
 .tl-detail ul { padding-left:18px; display:grid; grid-template-columns:1fr 1fr; gap:8px 32px; font-size:15px; color:#2B2925; }
 .tl-detail li::marker { color:var(--orange); }
@@ -567,7 +568,7 @@ html.js .tl-detail { display:none; } html.js .tl-detail.on { display:block; anim
 .nf-stripes { margin:64px 0 0; }
 
 /* ───────── mobile enhanced (≤900px): compact header + menu, corner-bracket stripes, CTA grid, timeline list */
-.mbtn, .mnav, .swoosh-m, .tl-mlist { display:none; }
+.mbtn, .mnav, .swoosh-m { display:none; }
 @media (max-width:900px) {
   html { scroll-padding-top:68px; }
   .side { height:56px; padding:0; justify-content:space-between; }
@@ -638,13 +639,6 @@ html.js .tl-detail { display:none; } html.js .tl-detail.on { display:block; anim
 }
 @media (max-width:600px) {
   .tl-chart { display:none; }
-  .tl-mlist { display:grid; gap:6px; padding:14px; border-bottom:1.5px solid var(--ink); }
-  .tl-mlist button { display:grid; grid-template-columns:12px 1fr; grid-template-areas:"dot when" "dot what"; column-gap:12px; align-items:center; text-align:left;
-    padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; background:var(--paper); font:inherit; color:var(--ink); cursor:pointer; }
-  .tl-mlist button i { grid-area:dot; width:12px; height:100%; min-height:30px; border-radius:4px; border:1.5px solid var(--ink); }
-  .tl-mlist button .mono { grid-area:when; font-size:10px; color:var(--muted); }
-  .tl-mlist button b { grid-area:what; font-weight:600; font-size:15px; }
-  .tl-mlist button.on { border-color:var(--ink); background:var(--card); box-shadow:0 3px 0 var(--ink); }
 }
 @keyframes mnav-in { from { opacity:0; transform:translateY(-8px); } }
 @keyframes mnav-item { from { opacity:0; transform:translateY(10px); } }
@@ -675,7 +669,7 @@ html.js .tl-detail { display:none; } html.js .tl-detail.on { display:block; anim
 
 /* print: a clean one-column paper version of the manual */
 @media print {
-  .side, .runhead, .swoosh, .swoosh-m, .blinds, .jd, .foot-jd, .foot-stripes, .mbtn, .mnav, .tab, .filters, .acts, .macts, .tlinks, .cs-next, .skip, .chan-copy, .tl-mlist { display:none !important; }
+  .side, .runhead, .swoosh, .swoosh-m, .blinds, .jd, .foot-jd, .foot-stripes, .mbtn, .mnav, .tab, .filters, .acts, .macts, .tlinks, .cs-next, .skip, .chan-copy { display:none !important; }
   .cl { display:block; background:#fff; }
   html.js .rv, .rv { opacity:1 !important; transform:none !important; }
   .sec { padding:24px 0; border-bottom:1px solid #999; break-inside:avoid-page; }
@@ -951,3 +945,96 @@ html:has(.cs-lb[open]) { overflow:hidden; }
   html.smooth { scroll-behavior:auto; }
   .cl details::details-content { transition:none; }
 }
+
+/* ───── touch quality of life: ~44px hit areas without moving the layout */
+@media (pointer:coarse), (max-width:900px) {
+  .how summary, .foot-jd, .cs-more a, .cs-more .cs-share { position:relative; }
+  .how summary::before, .foot-jd::before, .cs-more a::before, .cs-more .cs-share::before { content:""; position:absolute; inset:-13px -6px; }
+  .chan-copy { width:44px; height:44px; }
+}
+@media (max-width:600px) {
+  .cs-page .runhead .rh-name { display:none; }
+  /* the address fits on one line once the label column narrows — no more "gmail / .com" split */
+  .chan a { grid-template-columns:64px minmax(0,1fr) auto; gap:12px; }
+  .chan a span:nth-child(2) { overflow-wrap:normal; word-break:normal; }
+  .chan li.has-copy a span:last-child { display:none; } /* the copy button sits right there; the arrow only crowded the address */
+}
+
+/* ───── phone compaction (preview): one block, screen only, so deleting it restores the old phone layout */
+@media screen and (max-width:600px) {
+  /* Selected work: tighter rhythm, compact spec card (facts stay), actions side by side */
+  .entry { padding:32px 0; gap:18px; }
+  .ctrl-hd { padding:8px 12px; }
+  .tiles div { padding:8px 12px; }
+  .tiles dt { margin-bottom:4px; }
+  .tiles dd { font-size:13.5px; }
+  .acts { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:10px; }
+  .acts .act.primary { grid-column:1 / -1; }
+  .acts .act { min-height:44px; padding:10px 12px; }
+  .acts .act:nth-child(2):last-child { grid-column:1 / -1; } /* a lone secondary takes the full row */
+
+  /* More work: shorter thumbnails — descriptions stay whole */
+  .wthumb img, .wthumb .mono-ph { aspect-ratio:2/1; }
+
+  /* Experience: the detail blocks become an accordion — header always visible, one body open */
+  .tl-details { padding:0; min-height:0; }
+  html.js .tl-detail { display:grid; grid-template-rows:auto 0fr; transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1); animation:none; }
+  html.js .tl-detail.on { grid-template-rows:auto 1fr; }
+  .tl-detail + .tl-detail, html.js .tl-detail + .tl-detail { margin-top:0; border-top:1px solid var(--line); }
+  .tl-dh { display:grid; grid-template-columns:12px minmax(0,1fr) 30px; grid-template-areas:"dot when plus" "dot what plus" "dot role plus"; column-gap:12px; row-gap:3px;
+    padding:14px 16px; margin:0; cursor:pointer; transition:background .2s; }
+  .tl-dh { align-items:center; }
+  .tl-dh i { display:block; grid-area:dot; align-self:stretch; width:12px; border-radius:4px; border:1.5px solid var(--ink); }
+  .tl-dh .mono { grid-area:when; font-size:10px; }
+  .tl-dh b { grid-area:what; font-size:18px; }
+  .tl-dh .jrole { grid-area:role; font-size:13px; }
+  .tl-dh::after { content:""; grid-area:plus; align-self:center; width:28px; height:28px; border:1.5px solid var(--ink); border-radius:50%;
+    background:linear-gradient(var(--ink),var(--ink)) center/11px 2px no-repeat, linear-gradient(var(--ink),var(--ink)) center/2px 11px no-repeat, var(--paper);
+    transition:transform .4s cubic-bezier(.3,1.5,.5,1), background-color .2s; }
+  .tl-detail.on .tl-dh { background:var(--card); }
+  .tl-detail.on .tl-dh::after { transform:rotate(135deg); background-color:var(--orange); }
+  .tl-detail.empty .tl-dh { cursor:default; }
+  .tl-detail.empty .tl-dh::after { display:none; }
+  .tl-body { overflow:hidden; min-height:0; background:var(--card); }
+  .tl-body > div { padding:2px 16px 18px 40px; }
+  .tl-detail .tl-body ul { font-size:14.5px; }
+
+  /* Education repeats the timeline's study entries (same degree, place, years) */
+  .three .edu { display:none; }
+
+  /* Events: the stickers keep their proportions, just smaller, and overlap in a loose stagger */
+  .stickers { display:grid; grid-template-columns:1fr; gap:0; padding:20px 4px 12px; }
+  .stk { zoom:.8; }
+  .stk:nth-child(odd) { justify-self:start; }
+  .stk:nth-child(even) { justify-self:end; margin-top:-90px; }
+  .stk:hover, .stk:focus-visible, .stk:active { z-index:2; }
+}
+
+/* ───── mobile menu: the five stripes wipe across on open and on close (stagger red → ink) */
+@media (max-width:900px) {
+  .mnav-wipe { position:fixed; left:0; right:0; top:56px; bottom:0; z-index:3; display:flex; flex-direction:column; pointer-events:none; }
+  .mnav-wipe i { flex:1; transform:translateX(-101%); }
+  .mnav-wipe i:nth-child(1) { background:var(--red); } .mnav-wipe i:nth-child(2) { background:var(--orange); animation-delay:20ms !important; }
+  .mnav-wipe i:nth-child(3) { background:var(--yellow); animation-delay:40ms !important; } .mnav-wipe i:nth-child(4) { background:var(--teal); animation-delay:60ms !important; }
+  .mnav-wipe i:nth-child(5) { background:var(--ink); animation-delay:80ms !important; }
+  .mnav.open .mnav-wipe i { animation:mnav-wipe .48s cubic-bezier(.7,0,.25,1) both; }
+  .mnav.closing .mnav-wipe i { animation:mnav-wipe-out .48s cubic-bezier(.7,0,.25,1) both; }
+
+  /* the panel itself only exists between the stripes' cover and reveal */
+  .mnav.open { animation:mnav-bg-in .56s both; }
+  .mnav.closing { animation:mnav-bg-out .56s both; }
+  .mnav.closing > :not(.mnav-wipe) { animation:mnav-vanish .56s both; }
+
+  /* content arrives behind the stripes, sliding the same way they travel */
+  .mnav-list li { animation-name:mnav-item-x; animation-delay:calc(var(--i) * 50ms + 300ms); }
+  .mnav-status, .mnav-acts, .mnav-links { animation-delay:calc(var(--i) * 45ms + 300ms); }
+  .mnav-stripes i { animation-delay:.3s; }
+  .mnav-stripes i:nth-child(2) { animation-delay:.35s; } .mnav-stripes i:nth-child(3) { animation-delay:.4s; }
+  .mnav-stripes i:nth-child(4) { animation-delay:.45s; } .mnav-stripes i:nth-child(5) { animation-delay:.5s; }
+}
+@keyframes mnav-wipe { 0% { transform:translateX(-101%); } 40%, 58% { transform:translateX(0); } 100% { transform:translateX(101%); } }
+@keyframes mnav-wipe-out { 0% { transform:translateX(-101%); } 40%, 58% { transform:translateX(0); } 100% { transform:translateX(101%); } }
+@keyframes mnav-bg-in { 0%, 48% { background:transparent; border-top-color:transparent; } 49%, 100% { background:var(--bg) var(--grain); border-top-color:var(--ink); } }
+@keyframes mnav-bg-out { 0%, 48% { background:var(--bg) var(--grain); border-top-color:var(--ink); } 49%, 100% { background:transparent; border-top-color:transparent; } }
+@keyframes mnav-vanish { 0%, 48% { opacity:1; } 49%, 100% { opacity:0; } }
+@keyframes mnav-item-x { from { opacity:0; transform:translateX(-28px); } }

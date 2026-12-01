@@ -41,7 +41,7 @@ const BARS: Bar[] = [
 ]
 
 export default function Timeline({ now }: { now: string }) {
-  const [active, setActive] = useState(BARS[0].id)
+  const [active, setActive] = useState<string | null>(BARS[0].id)
   return (
     <div className="tl rv">
       <div className="tl-legend mono muted">
@@ -89,45 +89,47 @@ export default function Timeline({ now }: { now: string }) {
           </div>
         </div>
       </div>
-      {/* phones: the chart is too small to tap, so the same bars become a list */}
-      <div className="tl-mlist" role="group" aria-label="Roles and study">
-        {BARS.map((b) => (
-          <button
-            key={b.id}
-            type="button"
-            className={active === b.id ? 'on' : undefined}
-            aria-pressed={active === b.id}
-            onClick={(e) => {
-              setActive(b.id)
-              // the details sit below the list — bring them into view on a phone
-              const d = e.currentTarget.closest('.tl')?.querySelector('.tl-details')
-              requestAnimationFrame(() => d?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
-            }}
-          >
-            <i className={`c-${b.tone}`} aria-hidden="true" />
-            <span className="mono">{b.dates}</span>
-            <b>{b.title}</b>
-          </button>
-        ))}
-      </div>
+      {/* phones: the chart is hidden and these same blocks become an accordion (one open at a time) */}
       <div className="tl-details">
-        {BARS.map((b) => (
-          <div key={b.id} className={`tl-detail${active === b.id ? ' on' : ''}`}>
-            <div className="tl-dh">
-              <span className="mono muted">{b.dates}</span>
-              <b className="wide">{b.title}</b>
-              <span className="jrole">{b.sub}</span>
+        {BARS.map((b) => {
+          const on = active === b.id
+          const empty = !b.points.length && !b.stack
+          return (
+            <div key={b.id} className={`tl-detail${on ? ' on' : ''}${empty ? ' empty' : ''}`}>
+              <button
+                type="button"
+                className="tl-dh"
+                aria-expanded={on}
+                onClick={(e) => {
+                  if (!matchMedia('(max-width:600px)').matches || empty) return
+                  const head = e.currentTarget
+                  setActive(on ? null : b.id)
+                  // an item closing above can pull this header off-screen — bring it back once the motion settles
+                  setTimeout(() => { if (head.getBoundingClientRect().top < 64) head.scrollIntoView({ block: 'start', behavior: 'smooth' }) }, 380)
+                }}
+              >
+                <i className={`c-${b.tone}`} aria-hidden="true" />
+                <span className="mono muted">{b.dates}</span>
+                <b className="wide">{b.title}</b>
+                <span className="jrole">{b.sub}</span>
+              </button>
+              {!empty && (
+                <div className="tl-body">
+                  <div>
+                    {b.points.length > 0 && (
+                      <ul>
+                        {b.points.map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {b.stack && <p className="mono muted jstack">{b.stack}</p>}
+                  </div>
+                </div>
+              )}
             </div>
-            {b.points.length > 0 && (
-              <ul>
-                {b.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-            )}
-            {b.stack && <p className="mono muted jstack">{b.stack}</p>}
-          </div>
-        ))}
+          )
+        })}
       </div>
     </div>
   )

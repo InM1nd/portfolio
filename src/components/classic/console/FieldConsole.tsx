@@ -7,7 +7,7 @@ import { CONTACTS, PROFILE } from '@/content/profile'
 import { FEATURED, MORE_WORK, PROJECTS, bySlug } from '@/content/projects'
 import { span } from '../format'
 import Report from './Report'
-import ScanPanel from './ScanPanel'
+import ScanPanel, { canAutoFocus } from './ScanPanel'
 import { decodeResult, scan } from './scan'
 import { hit } from '@/lib/track'
 
@@ -77,7 +77,7 @@ export default function FieldConsole({ first }: { first: Intent }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [print, lines, later])
   const scanUI = useCallback(() => {
-    if (last.current === 'scan') return void out.current?.querySelector<HTMLTextAreaElement>('.scan-ta:not(:disabled)')?.focus()
+    if (last.current === 'scan') return void (canAutoFocus() && out.current?.querySelector<HTMLTextAreaElement>('.scan-ta:not(:disabled)')?.focus())
     print(<ScanPanel onRun={runScan} />)
     last.current = 'scan'
   }, [print, runScan])
@@ -134,7 +134,7 @@ export default function FieldConsole({ first }: { first: Intent }) {
     })
     boot(intent)
     // the scanner focuses its own textarea
-    if (intent !== 'scan') later(() => field.current?.focus({ preventScroll: true }), 60)
+    if (intent !== 'scan' && canAutoFocus()) later(() => field.current?.focus({ preventScroll: true }), 60)
   }, [boot, later])
 
   const close = useCallback(() => {
@@ -270,6 +270,9 @@ export default function FieldConsole({ first }: { first: Intent }) {
   }, [])
 
   // stable view of state for the global listeners
+  // drawer: drag the bar down to dismiss, like any bottom sheet
+  const dragY = useRef<number | null>(null)
+  const sheet = useRef<HTMLDivElement>(null)
   const stateRef = useRef({ open, full })
   stateRef.current = { open, full }
   const toggle = () => (stateRef.current.open && closeTimer.current === null ? close() : show(undefined))
@@ -291,11 +294,26 @@ export default function FieldConsole({ first }: { first: Intent }) {
   if (!open) return null
   return (
     <div className={`term open${shown ? ' shown' : ''}${full ? ' full' : ''}`} role="dialog" aria-modal={full} aria-label="Field console">
-      <div className="term-in">
-        <div className="term-bar">
+      <div className="term-in" ref={sheet}>
+        <div
+          className="term-bar"
+          onTouchStart={(e) => { dragY.current = full ? null : e.touches[0].clientY }}
+          onTouchMove={(e) => {
+            if (dragY.current === null || !sheet.current) return
+            sheet.current.style.transition = 'none'
+            sheet.current.style.transform = `translateY(${Math.max(0, e.touches[0].clientY - dragY.current)}px)`
+          }}
+          onTouchEnd={(e) => {
+            if (dragY.current === null || !sheet.current) return
+            const dy = e.changedTouches[0].clientY - dragY.current
+            dragY.current = null
+            sheet.current.style.transition = sheet.current.style.transform = ''
+            if (dy > 80) close()
+          }}
+        >
           <span className="term-plate"><i />OZ-21<span className="tp-long"> · field console</span></span>
           <span className="term-hint">type help · tab completes · esc leaves</span>
-          <button type="button" className="term-x term-fs" aria-pressed={full} onClick={() => { setFull((f) => !f); field.current?.focus() }}>
+          <button type="button" className="term-x term-fs" aria-pressed={full} onClick={() => { setFull((f) => !f); if (canAutoFocus()) field.current?.focus() }}>
             {full ? '⤡ Drawer' : '⤢ Full screen'}
           </button>
           <button type="button" className="term-x" onClick={close}>Close ✕</button>

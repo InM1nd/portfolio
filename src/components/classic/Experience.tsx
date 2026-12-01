@@ -59,7 +59,7 @@ export default function Experience({ now }: { now: string }) {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="edu">
           <p className="mono muted sub">Education</p>
           <ul className="list tools">
             {EDUCATION.map(([title, place]) => (

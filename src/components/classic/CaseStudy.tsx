@@ -89,7 +89,7 @@ export default function CaseStudy({ study }: { study: Study }) {
     <>
       <div className="runhead mono muted">
         <span>
-          {project?.featured ? 'Case file' : 'Additional case'} · {String(nav.index + 1).padStart(2, '0')} / {String(nav.total).padStart(2, '0')} · {name}
+          {project?.featured ? 'Case file' : 'Additional case'} · {String(nav.index + 1).padStart(2, '0')} / {String(nav.total).padStart(2, '0')}<span className="rh-name"> · {name}</span>
         </span>
         <a className="rh-sec" href="/#work">
           ← All work
