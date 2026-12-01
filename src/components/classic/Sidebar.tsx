@@ -51,7 +51,8 @@ export default function Sidebar({ home = true }: { home?: boolean }) {
             <dt>Local time</dt>
             <dd>
               <time className="vt" suppressHydrationWarning>--:--</time>{' '}
-              <span className="vz" suppressHydrationWarning />
+              {/* non-empty on purpose: CLOCK rewrites this text before hydration, and an empty node would become a structural mismatch */}
+              <span className="vz" suppressHydrationWarning>CET</span>
             </dd>
           </dl>
           <script dangerouslySetInnerHTML={{ __html: CLOCK }} />

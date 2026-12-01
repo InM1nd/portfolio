@@ -65,7 +65,7 @@ export default function RootLayout({
 }>) {
   // Bare on purpose: the classic site and /terminal bring their own fonts, CSS and chrome.
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning>
         {children}
         <SiteAnalytics />
