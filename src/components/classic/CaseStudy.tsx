@@ -1,5 +1,5 @@
 import { bySlug } from '@/content/projects'
-import { PROFILE } from '@/content/profile'
+import { PROFILE, REFERENCES } from '@/content/profile'
 import type { CaseImage, ClassicCaseStudy as Study } from '@/lib/case-studies'
 import { classicCaseNav } from '@/lib/classic-case-studies'
 import Art from './Art'
@@ -143,6 +143,12 @@ export default function CaseStudy({ study }: { study: Study }) {
             {actions.map((a, i) => (
               <a key={a.href} className={`act${i === 0 ? ' primary' : ''}`} href={a.href} {...ext(a.external)}>
                 <span>{a.label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+            {REFERENCES.filter((r) => r.project === study.slug).flatMap((r) => r.docs).map((d) => (
+              <a key={d.href} className="act" href={d.href} target="_blank" rel="noopener">
+                <span>{d.label} · {d.lang}</span>
                 <span aria-hidden="true">↗</span>
               </a>
             ))}

@@ -18,6 +18,10 @@ export type CaseStudy = {
   name: string
   title: string
   classicTitle: string
+  /** Classic case page: longer copy. Facts only — sourced from the repo, the CV or the employer's letters. */
+  context?: string[]
+  ownership?: string[]
+  outcome?: string[]
   kicker: string
   lead: string
   role?: string
@@ -31,11 +35,7 @@ export type CaseStudy = {
   images: CaseImage[]
 }
 
-export type ClassicCaseStudy = Omit<CaseStudy, 'title'> & {
-  context?: string[]
-  ownership?: string[]
-  outcome?: string[]
-}
+export type ClassicCaseStudy = Omit<CaseStudy, 'title'>
 
 const img = (
   file: string,
@@ -64,6 +64,17 @@ export const CASE_STUDIES: CaseStudy[] = [
     status: 'Working demo with simulated data',
     live: 'https://fit-loyality.vercel.app/',
     stack: ['Next.js', 'TypeScript', 'Tailwind v4', 'Radix / shadcn', 'Motion', 'Recharts', 'Zod'],
+    context: [
+      "Independent boutique studios in the DACH region run on booking systems such as Eversports or Magicline, but have no simple way to see which members are drifting away before they cancel.",
+      "FitLoyalty is my own product idea: a retention tool a studio can put its own brand on. This version is a working front end with simulated data, built to take into sales and design-partner conversations.",
+    ],
+    ownership: [
+      "Solo — concept, product design and the whole front end: the landing page, the owner dashboard (overview, briefing, members, rewards, journeys, analytics, settings) and the member app.",
+    ],
+    outcome: [
+      "A live demo of the full owner flow and the member app, in English and German, with a guided tour and a setup wizard. CI runs lint, typecheck, Vitest and the build on every push.",
+      "Integrations with booking systems, WhatsApp, payments and wearables are not built yet — the demo data is simulated, and the product says so.",
+    ],
     decisions: [
       {
         emphasis: "Numbers first, then today's actions.",
@@ -76,6 +87,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         emphasis: 'Privacy by design.',
         text: "Privacy by design. The churn check reads the studio's CSV in the browser, so member data never leaves the device.",
+      },
+      {
+        emphasis: "Thresholds you can read.",
+        text: "Thresholds you can read. The churn check flags members inactive for 14–29 days as the churn window and 30+ days as lapsed, so the owner can see exactly why someone is on the list.",
       },
     ],
     images: [
@@ -140,6 +155,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     status: 'Demo, providers simulated',
     live: 'https://piplet.vercel.app/dashboard',
     stack: ['Next.js Server Actions', 'TypeScript', 'Zod domain schemas', 'provider adapters'],
+    context: [
+      "Teams producing social-media ads with AI video juggle several providers, each with its own models, limits and prices. One brief often needs 5–10 variants, and jobs queue or fail unpredictably.",
+    ],
+    ownership: [
+      "Product design and the front end of a client demo: dashboard, create flow, batch tracking, library, presets and settings, in English and Ukrainian.",
+    ],
+    outcome: [
+      "A clickable demo with simulated providers, in-memory data and a deterministic job simulation, so every state — including failures and refunds — can be shown on a call.",
+      "The path to production is written down (database, auth, real providers, background jobs, storage, billing); none of it is built yet.",
+    ],
     decisions: [
       {
         emphasis: 'The form adapts to the model.',
@@ -152,6 +177,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         emphasis: 'Every job has a visible state',
         text: 'Every job has a visible state — queued, processing, ready or failed — with retry and cancel, and credits are refunded automatically on failure.',
+      },
+      {
+        emphasis: "Providers behind one interface.",
+        text: "Providers behind one interface. Kling, fal and Runway adapters sit behind one provider interface and registry, each with its own concurrency limit, so a new provider does not touch the UI.",
       },
     ],
     images: [
@@ -171,6 +200,15 @@ export const CASE_STUDIES: CaseStudy[] = [
     access: 'Google SSO, company domain only (no public link)',
     note: 'Names and emails are blurred.',
     stack: ['Next.js', 'TypeScript', 'Google SSO'],
+    context: [
+      "OBRIO is organised by functions and by product streams at the same time. A plain org chart shows reporting lines, but not who works on which product.",
+    ],
+    ownership: [
+      "Contract role, Jan – Jul 2025: product UX/UI, information architecture and the front end in Next.js and TypeScript, with Google SSO restricted to the company domain.",
+    ],
+    outcome: [
+      "Used by 300+ employees to find people and understand the structure. The tool is internal, so names and emails in the screenshots are blurred.",
+    ],
     decisions: [
       {
         emphasis: 'A matrix instead of a tree.',
@@ -201,6 +239,15 @@ export const CASE_STUDIES: CaseStudy[] = [
       'A personal tool for finding a flat in Vienna. Listings come with missing or contradicting costs, so the interface is built around confidence, not just numbers.',
     status: 'Private tool (no public link)',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Inngest', 'Vercel AI SDK', 'Playwright'],
+    context: [
+      "Flat hunting in Vienna means the same flat on several portals and costs that are missing or contradict each other. I built AppScanner for my own search.",
+    ],
+    ownership: [
+      "Solo, full stack: the Next.js app, adapters for six portals, a Python fallback worker, background jobs, the cost and score logic, and the CI pipeline.",
+    ],
+    outcome: [
+      "A private, single-user tool behind an owner-only login. Every change goes through CI: unit and integration tests on PostgreSQL, and Playwright end-to-end tests with axe accessibility checks.",
+    ],
     decisions: [
       {
         emphasis: 'Known, likely, unknown.',
@@ -213,6 +260,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         emphasis: 'AI with receipts.',
         text: 'AI with receipts. Values extracted by a model must quote the source text, otherwise they are shown as "unclear" instead of a guess.',
+      },
+      {
+        emphasis: "Polite crawling.",
+        text: "Polite crawling. Fetching goes through a safe-fetch layer with a robots.txt parser and rate limiting; a separate worker handles the one portal that needs a real browser.",
       },
     ],
     images: [
@@ -230,6 +281,15 @@ export const CASE_STUDIES: CaseStudy[] = [
       'A shared planner for group trips: itinerary, map, budget and documents in one place, with places imported straight from TikTok, Instagram and YouTube posts.',
     live: 'https://tripweave-six.vercel.app/',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Leaflet', 'LLM APIs'],
+    context: [
+      "Group trips get planned across chats, spreadsheets and saved posts. TripWeave puts the itinerary, map, budget and documents in one place the whole group can see.",
+    ],
+    ownership: [
+      "Solo product, design and build, developed with AI coding assistants: Next.js, PostgreSQL through Prisma on Supabase, Supabase auth and Leaflet maps.",
+    ],
+    outcome: [
+      "Live and installable as a PWA with an offline page. Trips are shared by invite link with owner, admin and member roles.",
+    ],
     decisions: [
       {
         emphasis: 'A board, not a spreadsheet.',
@@ -242,6 +302,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         emphasis: 'From saved post to plan.',
         text: 'From saved post to plan. Vision and text models turn a social post into a place on the map, with a fallback between providers.',
+      },
+      {
+        emphasis: "Several models, one call.",
+        text: "Several models, one call. The AI layer falls back across Groq, OpenRouter and Gemini, so imports and suggestions keep working when one provider is down or rate-limited.",
       },
     ],
     images: [
@@ -297,14 +361,39 @@ const JOBBER: ClassicCaseStudy = {
   slug: 'jobber',
   name: 'Jobber',
   classicTitle: 'Job-search assistant and tracker',
-  kicker: 'Own product · 2026',
-  lead: 'I built Jobber for my own job search.',
-  role: 'Product owner',
-  ownership: ['I own the specs, priorities, and key product decisions. AI coding agents write most of the code under my review.'],
-  decisions: [
-    { emphasis: 'Expose an API for my agents.', text: 'Expose an API for my agents. My own AI agents use Jobber through its API.' },
+  kicker: 'Own product · Telegram Mini App and web · 2026',
+  lead: 'A calm job-search assistant: it collects roles from many sources, scores them against my profile and keeps every application in one tracker. I run it as the product owner; AI coding agents write most of the code under my review.',
+  role: 'Product owner — specs and key decisions',
+  status: 'Live · invite-only',
+  live: 'https://jobber-check.vercel.app/',
+  context: [
+    'A job search spreads across ATS boards, job sites and threads, with the same role posted several times and most listings irrelevant. Jobber collects them in one place and does the first pass for me.',
   ],
-  stack: ['Next.js', 'TypeScript'],
+  ownership: [
+    'I own the spec — SPEC.md is the contract, with invariants and a bug log — the priorities and every key decision, and I review what the agents write. The repo carries explicit rules for coding agents.',
+  ],
+  decisions: [
+      {
+        emphasis: "One pool, no duplicates.",
+        text: "One pool, no duplicates. ATS boards (Greenhouse, Lever, Ashby, Workable, Personio and others), job boards and the HN “Who is hiring” thread feed one pool, de-duplicated by link and by company, title and place.",
+      },
+      {
+        emphasis: "Cheap filter first, AI second.",
+        text: "Cheap filter first, AI second. A rule-based prefilter runs before Gemini scores jobs in batches; my past skip decisions tune the scoring, and strong matches get a second check.",
+      },
+      {
+        emphasis: "Drafts, never sends.",
+        text: "Drafts, never sends. Cover letters and form answers stay drafts, and a fact guard flags any claim that nothing on my record backs up.",
+      },
+      {
+        emphasis: "Built for agents too.",
+        text: "Built for agents too. An agent API and an MCP server let my own AI agents list, add and update jobs; writes are opt-in.",
+      },
+  ],
+  outcome: [
+    'Live as a Telegram Mini App and on the web, for me and friends with an invite code. Telegram sign-in is verified, stored keys are encrypted, every table has row-level security, and AI use runs on daily budgets.',
+  ],
+  stack: ['Next.js', 'TypeScript', 'Supabase Postgres', 'Prisma', 'grammY', 'Gemini', 'MCP SDK', 'Vitest'],
   images: [],
 }
 

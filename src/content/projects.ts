@@ -61,7 +61,7 @@ export const PROJECTS: Project[] = [
     classic: {
       kicker: 'Own product · 2026',
       summary:
-        'White-label retention platform for independent DACH fitness studios: it turns attendance data into a daily retention briefing for the owner.',
+        "A white-label retention product for independent boutique fitness studios in the DACH region. Owners get a daily briefing of who is drifting away and what it costs; members get an app in the studio’s own brand with streaks and rewards. A working demo on simulated data, built for sales and design-partner calls.",
       note: ['Note', 'Working demo — all data is simulated.'],
       caption: 'Owner dashboard',
       statusLine: 'Demo · simulated data',
@@ -77,10 +77,11 @@ export const PROJECTS: Project[] = [
     outcome:
       'Built for independent DACH studios: turns attendance data into a daily retention briefing. Demo, all data simulated.',
     highlights: [
-      'Today view: who needs a touch, MRR in the save queue, WhatsApp drafts',
-      'Owner dashboard with Recharts — churn, cohorts, protected revenue',
-      'Separate member app with streaks and rewards',
-      'White-label, EN / DE; Churn-Check parses a CSV in the browser',
+      "Today view: members in the 14–29-day churn window, revenue at stake and a ready message per row",
+      "Churn-Check reads an Eversports or Magicline CSV in the browser — member data never leaves the device",
+      "Owner dashboard: members, briefing, rewards, journeys and cohort analytics",
+      "Member app with streaks, points and rewards in the studio’s colours, logo and name",
+      "EN / DE, guided tour and setup wizard; CI runs lint, typecheck, Vitest and build",
     ],
     stack: ['Next.js 16', 'TypeScript', 'Tailwind v4', 'Motion', 'Recharts', 'Zod', 'Vitest', 'EN/DE'],
     status: 'DEMO',
@@ -114,11 +115,12 @@ export const PROJECTS: Project[] = [
     year: '2025',
     role: 'Frontend Developer & Designer',
     outcome:
-      'One of two developers at a 50-person Vienna agency. Rebuilt the website from Webflow on Next.js and Sanity, in German and English: bold type, video everywhere, an interactive 3D footer, and case pages the team fills in themselves.',
+      'Frontend developer and designer at a Vienna social-media and creator-marketing agency, working directly with the CTO. Rebuilt the website from Webflow on Next.js and Sanity, in German and English: bold type, video everywhere, an interactive 3D footer, and case pages the team fills in themselves.',
     highlights: [
-      'One component library shared with the client portal and internal tools',
-      'About 300 tests run in CI before every build; led the SEO side of the migration',
-      'Internal tools — a content portal, a community inbox, and the GEO tool interface — stay off the page, they contain client data',
+      "Bilingual DE / EN website on Next.js 16 and Sanity 5 — the CTO credits it with noticeably better conversion",
+      "Content Portal for clients built almost from scratch; Community Inbox redesigned; GEO tool interface improved",
+      "One component library shared by the website, the portal and internal tools; ~300 contract tests in CI",
+      "The internal tools contain client data, so only the website is shown",
     ],
     stack: ['Next.js App Router', 'Sanity', 'TypeScript', 'Vercel', 'Playwright', 'GitHub Actions'],
     status: 'LIVE',
@@ -132,7 +134,7 @@ export const PROJECTS: Project[] = [
     slug: 'piplet',
     title: 'Piplet',
     kind: 'web',
-    card: { meta: '2026 · design + frontend', blurb: 'One brief becomes 5–10 ad variants across AI video providers, tracked until ready.' },
+    card: { meta: "2026 · design + frontend", blurb: "A command centre for teams producing social-media ads with AI video. One brief becomes 5–10 variants across providers, and every job is tracked from queue to review, with a live cost estimate and credits refunded on failure. Client demo: providers are simulated." },
     code: 'PIPLET_ADS',
     name: 'PIPLET',
     group: 'CASE STUDIES',
@@ -142,9 +144,10 @@ export const PROJECTS: Project[] = [
     outcome:
       'A command centre for teams producing social-media ads with AI video: one brief becomes 5–10 variants, generated through different providers and tracked until they are ready to review.',
     highlights: [
-      'Every field on the create screen comes from what the selected model can do',
-      'Live price and queue estimate update while the batch is configured',
-      'Each job shows queued, processing, ready or failed, with retry, cancel and an automatic credit refund',
+      "Create screen built from each model’s capabilities, with presets, prompt variables and a live cost and queue estimate",
+      "Batch page follows every job — queued, processing, ready or failed — with retry, cancel, remix and duplicate",
+      "Kling, fal and Runway adapters behind one provider interface, each with its own concurrency limit",
+      "Zod domain schemas, mutations only through Server Actions, credits reserved and refunded on failure",
     ],
     stack: ['Next.js Server Actions', 'TypeScript', 'Zod domain schemas', 'provider adapters'],
     status: 'DEMO',
@@ -161,7 +164,7 @@ export const PROJECTS: Project[] = [
     featured: 4,
     classic: {
       kicker: 'Contract · 2025',
-      summary: 'Internal org-structure dashboard used by 300+ employees, behind Google sign-in restricted to the company domain.',
+      summary: "An internal dashboard that shows how a 300+-person company is organised — by functions and by product streams at the same time. Employees find people through a matrix, a classic org chart or a filterable directory, behind Google sign-in restricted to the company domain.",
       note: ['NDA', 'Internal tool — no public link.'],
       image: '/case-studies/obrio/02-org.webp',
       caption: 'Org view',
@@ -178,9 +181,10 @@ export const PROJECTS: Project[] = [
     outcome:
       'Internal org-structure dashboard used by 300+ employees. Designed and built with a clear information hierarchy for navigating teams.',
     highlights: [
-      'Company org structure, navigable by team',
-      'Google sign-in, restricted to the company domain',
-      'Information hierarchy aimed at fast discovery',
+      "Matrix of verticals × product streams, plus an org chart for reporting lines",
+      "Searchable directory with filters by vertical, stream and grade",
+      "Glossary of internal terms for new joiners",
+      "Google SSO, restricted to the company domain",
     ],
     stack: ['Next.js', 'TypeScript', 'Google SSO'],
     status: 'NDA',
@@ -202,7 +206,7 @@ export const PROJECTS: Project[] = [
     classic: {
       kicker: 'Own product',
       summary:
-        "A job-search assistant and tracker I built for my own search. I'm the product owner — specs and key decisions. AI coding agents write most of the code under my review, and my agents use its API.",
+        "A job-search assistant I run as product owner. It pulls roles from ATS boards and job sites into one de-duplicated pool, scores each against my profile with Gemini, and tracks every application from “to apply” to offer. AI coding agents write most of the code under my review; my own agents use it through an API and an MCP server.",
       caption: 'jobber-check.vercel.app',
       statusLine: 'Live',
       spec: 'JB-26',
@@ -217,9 +221,11 @@ export const PROJECTS: Project[] = [
     outcome:
       'A job-search assistant and tracker built for my own search. I write the specs and make the key decisions; AI coding agents write most of the code under my review.',
     highlights: [
-      'I own the product: specs, priorities and every key decision',
-      'AI coding agents write most of the code; I review it',
-      'Exposes an API that my own AI agents use',
+      "Sources: ATS boards (Greenhouse, Lever, Ashby, Workable, Personio…), job boards and the HN “Who is hiring” thread",
+      "Rule-based prefilter, then Gemini scoring tuned by my past skip decisions; strong matches get a second check",
+      "Swipe review deck and a tracker: to apply → applied → interview → offer",
+      "Draft cover letters with a fact guard that flags unbacked claims — nothing is ever sent to an employer",
+      "Agent API and an MCP server for Claude; Telegram sign-in, encrypted keys, row-level security",
     ],
     stack: ['Next.js', 'TypeScript', 'API for agents'],
     status: 'LIVE',
@@ -236,7 +242,7 @@ export const PROJECTS: Project[] = [
     slug: 'buzzle',
     title: 'Buzzle',
     kind: 'mobile',
-    card: { meta: '2026 · Expo', blurb: 'Android app and Telegram Mini App. No account, no ads, nothing to buy.' },
+    card: { meta: "2026 · Expo", blurb: "A cozy idle game about a bee hive with a daily honeycomb puzzle — the same seed for everyone. Android app and Telegram Mini App; no account, no ads, nothing to buy." },
     code: 'BUZZLE_HIVE',
     name: 'BUZZLE',
     group: 'PRODUCTS',
@@ -246,9 +252,11 @@ export const PROJECTS: Project[] = [
     outcome:
       'Android app and Telegram Mini App. The hive makes honey while it is closed; a daily honeycomb puzzle earns more. No account, no ads, nothing to buy. English, Ukrainian and Russian.',
     highlights: [
-      'Play in the browser, in Telegram, or from the Android APK (v1.6.0)',
-      'Offline hive progress, a flower garden, and a daily hex puzzle with a shared seed',
-      'Progress stays on the device, or in Telegram CloudStorage inside Telegram',
+      "Play in the browser, in Telegram, or from the Android APK (v1.6.1)",
+      "The hive keeps making honey while the app is closed: 19 combs, 13 bees, a flower garden",
+      "Daily and weekend honeycomb puzzles with a shared seed, bombs and jokers",
+      "Saves on the device, or chunked into Telegram CloudStorage inside Telegram",
+      "22 logic test files and a balance-simulation script",
     ],
     stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'Telegram Mini App'],
     status: 'LIVE',
@@ -264,7 +272,7 @@ export const PROJECTS: Project[] = [
     slug: 'karten',
     title: 'Karten',
     kind: 'mobile',
-    card: { meta: '2026 · Expo', blurb: 'Spaced repetition: 390 words in 11 topics, 42 with the Austrian variant.' },
+    card: { meta: "2026 · Expo", blurb: "Offline flashcards for everyday German at A1–B1, with Austrian variants: 999 entries in 16 topics, spaced repetition and a home-screen widget. No account, no backend." },
     code: 'KARTEN_DECK',
     name: 'KARTEN',
     group: 'PRODUCTS',
@@ -272,18 +280,19 @@ export const PROJECTS: Project[] = [
     year: '2026',
     role: 'Solo — product, design, build',
     outcome:
-      'Android vocabulary app. A spaced-repetition deck of 390 words in 11 topics, 42 of them with the Austrian variant. Interface in Russian, English and Ukrainian; the card meanings stay Russian.',
+      'Android vocabulary app. Offline spaced-repetition deck for everyday German at A1–B1: 999 entries in 16 topics, 116 with the Austrian variant. Interface in Russian, English and Ukrainian; the card meanings stay Russian.',
     highlights: [
-      'Daily queue from an SM-2-style scheduler, with streaks and swipe grading',
-      'der / die / das game, a speed round, and a typing drill',
-      'Own cards, a home-screen word widget, reminders, and in-app APK updates (v1.4.0)',
+      "999 entries in 16 topics (A1–B1), 116 with the Austrian variant",
+      "Daily queue from an SM-2-style scheduler, with streaks, a streak freeze and swipe grading",
+      "der / die / das game, listening mode, a speed round and a typing drill that forgives umlauts",
+      "Own cards, a home-screen word widget, reminders and in-app APK updates (v1.5.0)",
     ],
     stack: ['Expo SDK 57', 'React Native', 'TypeScript'],
     status: 'LIVE',
     accent: '#FF6B00',
     schematic: ` deck ──▶ daily queue ──▶ swipe grade
- 390 words · 11 topics
- 42 austrian variants
+ 999 entries · 16 topics
+ 116 austrian variants
       │
       ├── article game
       ├── speed round
@@ -293,25 +302,25 @@ export const PROJECTS: Project[] = [
   {
     id: '19',
     slug: 'polka',
-    title: 'Polka',
+    title: "Grabbit",
     kind: 'mobile',
-    card: { meta: '2026 · Expo', blurb: 'Share a post from any app; it lands on a board with preview and tags. Data stays on the phone.' },
+    card: { meta: "2026 · Expo", blurb: "Share a post or screenshot from any app and it lands on a board with a preview, an AI-written title and tags. Saved on the phone first, works offline, with semantic search." },
     code: 'POLKA_SHELF',
-    name: 'POLKA',
+    name: "GRABBIT",
     group: 'PRODUCTS',
-    tagline: 'Pinbox — a shelf for saved posts',
+    tagline: "Android shelf for saved social posts",
     year: '2026',
     role: 'Solo — product, design, build',
     outcome:
-      'Android organizer. Share a post from another app and it lands on a board with a preview, a short description and tags. Everything stays in SQLite on the phone. The build is private: the Gemini key is baked into the APK.',
+      'Android organizer for saved social posts (started as Polka, then Pinbox). Posts are stored in SQLite on the phone before any network call; AI goes through a rate-limited proxy or your own Gemini key. Released as APKs on GitHub; the source is public but all rights reserved.',
     highlights: [
-      'Share sheet for Instagram, TikTok, YouTube, X, Reddit, or any link',
-      'Preview from oEmbed, Open Graph or JSON-LD; Gemini files it onto a board',
-      'Boards, search, swipe to delete with undo, and a JSON backup',
-      'If a post is not public, an optional Instagram sign-in stays on the phone and can still read it',
+      "Share a link or screenshot from Instagram, TikTok, YouTube, X, Reddit or any site",
+      "Preview from oEmbed, Open Graph or JSON-LD; Gemini writes the title and tags and picks the board",
+      "Saved to SQLite before any network call; an offline queue retries and collapses duplicates",
+      "Semantic search and similar posts through embeddings; AI via a rate-limited proxy or your own key",
     ],
     stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'SQLite', 'Gemini'],
-    status: 'PRIVATE',
+    status: "LIVE",
     accent: '#EF4444',
     schematic: ` share sheet ──▶ preview
  instagram · tiktok · youtube
@@ -322,14 +331,14 @@ export const PROJECTS: Project[] = [
         │
         ▼
  sqlite on the phone`,
-    links: [],
+    links: [{ label: 'REPO', url: 'https://github.com/InM1nd/grabbit' }],
   },
   {
     id: '07',
     slug: 'quizzley',
     title: 'Quizzley',
     kind: 'web',
-    card: { meta: '2025 · solo', blurb: 'Used by 300+ users. Offline now — the source is on GitHub.' },
+    card: { meta: "2025 · solo", blurb: "Upload a PDF and get a quiz: an AI pipeline writes the questions, with free and premium plans on Stripe. Used by 300+ users; offline now — the source is on GitHub." },
     code: 'QUIZZLEY_AI',
     name: 'QUIZZLEY',
     group: 'PRODUCTS',
@@ -338,9 +347,10 @@ export const PROJECTS: Project[] = [
     role: 'Solo — product, design, build',
     outcome: 'AI quiz platform used by 300+ users. The app is currently offline; source is on GitHub.',
     highlights: [
-      'Quizzes generated with LangChain / OpenAI',
-      'Auth via NextAuth; Postgres via Drizzle, hosted on Supabase',
-      'Stripe for payments',
+      "Upload a PDF (up to 10 MB); LangChain and Gemini 2.5 Pro turn it into 1–50 validated questions",
+      "Quiz types (exam, interview, general) and difficulty; dashboard with an activity heatmap",
+      "Google sign-in via NextAuth; Postgres via Drizzle, hosted on Supabase",
+      "Stripe subscriptions: 3 quizzes a day free, unlimited on premium",
     ],
     stack: ['Next.js', 'TypeScript', 'NextAuth', 'LangChain', 'Drizzle', 'PostgreSQL', 'Supabase', 'Stripe'],
     status: 'ARCHIVED',
@@ -353,7 +363,7 @@ export const PROJECTS: Project[] = [
     slug: 'appscanner',
     title: 'AppScanner',
     kind: 'web',
-    card: { meta: '2026 · solo full stack', blurb: 'Aggregates 6 listing sources, dedupes, compares up to 4 flats, scores commute.' },
+    card: { meta: "2026 · solo full stack", blurb: "My private tool for finding a flat in Vienna. It pulls listings from 6 portals, removes duplicates, works out the all-in monthly cost and scores every flat — and shows how complete the data is instead of guessing." },
     code: 'APPSCANNER_PROP',
     name: 'APPSCANNER',
     group: 'CASE STUDIES',
@@ -363,10 +373,10 @@ export const PROJECTS: Project[] = [
     outcome:
       'Private Vienna rental decision tool aggregating 6 listing sources, removing duplicates, comparing up to 4 apartments and scoring commute, amenities and custom criteria.',
     highlights: [
-      'Scheduled crawls and listing refreshes through Inngest; changes tracked, listings never silently dropped',
-      'Explainable all-in monthly cost; unknown facts never earn points — completeness 0–100% is part of the score',
-      'AI extraction of rent and fees from listing text; deduplicated Telegram alerts and a daily digest',
-      'Owner-only login; CI runs unit, integration and Playwright E2E tests with axe WCAG checks',
+      "Six sources — willhaben, ImmoScout24, immowelt, derStandard, FindMyHome, Lystio — de-duplicated into one list",
+      "Explainable all-in monthly cost and a 100-point score over 8 categories; unknown facts never earn points",
+      "Inngest jobs: crawls, listing refreshes, a daily digest and viewing reminders; Telegram alerts without repeats",
+      "Owner-only login; CI runs unit, integration and Playwright end-to-end tests with axe WCAG checks",
     ],
     stack: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'Prisma', 'Inngest', 'Clerk', 'AI SDK', 'Vitest', 'Playwright', 'Telegram'],
     status: 'PRIVATE',
@@ -387,7 +397,7 @@ export const PROJECTS: Project[] = [
     featured: 5,
     classic: {
       kicker: 'Collaborative planning · Own product',
-      summary: 'I designed and built a shared trip planner with an itinerary, map, budget, and documents. Travellers can suggest places, vote as a group, and import saved spots from social posts.',
+      summary: "A shared planner for group trips: day-by-day itinerary, map, budget and documents in one place. Anyone in the group can suggest a place and the group votes; saved Instagram, TikTok and YouTube posts become places on the map. Installable as a PWA.",
       caption: 'tripweave-six.vercel.app',
       statusLine: 'Live',
       spec: 'TW-26',
@@ -403,10 +413,10 @@ export const PROJECTS: Project[] = [
     outcome:
       'Plans a trip as a group: shared itinerary, budget, documents and maps. AI suggestions and social-spot import sit on PostgreSQL via Prisma.',
     highlights: [
-      'Shared trips with roles and voting on places',
-      'Drag-and-drop timeline; map pins on OpenStreetMap',
-      'Explore: AI place recommendations and social-post import',
-      'Installable PWA with offline fallback',
+      "Shared trips by invite link, with owner, admin and member roles",
+      "Drag-and-drop day timeline, Leaflet / OpenStreetMap pins and a budget per trip",
+      "Suggested places the group votes on; social-post import and AI place suggestions",
+      "LLM calls fall back across Groq, OpenRouter and Gemini; Excel / CSV plan import; installable PWA",
     ],
     stack: [
       'Next.js 16',

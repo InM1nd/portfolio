@@ -29,7 +29,12 @@ go on the page.
 
 - Verified metrics that may be used: OBRIO "300+ employees", Quizzley "300+ users",
   Marswalk "~300 contract tests in CI". Never Marswalk traffic or visitor numbers.
-- Marswalk is shown as **Sep 2025 — present** (owner's decision; matches the CV).
+- Marswalk is shown as **Sep 2025 — present** (owner's decision; matches the CV), even though the
+  published Dienstzeugnis and recommendation letter give the end date 31.10.2026 — the owner chose this.
+- Written references live in `REFERENCES` (`src/content/profile.ts`); quotes are verbatim, the PDFs in
+  `public/docs/` are the originals. Marswalk duties come from those letters: website, Content Portal
+  (almost from scratch), Community Inbox redesign, GEO tool UI, shared component library.
+- Quizzley generates quizzes with LangChain + **Gemini** (not OpenAI); "300+ users" rests on the CV.
 - Status labels must be true: `LIVE` / `DEMO` / `NDA` / `PRIVATE` / `FORK` / `ARCHIVED`.
   FitLoyalty is `DEMO` because its own site says "all data simulated" — not `LIVE`.
   T3 Code and Cyclop are `FORK`s of other people's repos — describe only the features in his own

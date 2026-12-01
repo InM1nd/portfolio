@@ -25,3 +25,18 @@ export const CONTACTS = {
   github: { handle: 'InM1nd', url: 'https://github.com/InM1nd' },
   telegram: { handle: '@InM1nd', url: 'https://t.me/InM1nd' },
 } as const
+
+/** Written references. Quotes are verbatim from the documents; the PDFs are the originals as received. */
+export const REFERENCES = [
+  {
+    from: 'Raphael Fritz',
+    project: 'marswalk',
+    role: 'CTO, marswalk media GmbH',
+    quote:
+      'It shows exactly what Oleksandr brings: strong visual design, clean engineering and a clear sense of what actually works for the business.',
+    docs: [
+      { label: 'Recommendation letter', lang: 'EN', href: '/docs/Oleksandr-Zabolotnyi-Recommendation-marswalk.pdf' },
+      { label: 'Dienstzeugnis', lang: 'DE', href: '/docs/Oleksandr-Zabolotnyi-Dienstzeugnis-marswalk.pdf' },
+    ],
+  },
+] as const

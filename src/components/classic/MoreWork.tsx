@@ -17,6 +17,14 @@ function ProjectCardBody({ project }: { project: Project }) {
         <b className="wide">{project.title}</b>
         <span className="mtag">{project.tagline}</span>
         <span className="mdesc">{project.card?.blurb}</span>
+        {project.highlights.length > 0 && (
+          <details className="how">
+            <summary className="mono">How it works</summary>
+            <ul>
+              {project.highlights.map((h) => <li key={h}>{h}</li>)}
+            </ul>
+          </details>
+        )}
       </div>
       <div className="macts">
         {actions.length ? (
@@ -42,7 +50,10 @@ function MobileApps({ title, apps }: { title: string; apps: Project[] }) {
           const [link] = actionsFor(app, true)
           return (
             <li key={app.slug}>
-              <span><strong>{app.title}</strong> — {app.tagline}{app.status === 'PRIVATE' && ' (private)'}</span>
+              <span>
+                <strong>{app.title}</strong> — {app.tagline}{app.status === 'PRIVATE' && ' (private)'}
+                {app.card?.blurb && <span className="w-app-desc">{app.card.blurb}</span>}
+              </span>
               {link && (
                 <a className="chip" href={link.href} aria-label={`${app.title} · ${link.label}`} {...ext(link.external)}>
                   {link.label}
