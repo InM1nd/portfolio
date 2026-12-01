@@ -11,7 +11,7 @@ export type Project = {
   title: string
   /** Classic site: web or mobile filter; dev tools are listed separately. */
   kind: 'web' | 'mobile' | 'tool'
-  /** Classic site: position in "Selected work" (1–4). Others go to "More work". */
+  /** Classic site: position in "Selected work". Others go to "More work". */
   featured?: number
   /** Classic site copy for a featured project: the long entry with its control card. */
   classic?: {
@@ -101,11 +101,11 @@ export const PROJECTS: Project[] = [
     classic: {
       kicker: 'Agency · Sep 2025 — present',
       summary:
-        "Rebuilt a 50-person Vienna agency's site from Webflow on Next.js 16 and Sanity 5, in German and English. I led the SEO side of the migration — 308 redirects, hreflang, sitemap, JSON-LD and crawler-readable SSR.",
+        'I built the bilingual website and client content portal for Marswalk Media, and improved its Community Inbox and AI search visibility tool. I led the technical SEO migration from Webflow.',
       caption: 'marswalk.media',
       statusLine: 'In production',
       spec: 'MW-25',
-      tiles: [['Role', '1 of 2 devs'], ['Since', 'Sep 2025'], ['Stack', 'Next.js 16 · Sanity 5'], ['Quality', '~300 CI tests']],
+      tiles: [['Role', 'Frontend & design'], ['Since', 'Sep 2025'], ['Stack', 'Next.js 16 · Sanity 5'], ['Quality', '~300 CI tests']],
     },
     code: 'MARSWALK_MEDIA',
     name: 'MARSWALK',
@@ -229,6 +229,7 @@ export const PROJECTS: Project[] = [
                                    ▼
    my agents ──── API ────▶  job tracker`,
     links: [{ label: 'OPEN', url: 'https://jobber-check.vercel.app/' }],
+    caseSlug: 'jobber',
   },
   {
     id: '17',
@@ -383,6 +384,15 @@ export const PROJECTS: Project[] = [
     slug: 'tripweave',
     title: 'TripWeave',
     kind: 'web',
+    featured: 5,
+    classic: {
+      kicker: 'Collaborative planning · Own product',
+      summary: 'I designed and built a shared trip planner with an itinerary, map, budget, and documents. Travellers can suggest places, vote as a group, and import saved spots from social posts.',
+      caption: 'tripweave-six.vercel.app',
+      statusLine: 'Live',
+      spec: 'TW-26',
+      tiles: [['Role', 'Solo product & build'], ['Type', 'Installable web app'], ['Stack', 'Next.js · PostgreSQL'], ['Maps', 'Leaflet · OpenStreetMap']],
+    },
     card: { meta: '2026 · solo', blurb: 'Shared itinerary, budget, documents and maps, with AI place suggestions. PWA.' },
     code: 'TRIPWEAVE_PLAN',
     name: 'TRIPWEAVE',
@@ -546,7 +556,7 @@ export const ARCHIVE: {
 
 /** Classic site helpers. */
 export const FEATURED = PROJECTS.filter((p) => p.featured).sort((a, b) => a.featured! - b.featured!)
-const MORE_ORDER = ['piplet', 'tripweave', 'appscanner', 'quizzley', 'buzzle', 'karten', 'polka']
+const MORE_ORDER = ['piplet', 'appscanner', 'quizzley', 'buzzle', 'karten', 'polka']
 export const MORE_WORK = PROJECTS.filter((p) => !p.featured && p.kind !== 'tool').sort(
   (a, b) => MORE_ORDER.indexOf(a.slug) - MORE_ORDER.indexOf(b.slug),
 )
@@ -562,5 +572,6 @@ export const CATALOG = [
     apps: mobileApps,
   },
 ]
+export const HOME_CASE_ORDER = [...FEATURED, ...MORE_WORK].flatMap((p) => p.caseSlug ? [p.caseSlug] : [])
 export const DEV_TOOLS = PROJECTS.filter((p) => p.kind === 'tool')
 export const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug)

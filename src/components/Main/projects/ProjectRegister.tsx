@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { Fragment, useState } from 'react'
 import TransitionLink from '@/components/TransitionLink'
 import { glow, glowStrong } from '@/components/pipboy/PipBoyShell'
-import { CASE_PDF } from '@/lib/case-studies'
+import { CASE_PDF, getCase } from '@/lib/case-studies'
 import { ARCHIVE, GROUPS, PROJECTS, type Project } from '@/content/projects'
 import { t } from '@/lib/terminal'
 
@@ -51,21 +51,24 @@ const actionClass =
   'terminal-button inline-flex border border-terminal-green/45 bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-terminal-green hover:bg-terminal-green hover:text-black'
 
 /** Open, repo and case stay together in the right corner, whatever the stack does. */
-const Actions = ({ p }: { p: Project }) =>
-  p.links.length > 0 || p.caseSlug ? (
+const Actions = ({ p }: { p: Project }) => {
+  const study = p.caseSlug ? getCase(p.caseSlug) : undefined
+  if (!p.links.length && !study) return null
+  return (
     <div className="ml-auto flex shrink-0 flex-wrap justify-end gap-2">
       {p.links.map((l) => (
         <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className={actionClass}>
           {l.label} ↗
         </a>
       ))}
-      {p.caseSlug && (
-        <TransitionLink href={t(`/projects/${p.caseSlug}`)} className={actionClass}>
+      {study && (
+        <TransitionLink href={t(`/projects/${study.slug}`)} className={actionClass}>
           Case →
         </TransitionLink>
       )}
     </div>
-  ) : null
+  )
+}
 
 const host = (p: Project) => {
   // only a live site goes in the address bar — a repo URL over a product screenshot would mislead

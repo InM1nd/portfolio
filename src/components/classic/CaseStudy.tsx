@@ -1,6 +1,8 @@
 import { bySlug } from '@/content/projects'
 import { PROFILE } from '@/content/profile'
-import { caseNav, type CaseImage, type CaseStudy as Study } from '@/lib/case-studies'
+import type { CaseImage, ClassicCaseStudy as Study } from '@/lib/case-studies'
+import { classicCaseNav } from '@/lib/classic-case-studies'
+import Art from './Art'
 import { actionsFor, ext, statusTab } from './links'
 import ShareButton from './ShareButton'
 
@@ -32,15 +34,26 @@ function Figure({ image, n, tab, vt }: { image: CaseImage; n: number; tab?: [str
   )
 }
 
+function CopySection({ title, paragraphs }: { title: string; paragraphs?: string[] }) {
+  if (!paragraphs?.length) return null
+  return (
+    <section className="sec cs-copy">
+      <h2 className="kicker">{title}</h2>
+      {paragraphs.map((text) => <p key={text}>{text}</p>)}
+    </section>
+  )
+}
+
 export default function CaseStudy({ study }: { study: Study }) {
   const project = bySlug(study.slug)
-  const nav = caseNav(study.slug)
+  const nav = classicCaseNav(study.slug)
   const tab = project ? statusTab(project.status) : undefined
   const actions = project ? actionsFor(project).filter((a) => !a.href.startsWith('/projects/')) : []
   const [hero, ...gallery] = study.images
   const name = project?.title ?? study.name
+  const role = study.role ?? project?.role
   const facts: [string, string][] = [
-    ...(study.role ? [['Role', study.role] as [string, string]] : []),
+    ...(role ? [['Role', role] as [string, string]] : []),
     ...(study.status ? [['Status', study.status] as [string, string]] : []),
     ...(study.access ? [['Access', study.access] as [string, string]] : []),
   ]
@@ -49,7 +62,7 @@ export default function CaseStudy({ study }: { study: Study }) {
     <>
       <div className="runhead mono muted">
         <span>
-          Case file · {String(nav.index + 1).padStart(2, '0')} / {String(nav.total).padStart(2, '0')} · {name}
+          {project?.featured ? 'Case file' : 'Additional case'} · {String(nav.index + 1).padStart(2, '0')} / {String(nav.total).padStart(2, '0')} · {name}
         </span>
         <a className="rh-sec" href="/#work">
           ← All work
@@ -79,53 +92,67 @@ export default function CaseStudy({ study }: { study: Study }) {
                 ))}
               </dl>
             )}
-            <div className="cs-stack">
-              <span className="mono muted">Stack</span>
-              <span className="cs-chips">
-                {study.stack.map((s) => (
-                  <span key={s} className="mono">
-                    {s}
-                  </span>
-                ))}
-              </span>
-            </div>
-            <div className="acts">
-              {actions.map((a, i) => (
-                <a key={a.href} className={`act${i === 0 ? ' primary' : ''}`} href={a.href} {...ext(a.external)}>
-                  <span>{a.label}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-              <a className="act" href={PROFILE.caseStudiesPdf} download>
-                <span>All case studies · PDF</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-              <ShareButton title={`${name}: ${study.classicTitle} — Oleksandr Zabolotnyi`} />
-            </div>
           </aside>
         </div>
-        {hero && <Figure image={hero} n={1} tab={tab} vt={`shot-${study.slug}`} />}
-      </section>
-
-      <section className="sec cs-decisions">
-        <h2 className="kicker">Key decisions</h2>
-        <ol className="cs-list">
-          {study.decisions.map((d, i) => (
-            <li key={d.emphasis} className="rv">
-              <span className="wide cs-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <p>
-                <b>{d.emphasis}</b>
-                {d.text.slice(d.emphasis.length)}
-              </p>
-            </li>
-          ))}
-        </ol>
-        {study.note && (
-          <div className="note">
-            <span className="mono">Note</span>
-            {study.note}
+        {hero ? (
+          <Figure image={hero} n={1} tab={tab} vt={`shot-${study.slug}`} />
+        ) : (
+          <div className="frame cs-art">
+            <Art name={name} label="no public screen" tone={nav.index} />
           </div>
         )}
+      </section>
+
+      <CopySection title="Context" paragraphs={study.context} />
+      <CopySection title="My role" paragraphs={study.ownership} />
+
+      {study.decisions.length > 0 && (
+        <section className="sec cs-decisions">
+          <h2 className="kicker">Key decisions</h2>
+          <ol className="cs-list">
+            {study.decisions.map((d, i) => (
+              <li key={d.emphasis}>
+                <span className="wide cs-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <p>
+                  <b>{d.emphasis}</b>
+                  {d.text.slice(d.emphasis.length)}
+                </p>
+              </li>
+            ))}
+          </ol>
+          {study.note && (
+            <div className="note">
+              <span className="mono">Note</span>
+              {study.note}
+            </div>
+          )}
+        </section>
+      )}
+
+      <CopySection title="Outcome" paragraphs={study.outcome} />
+
+      <section className="sec">
+        <h2 className="kicker">Stack and links</h2>
+        <div className="ctrl cs-resources">
+          {study.stack.length > 0 && (
+            <ul className="cs-chips" aria-label="Technology stack">
+              {study.stack.map((s) => <li key={s} className="mono">{s}</li>)}
+            </ul>
+          )}
+          <div className="acts">
+            {actions.map((a, i) => (
+              <a key={a.href} className={`act${i === 0 ? ' primary' : ''}`} href={a.href} {...ext(a.external)}>
+                <span>{a.label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+            <a className="act" href={PROFILE.caseStudiesPdf} download>
+              <span>Case studies · PDF</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <ShareButton title={`${name}: ${study.classicTitle} — Oleksandr Zabolotnyi`} />
+          </div>
+        </div>
       </section>
 
       {gallery.length > 0 && (
@@ -139,17 +166,21 @@ export default function CaseStudy({ study }: { study: Study }) {
         </section>
       )}
 
-      <nav className="sec cs-next" aria-label="More case studies">
-        <a href={`/projects/${nav.prev.slug}/`} className="cs-nav">
-          <span className="mono muted">← Previous case</span>
-          <b className="wide">{bySlug(nav.prev.slug)?.title ?? nav.prev.name}</b>
-          <span className="muted">{nav.prev.classicTitle}</span>
-        </a>
-        <a href={`/projects/${nav.next.slug}/`} className="cs-nav next">
-          <span className="mono muted">Next case →</span>
-          <b className="wide">{bySlug(nav.next.slug)?.title ?? nav.next.name}</b>
-          <span className="muted">{nav.next.classicTitle}</span>
-        </a>
+      <nav className="sec cs-next" aria-label="Case study navigation">
+        {nav.prev && (
+          <a href={`/projects/${nav.prev.slug}/`} className="cs-nav">
+            <span className="mono muted">← Previous case</span>
+            <b className="wide">{bySlug(nav.prev.slug)?.title ?? nav.prev.name}</b>
+            <span className="muted">{nav.prev.classicTitle}</span>
+          </a>
+        )}
+        {nav.next && (
+          <a href={`/projects/${nav.next.slug}/`} className="cs-nav next">
+            <span className="mono muted">Next case →</span>
+            <b className="wide">{bySlug(nav.next.slug)?.title ?? nav.next.name}</b>
+            <span className="muted">{nav.next.classicTitle}</span>
+          </a>
+        )}
       </nav>
     </>
   )

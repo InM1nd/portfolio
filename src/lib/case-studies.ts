@@ -31,6 +31,12 @@ export type CaseStudy = {
   images: CaseImage[]
 }
 
+export type ClassicCaseStudy = Omit<CaseStudy, 'title'> & {
+  context?: string[]
+  ownership?: string[]
+  outcome?: string[]
+}
+
 const img = (
   file: string,
   width: number,
@@ -249,6 +255,68 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const CASE_PDF = '/Oleksandr_Zabolotnyi_Case_Studies.pdf'
 
 export const getCase = (slug: string) => CASE_STUDIES.find((item) => item.slug === slug)
+
+const MARSWALK_CLASSIC: Partial<ClassicCaseStudy> = {
+  kicker: 'Marswalk Media · Vienna · Sep 2025 — present',
+  lead: 'I built the agency’s bilingual website and client content portal, and improved its tools for managing social channels and tracking brand visibility in AI search.',
+  role: 'Frontend Developer & Designer',
+  context: [
+    'Marswalk Media’s public website ran on Webflow. The rebuild moved it to Next.js and Sanity, with German and English versions and case studies the agency team could publish itself.',
+    'The work also covered tools for the agency’s clients and account managers: a content portal, an inbox for managing client social channels, and a tool for checking how brands appear in AI search.',
+  ],
+  ownership: [
+    'Working directly with the CTO, I took the website from concept and design through development, launch, and maintenance. I led the technical SEO migration and built the client content portal almost from scratch.',
+    'I redesigned the Community Inbox and added features, improved the GEO tool’s interface, and extended the component library used across the products. I worked directly with account managers to turn their feedback into requirements and shipped updates based on it. I also proposed and prototyped new product ideas for internal review.',
+  ],
+  decisions: [
+    {
+      emphasis: 'Plan the URL migration from search data.',
+      text: 'Plan the URL migration from search data. I used Search Console to inform the 308 redirect map and added hreflang, a sitemap, JSON-LD, and server-rendered content that crawlers could read.',
+    },
+    {
+      emphasis: 'Extend one component library.',
+      text: 'Extend one component library. I added shared components for the website, client portal, and internal tools.',
+    },
+    {
+      emphasis: 'Validate leads before delivery.',
+      text: 'Validate leads before delivery. The multi-step inquiry form handles consent, validates on the server, and fails closed if delivery through Make fails.',
+    },
+    {
+      emphasis: 'Check the migration in CI.',
+      text: 'Check the migration in CI. About 300 Node contract tests cover rendering, SEO, redirects, lead delivery, and architecture rules.',
+    },
+  ],
+  outcome: [
+    'The bilingual site is in production, and the agency team can publish case studies in Sanity. Marswalk Media’s CTO reported that the site improved conversion and received positive feedback from clients and partners.',
+    'Clients can see their content plans, recommendations, and collaboration details in the portal. Account managers can manage client social channels from the Community Inbox.',
+  ],
+  stack: ['Next.js 16', 'Sanity 5', 'React', 'TypeScript', 'Node.js', 'Vercel', 'Playwright', 'GitHub Actions'],
+}
+
+const JOBBER: ClassicCaseStudy = {
+  slug: 'jobber',
+  name: 'Jobber',
+  classicTitle: 'Job-search assistant and tracker',
+  kicker: 'Own product · 2026',
+  lead: 'I built Jobber for my own job search.',
+  role: 'Product owner',
+  ownership: ['I own the specs, priorities, and key product decisions. AI coding agents write most of the code under my review.'],
+  decisions: [
+    { emphasis: 'Expose an API for my agents.', text: 'Expose an API for my agents. My own AI agents use Jobber through its API.' },
+  ],
+  stack: ['Next.js', 'TypeScript'],
+  images: [],
+}
+
+/** Match the order of the featured and catalog projects on the classic home. */
+export function orderClassicCases(slugs: readonly string[]): ClassicCaseStudy[] {
+  return slugs.map((slug) => {
+    if (slug === JOBBER.slug) return JOBBER
+    const study = getCase(slug)
+    if (!study) throw new Error(`Missing classic case study: ${slug}`)
+    return slug === 'marswalk' ? { ...study, ...MARSWALK_CLASSIC } : study
+  })
+}
 
 export const caseNav = (slug: string) => {
   const index = CASE_STUDIES.findIndex((item) => item.slug === slug)
