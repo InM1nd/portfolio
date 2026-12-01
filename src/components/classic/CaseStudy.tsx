@@ -52,11 +52,21 @@ export default function CaseStudy({ study }: { study: Study }) {
   const [hero, ...gallery] = study.images
   const name = project?.title ?? study.name
   const role = study.role ?? project?.role
+  // spec card: short facts as tiles; long ones span the full width
+  const status = study.status ?? tab?.[1]
   const facts: [string, string][] = [
     ...(role ? [['Role', role] as [string, string]] : []),
-    ...(study.status ? [['Status', study.status] as [string, string]] : []),
+    ...(project?.year && !/\d{4}/.test(study.kicker) ? [['Year', project.year] as [string, string]] : []), // the kicker usually carries the period
+    ...(status ? [['Status', status] as [string, string]] : []),
     ...(study.access ? [['Access', study.access] as [string, string]] : []),
   ]
+  // short facts pair up two per row; a long one, or a short one left without a partner, takes the full row
+  const wide: boolean[] = []
+  for (let i = 0; i < facts.length; i++) {
+    const short = (j: number) => j < facts.length && facts[j][1].length <= 22 && wide[j] === undefined
+    if (short(i) && short(i + 1)) { wide[i] = false; wide[i + 1] = false; i++ } else wide[i] = true
+  }
+  const docs = REFERENCES.filter((r) => r.project === study.slug).flatMap((r) => r.docs)
 
   return (
     <>
@@ -82,16 +92,39 @@ export default function CaseStudy({ study }: { study: Study }) {
               <span>{name}</span>
               <span className="muted">{tab?.[1]}</span>
             </div>
-            {facts.length > 0 && (
-              <dl className="cs-facts">
-                {facts.map(([k, v]) => (
-                  <div key={k}>
-                    <dt className="mono muted">{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
+            <dl className="gt cs-spec">
+              {facts.map(([k, v], i) => (
+                <div key={k} className={wide[i] ? 'w2' : undefined}>
+                  <dt className="mono">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            {study.stack.length > 0 && (
+              <div className="cs-stack">
+                <span className="mono muted">Stack</span>
+                <ul className="cs-chips" aria-label="Technology stack">
+                  {study.stack.map((t) => <li key={t} className="mono">{t}</li>)}
+                </ul>
+              </div>
             )}
+            {actions.length > 0 && (
+              <div className="acts">
+                {actions.map((a, i) => (
+                  <a key={a.href} className={`act${i === 0 ? ' primary' : ''}`} href={a.href} {...ext(a.external)}>
+                    <span>{a.label}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
+            <div className="cs-more mono">
+              {docs.map((d) => (
+                <a key={d.href} href={d.href} target="_blank" rel="noopener">{d.label} · {d.lang} ↗</a>
+              ))}
+              <a href={PROFILE.caseStudiesPdf} download>Case studies · PDF ↓</a>
+              <ShareButton title={`${name}: ${study.classicTitle} — Oleksandr Zabolotnyi`} className="cs-share" />
+            </div>
           </aside>
         </div>
         {hero ? (
@@ -130,36 +163,6 @@ export default function CaseStudy({ study }: { study: Study }) {
       )}
 
       <CopySection title="Outcome" paragraphs={study.outcome} />
-
-      <section className="sec">
-        <h2 className="kicker">Stack and links</h2>
-        <div className="ctrl cs-resources">
-          {study.stack.length > 0 && (
-            <ul className="cs-chips" aria-label="Technology stack">
-              {study.stack.map((s) => <li key={s} className="mono">{s}</li>)}
-            </ul>
-          )}
-          <div className="acts">
-            {actions.map((a, i) => (
-              <a key={a.href} className={`act${i === 0 ? ' primary' : ''}`} href={a.href} {...ext(a.external)}>
-                <span>{a.label}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-            {REFERENCES.filter((r) => r.project === study.slug).flatMap((r) => r.docs).map((d) => (
-              <a key={d.href} className="act" href={d.href} target="_blank" rel="noopener">
-                <span>{d.label} · {d.lang}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-            <a className="act" href={PROFILE.caseStudiesPdf} download>
-              <span>Case studies · PDF</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <ShareButton title={`${name}: ${study.classicTitle} — Oleksandr Zabolotnyi`} />
-          </div>
-        </div>
-      </section>
 
       {gallery.length > 0 && (
         <section className="sec cs-gallery">

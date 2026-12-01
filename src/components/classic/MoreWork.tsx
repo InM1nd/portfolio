@@ -41,28 +41,41 @@ function ProjectCardBody({ project }: { project: Project }) {
   )
 }
 
+/** Mobile apps as one compact strip under the grid, so they don't stretch the web cards. */
 function MobileApps({ title, apps }: { title: string; apps: Project[] }) {
   return (
-    <div className="wbody">
-      <b className="wide">{title}</b>
-      <ul className="w-apps">
-        {apps.map((app) => {
-          const [link] = actionsFor(app, true)
+    <div className="mapps">
+      <div className="mapps-hd">
+        <b className="wide">{title}</b>
+        <span className="mono muted">{apps.length} apps</span>
+      </div>
+      <div className="mapps-row">
+        {apps.map((app, i) => {
+          const [tabClass, tabLabel] = statusTab(app.status)
           return (
-            <li key={app.slug}>
-              <span>
-                <strong>{app.title}</strong> — {app.tagline}{app.status === 'PRIVATE' && ' (private)'}
-                {app.card?.blurb && <span className="w-app-desc">{app.card.blurb}</span>}
+            <article key={app.slug} className="mapp" style={{ viewTransitionName: `card-${app.slug}` }}>
+              <span className="mapp-thumb">
+                {app.image ? <img src={app.image} alt={`${app.title} screenshot`} loading="lazy" decoding="async" width={320} height={320} /> : <Art name={app.title} label="" tone={i + 1} />}
               </span>
-              {link && (
-                <a className="chip" href={link.href} aria-label={`${app.title} · ${link.label}`} {...ext(link.external)}>
-                  {link.label}
-                </a>
-              )}
-            </li>
+              <span className="mapp-body">
+                <span className="mapp-top">
+                  <b className="wide">{app.title}</b>
+                  <span className={`stag ${tabClass} mono`}>{tabLabel}</span>
+                </span>
+                <span className="mtag">{app.tagline}</span>
+                {app.card?.blurb && <span className="mapp-desc">{app.card.blurb}</span>}
+                <span className="mapp-acts">
+                  {actionsFor(app, true).map((l) => (
+                    <a key={l.href} className="chip" href={l.href} aria-label={`${app.title} · ${l.label}`} {...ext(l.external)}>
+                      {l.label}
+                    </a>
+                  ))}
+                </span>
+              </span>
+            </article>
           )
         })}
-      </ul>
+      </div>
     </div>
   )
 }
@@ -95,7 +108,7 @@ export default function MoreWork() {
       </div>
 
       <div className="wgrid">
-        {CATALOG.map((p, i) => {
+        {CATALOG.filter((p) => !('apps' in p)).map((p, i) => {
           const tab = 'apps' in p ? null : statusTab(p.status)
           return (
             <article key={p.slug} className="wcard" data-kind={p.kind} hidden={filter !== 'all' && p.kind !== filter} style={{ viewTransitionName: `card-${p.slug}` }}>
@@ -119,6 +132,13 @@ export default function MoreWork() {
           )
         })}
       </div>
+      {CATALOG.filter((p) => 'apps' in p).map((g) =>
+        'apps' in g ? (
+          <div key={g.slug} hidden={filter === 'web'}>
+            <MobileApps title={g.title} apps={g.apps} />
+          </div>
+        ) : null,
+      )}
 
       <details className="arch">
         <summary>
