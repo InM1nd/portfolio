@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { EXPERIENCE, STUDY } from '@/content/experience'
 import { span } from './format'
+import { keepInPlace } from './scroll'
 
 const FROM = 2021
 const YEARS = 6 // 2021 → 2027
@@ -102,10 +103,7 @@ export default function Timeline({ now }: { now: string }) {
                 aria-expanded={on}
                 onClick={(e) => {
                   if (!matchMedia('(max-width:600px)').matches || empty) return
-                  const head = e.currentTarget
-                  setActive(on ? null : b.id)
-                  // an item closing above can pull this header off-screen — bring it back once the motion settles
-                  setTimeout(() => { if (head.getBoundingClientRect().top < 64) head.scrollIntoView({ block: 'start', behavior: 'smooth' }) }, 380)
+                  keepInPlace(e.currentTarget, () => setActive(on ? null : b.id))
                 }}
               >
                 <i className={`c-${b.tone}`} aria-hidden="true" />

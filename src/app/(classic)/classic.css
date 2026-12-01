@@ -978,8 +978,10 @@ html:has(.cs-lb[open]) { overflow:hidden; }
 
   /* Experience: the detail blocks become an accordion — header always visible, one body open */
   .tl-details { padding:0; min-height:0; }
-  html.js .tl-detail { display:grid; grid-template-rows:auto 0fr; transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1); animation:none; }
-  html.js .tl-detail.on { grid-template-rows:auto 1fr; }
+  /* no height animation (a page-wide relayout every frame): the body swaps instantly and its content fades in on the compositor */
+  html.js .tl-detail { display:block; animation:none; }
+  html.js .tl-detail:not(.on) .tl-body { display:none; }
+  html.js .tl-detail.on .tl-body > div { animation:acc-in .3s cubic-bezier(.2,.8,.2,1) both; }
   .tl-detail + .tl-detail, html.js .tl-detail + .tl-detail { margin-top:0; border-top:1px solid var(--line); }
   .tl-dh { display:grid; grid-template-columns:12px minmax(0,1fr) 30px; grid-template-areas:"dot when plus" "dot what plus" "dot role plus"; column-gap:12px; row-gap:3px;
     padding:14px 16px; margin:0; cursor:pointer; transition:background .2s; }
@@ -995,7 +997,7 @@ html:has(.cs-lb[open]) { overflow:hidden; }
   .tl-detail.on .tl-dh::after { transform:rotate(135deg); background-color:var(--orange); }
   .tl-detail.empty .tl-dh { cursor:default; }
   .tl-detail.empty .tl-dh::after { display:none; }
-  .tl-body { overflow:hidden; min-height:0; background:var(--card); }
+  .tl-body { background:var(--card); }
   .tl-body > div { padding:2px 16px 18px 40px; }
   .tl-detail .tl-body ul { font-size:14.5px; }
 
@@ -1013,7 +1015,7 @@ html:has(.cs-lb[open]) { overflow:hidden; }
 /* ───── mobile menu: the five stripes wipe across on open and on close (stagger red → ink) */
 @media (max-width:900px) {
   .mnav-wipe { position:fixed; left:0; right:0; top:56px; bottom:0; z-index:3; display:flex; flex-direction:column; pointer-events:none; }
-  .mnav-wipe i { flex:1; transform:translateX(-101%); }
+  .mnav-wipe i { flex:1; transform:translateX(-101%); will-change:transform; }
   .mnav-wipe i:nth-child(1) { background:var(--red); } .mnav-wipe i:nth-child(2) { background:var(--orange); animation-delay:20ms !important; }
   .mnav-wipe i:nth-child(3) { background:var(--yellow); animation-delay:40ms !important; } .mnav-wipe i:nth-child(4) { background:var(--teal); animation-delay:60ms !important; }
   .mnav-wipe i:nth-child(5) { background:var(--ink); animation-delay:80ms !important; }
@@ -1038,3 +1040,60 @@ html:has(.cs-lb[open]) { overflow:hidden; }
 @keyframes mnav-bg-out { 0%, 48% { background:var(--bg) var(--grain); border-top-color:var(--ink); } 49%, 100% { background:transparent; border-top-color:transparent; } }
 @keyframes mnav-vanish { 0%, 48% { opacity:1; } 49%, 100% { opacity:0; } }
 @keyframes mnav-item-x { from { opacity:0; transform:translateX(-28px); } }
+
+/* ───── filters: a same-page View Transition moves the cards only — the page itself never shifts */
+html.vt-local::view-transition-old(root), html.vt-local::view-transition-new(root) { animation:none; }
+@media (max-width:900px) {
+  .more-hd { gap:16px; }
+  /* fade the cards, not the 2000px block: small layers rasterise in a frame */
+  .more.filtered .wgrid:not([hidden]) > .wcard, .more.filtered .mgroup:not([hidden]) .mapp { animation:fade-in .26s ease both; }
+}
+
+/* ───── case studies: numerals sit on the first line's top edge, not its baseline */
+.cs-list li { align-items:start; }
+.cs-no { line-height:1; }
+
+/* ───── phones: compact prev / next */
+@media (max-width:600px) {
+  .cs-next { grid-template-columns:1fr 1fr; gap:10px; }
+  .cs-nav { padding:12px 14px; gap:4px; box-shadow:0 3px 0 var(--ink); }
+  .cs-nav .mono { font-size:10px; }
+  .cs-nav b { font-size:16px; }
+  .cs-nav .muted:last-child:not(.mono) { display:none; }
+  .cs-nav.next { grid-column:2; text-align:right; }
+}
+
+/* ───── phones: one stripe wipe for everything — the intro's exit and every home ⇄ case navigation.
+   Transform-only, so it stays on the compositor while the page hydrates. */
+.page-wipe { display:none; }
+@media (max-width:900px) {
+  @view-transition { navigation:none; }
+  .page-wipe { position:fixed; inset:0; z-index:3500; display:flex; flex-direction:column; pointer-events:none; }
+  .page-wipe i { flex:1; transform:translateX(-101%); will-change:transform; }
+  .page-wipe i:nth-child(1) { background:var(--red); --d:0; } .page-wipe i:nth-child(2) { background:var(--orange); --d:1; }
+  .page-wipe i:nth-child(3) { background:var(--yellow); --d:2; } .page-wipe i:nth-child(4) { background:var(--teal); --d:3; }
+  .page-wipe i:nth-child(5) { background:var(--ink); --d:4; }
+
+  /* intro: stripes cover it at 1.15s, it disappears under them, they slide off as the hero swoosh starts drawing */
+  html.intro-on .page-wipe i { animation:mnav-wipe .48s cubic-bezier(.7,0,.25,1) both; animation-delay:calc(1.15s + var(--d) * 20ms); }
+  html.intro-on .intro { animation:intro-cut 0s linear 1.42s forwards; }
+  html.intro-done .page-wipe i { animation:none; }
+
+  /* arriving from a stripe navigation: start covered, slide off; the swoosh waits for them */
+  html.wipe-in .page-wipe i { animation:pw-reveal .42s cubic-bezier(.7,0,.25,1) both; animation-delay:calc(120ms + var(--d) * 25ms); }
+  html.wipe-in .swoosh-m path:nth-child(1) { animation-delay:.3s; } html.wipe-in .swoosh-m path:nth-child(2) { animation-delay:.38s; }
+  html.wipe-in .swoosh-m path:nth-child(3) { animation-delay:.46s; } html.wipe-in .swoosh-m path:nth-child(4) { animation-delay:.54s; }
+  html.wipe-in .swoosh-m path:nth-child(5) { animation-delay:.62s; }
+  /* leaving: cover, then the click handler navigates (360ms) */
+  html .page-wipe.out i { animation:pw-cover .28s cubic-bezier(.7,0,.25,1) both; animation-delay:calc(var(--d) * 20ms); }
+
+  /* the swoosh repaints on its own layer */
+  .swoosh-m { will-change:transform; }
+}
+@keyframes acc-in { from { opacity:0; transform:translateY(-6px); } }
+@keyframes fade-in { from { opacity:0; } }
+@keyframes pw-cover { from { transform:translateX(-101%); } to { transform:none; } }
+@keyframes pw-reveal { from { transform:none; } to { transform:translateX(101%); } }
+@keyframes intro-cut { to { visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { .page-wipe { display:none !important; } }
+@media print { .page-wipe { display:none !important; } }

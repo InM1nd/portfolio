@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { flushSync } from 'react-dom'
 import { ARCHIVE, CATALOG, MORE_WORK, type Project } from '@/content/projects'
 import Art from './Art'
 import { actionsFor, ext, statusTab } from './links'
+import { keepInPlace } from './scroll'
 
 type Filter = 'all' | 'web' | 'mobile'
 
@@ -112,26 +112,35 @@ function MobileApps({ title, apps }: { title: string; apps: Project[] }) {
 /** Cards render on the server too (client components prerender); the filter only toggles `hidden`. */
 export default function MoreWork({ shotNames }: { shotNames: Record<string, string> }) {
   const [filter, setFilter] = useState<Filter>('all')
-  /** cards glide to their new places where View Transitions exist; instant elsewhere */
-  const pick = (f: Filter) => {
+  const [touched, setTouched] = useState(false)
+  /**
+   * Desktop: cards glide to their new places (View Transition, page itself held still).
+   * Phones: no glide — a hidden grid is ~2000px of travel — the revealed cards fade in instead.
+   * Either way the filter bar stays exactly where it was tapped.
+   */
+  const pick = (f: Filter, bar: HTMLElement) => {
+    const apply = () => keepInPlace(bar, () => { setFilter(f); setTouched(true) })
     type VT = { ready: Promise<void>; finished: Promise<void> }
     const d = document as Document & { startViewTransition?: (cb: () => void) => VT }
-    if (!d.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return setFilter(f)
-    const t = d.startViewTransition(() => flushSync(() => setFilter(f)))
+    if (!d.startViewTransition || matchMedia('(prefers-reduced-motion: reduce), (max-width:900px)').matches) return apply()
+    const root = document.documentElement
+    root.classList.add('vt-local')
+    const t = d.startViewTransition(apply)
     // a transition skipped by the browser (hidden tab, navigation) rejects — harmless, the state already changed
-    t.ready.catch(() => {}); t.finished.catch(() => {})
+    t.ready.catch(() => {})
+    t.finished.catch(() => {}).finally(() => root.classList.remove('vt-local'))
   }
   const count = (f: Filter) => MORE_WORK.filter((p) => f === 'all' || p.kind === f).length
   const webWork = MORE_WORK.filter((p) => p.kind === 'web')
   const mobileGroups = CATALOG.filter((p): p is Extract<(typeof CATALOG)[number], { apps: Project[] }> => 'apps' in p)
 
   return (
-    <div className="more">
+    <div className={`more${touched ? ' filtered' : ''}`}>
       <div className="more-hd">
         <h3 className="wide">More work</h3>
         <div className="filters mono" role="group" aria-label="Filter projects">
           {(['all', 'web', 'mobile'] as const).map((f) => (
-            <button key={f} type="button" data-track={`filter-${f}`} className={filter === f ? "on" : undefined} aria-pressed={filter === f} onClick={() => pick(f)}>
+            <button key={f} type="button" data-track={`filter-${f}`} className={filter === f ? "on" : undefined} aria-pressed={filter === f} onClick={(e) => pick(f, e.currentTarget.parentElement!)}>
               {f === 'all' ? 'All' : f === 'web' ? 'Web' : 'Mobile'} <span>{count(f)}</span>
             </button>
           ))}
@@ -177,7 +186,7 @@ export default function MoreWork({ shotNames }: { shotNames: Record<string, stri
         })}
       </div>
       {mobileGroups.map((g) => (
-        <div key={g.slug} hidden={filter === 'web'} style={{ viewTransitionName: `group-${g.slug}` }}>
+        <div key={g.slug} className="mgroup" hidden={filter === 'web'} style={{ viewTransitionName: `group-${g.slug}` }}>
           <MobileApps title={g.title} apps={g.apps} />
         </div>
       ))}
