@@ -17,6 +17,7 @@ export type CaseStudy = {
   slug: string
   name: string
   title: string
+  classicTitle: string
   kicker: string
   lead: string
   role?: string
@@ -49,6 +50,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: 'fitloyalty',
     name: 'FitLoyalty',
     title: 'One product, many studio brands',
+    classicTitle: 'Member retention tools for fitness studios',
     kicker: 'White-label SaaS · Own product · 2026',
     lead:
       "A retention platform for independent fitness studios: the owner sees who is about to drop out and what it costs, the members get an app in the studio's own brand.",
@@ -91,6 +93,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: 'marswalk',
     name: 'marswalk',
     title: 'A website that sounds like the agency',
+    classicTitle: 'Website, client portal and internal tools',
     kicker: 'marswalk media · Frontend Developer & Designer · Sep 2025 – now',
     lead:
       'One of two developers at a 50-person Vienna agency. Rebuilt the website from Webflow on Next.js and Sanity, in German and English: bold type, video everywhere, an interactive 3D footer, and case pages the team fills in themselves.',
@@ -123,6 +126,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: 'piplet',
     name: 'Piplet',
     title: 'Making a complex process feel calm',
+    classicTitle: 'AI video production dashboard',
     kicker: 'AI production tool · Client demo · 2026',
     lead:
       'A command centre for teams producing social-media ads with AI video: one brief becomes 5–10 variants, generated through different providers and tracked until they are ready to review.',
@@ -153,6 +157,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: 'obrio',
     name: 'OBRIO',
     title: 'Who works on what, for 300+ people',
+    classicTitle: 'Internal employee directory and org chart',
     kicker: 'Internal product, used daily · Contract · Jan – Jul 2025',
     lead:
       'An internal dashboard that helps employees understand a company organised by functions and product streams at the same time.',
@@ -184,6 +189,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: 'appscanner',
     name: 'AppScanner',
     title: "Honest about what it doesn't know",
+    classicTitle: 'Vienna rental search and comparison',
     kicker: 'Decisions with incomplete data · Personal tool · 2026',
     lead:
       'A personal tool for finding a flat in Vienna. Listings come with missing or contradicting costs, so the interface is built around confidence, not just numbers.',
@@ -212,6 +218,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: 'tripweave',
     name: 'TripWeave',
     title: 'A trip the whole group can see',
+    classicTitle: 'Group trip planner',
     kicker: 'Collaborative planning · Own product',
     lead:
       'A shared planner for group trips: itinerary, map, budget and documents in one place, with places imported straight from TikTok, Instagram and YouTube posts.',

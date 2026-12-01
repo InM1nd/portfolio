@@ -60,7 +60,7 @@ export default function CaseStudy({ study }: { study: Study }) {
         <div className="cs-grid">
           <div>
             <span className="kicker">{study.kicker}</span>
-            <h1 className="wide ink2">{study.title}</h1>
+            <h1 className="wide ink2">{study.classicTitle}</h1>
             <p className="lede">{study.lead}</p>
           </div>
           <aside className="ctrl cs-ctrl">
@@ -100,7 +100,7 @@ export default function CaseStudy({ study }: { study: Study }) {
                 <span>All case studies · PDF</span>
                 <span aria-hidden="true">↓</span>
               </a>
-              <ShareButton title={`${name}: ${study.title} — Oleksandr Zabolotnyi`} />
+              <ShareButton title={`${name}: ${study.classicTitle} — Oleksandr Zabolotnyi`} />
             </div>
           </aside>
         </div>
@@ -108,7 +108,7 @@ export default function CaseStudy({ study }: { study: Study }) {
       </section>
 
       <section className="sec cs-decisions">
-        <span className="kicker">Key decisions</span>
+        <h2 className="kicker">Key decisions</h2>
         <ol className="cs-list">
           {study.decisions.map((d, i) => (
             <li key={d.emphasis} className="rv">
@@ -130,7 +130,7 @@ export default function CaseStudy({ study }: { study: Study }) {
 
       {gallery.length > 0 && (
         <section className="sec cs-gallery">
-          <span className="kicker">Screens</span>
+          <h2 className="kicker">Screenshots</h2>
           <div className="cs-shots">
             {gallery.map((img, i) => (
               <Figure key={img.src} image={img} n={i + 2} />
@@ -143,12 +143,12 @@ export default function CaseStudy({ study }: { study: Study }) {
         <a href={`/projects/${nav.prev.slug}/`} className="cs-nav">
           <span className="mono muted">← Previous case</span>
           <b className="wide">{bySlug(nav.prev.slug)?.title ?? nav.prev.name}</b>
-          <span className="muted">{nav.prev.title}</span>
+          <span className="muted">{nav.prev.classicTitle}</span>
         </a>
         <a href={`/projects/${nav.next.slug}/`} className="cs-nav next">
           <span className="mono muted">Next case →</span>
           <b className="wide">{bySlug(nav.next.slug)?.title ?? nav.next.name}</b>
-          <span className="muted">{nav.next.title}</span>
+          <span className="muted">{nav.next.classicTitle}</span>
         </a>
       </nav>
     </>

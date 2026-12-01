@@ -193,10 +193,12 @@ html:not(.js) .blinds { display:none; }
   .side-foot { margin:0; padding:12px 18px; }
   .toggle span:first-child { display:none; }
   .runhead { display:none; }
-  .entry, .two, .foot-grid { grid-template-columns:1fr; }
+  .entry, .two { grid-template-columns:1fr; }
+  .foot-grid { grid-template-columns:minmax(0,1fr); }
   .entry .spec { grid-column:auto; grid-row:auto; }
   .list li { grid-template-columns:1fr; gap:2px; }
-  .chan a { grid-template-columns:90px 1fr auto; }
+  .chan a { grid-template-columns:90px minmax(0,1fr) auto; }
+  .chan a span:nth-child(2) { overflow-wrap:anywhere; }
   .foot-bar { flex-direction:column; gap:4px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -536,7 +538,7 @@ html.js .tl-detail { display:none; } html.js .tl-detail.on { display:block; anim
 .cs-nav:hover { background:#fff; transform:translateY(-2px); box-shadow:0 6px 0 var(--ink); }
 .cs-nav:active { transform:translateY(4px); box-shadow:none; }
 .runhead a.rh-sec:hover { color:var(--orange); }
-@media (max-width:1100px) { .cs-grid { grid-template-columns:1fr; } .cs-ctrl { position:static; } }
+@media (max-width:1100px) { .cs-grid { grid-template-columns:minmax(0,1fr); } .cs-ctrl { position:static; } .cs-head h1 { overflow-wrap:anywhere; } }
 @media (max-width:900px) { .cs-shots, .cs-next { grid-template-columns:1fr; } .cs-nav.next { text-align:left; } .cs-page .runhead { display:flex; } }
 
 /* ───────── a11y: red used as text or behind text needs the darker ink (≥4.5:1) */

@@ -81,7 +81,7 @@ export default function SelectedWork({ children }: { children?: React.ReactNode 
   return (
     <section className="sec" id="work">
       <span className="kicker">01 — Selected work</span>
-      <h2 className="wide sec-title ink2">Four units in service</h2>
+      <h2 className="wide sec-title ink2">Selected work</h2>
       {FEATURED.map((p, i) => (
         <Entry key={p.slug} p={p} index={i} />
       ))}

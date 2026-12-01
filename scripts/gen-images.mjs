@@ -63,7 +63,7 @@ writeFileSync(join(root, 'icon-512.png'), await png(mark(512, false), 512, 512))
 console.log('icons written')
 
 /* ── case-study social previews */
-const titles = CASE_STUDIES.map((c) => c.title).join('') + PROJECTS.map((p) => p.title.toUpperCase()).join('')
+const titles = CASE_STUDIES.map((c) => c.classicTitle).join('') + PROJECTS.map((p) => p.title.toUpperCase()).join('')
 const [archivo, mono, inter] = await Promise.all([
   font('Archivo:wdth,wght@125,800', titles + 'CASEFILE'),
   font('Space+Mono:wght@700', `CASE FILE · 0123456789/ INM1ND.VERCEL.APP OLEKSANDR ZABOLOTNYI ${titles.toUpperCase()}`),
@@ -86,7 +86,7 @@ for (const [i, c] of CASE_STUDIES.entries()) {
     h('div', { style: { display: 'flex', flexDirection: 'column', justifyContent: 'center', width: 560, padding: '120px 0 60px 64px' } },
       h('div', { style: { fontFamily: 'Space Mono', fontSize: 20, letterSpacing: 2, color: '#B5371F' } }, `CASE FILE · ${String(i + 1).padStart(2, '0')}/${String(CASE_STUDIES.length).padStart(2, '0')}`),
       h('div', { style: { fontFamily: 'Archivo', fontSize: name.length > 12 ? 50 : 64, color: '#1A1A1A', marginTop: 14, lineHeight: 1, letterSpacing: -1 } }, name),
-      h('div', { style: { fontSize: 34, color: '#2B2925', marginTop: 20, lineHeight: 1.2 } }, c.title),
+      h('div', { style: { fontSize: 34, color: '#2B2925', marginTop: 20, lineHeight: 1.2 } }, c.classicTitle),
       h('div', { style: { fontFamily: 'Space Mono', fontSize: 16, letterSpacing: 2, color: '#57534C', marginTop: 'auto' } }, 'OLEKSANDR ZABOLOTNYI · INM1ND.VERCEL.APP')),
     h('div', { style: { position: 'absolute', right: 120, top: 200, width: 470, height: 330, display: 'flex', border: '4px solid #1A1A1A', borderRadius: 18, overflow: 'hidden', background: '#fff', boxShadow: '10px 10px 0 rgba(26,26,26,.18)' } },
       h('img', { src: shot, width: 470, height: 330, style: { objectFit: 'cover', objectPosition: 'top' } })))

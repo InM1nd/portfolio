@@ -9,8 +9,8 @@ const day = (d: string) => ({ d: String(+d.slice(8, 10)), m: new Date(d + 'T12:0
 export default function Experience({ now }: { now: string }) {
   return (
     <section className="sec" id="log">
-      <span className="kicker">02 — Experience</span>
-      <h2 className="wide sec-title ink2">Service log · 2021 → now</h2>
+      <span className="kicker">02 — Experience · 2021 → now</span>
+      <h2 className="wide sec-title ink2">Experience</h2>
       <Timeline now={now} />
 
       <div className="three">
