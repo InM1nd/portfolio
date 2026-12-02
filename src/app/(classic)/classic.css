@@ -491,8 +491,6 @@ html.js .tl-detail { display:none; } html.js .tl-detail.on { display:block; anim
 @media (prefers-reduced-motion: reduce) { .jd::after, .jd-ico i { animation:none; } }
 
 /* ───────── revision 5: composed first screen, full-height contact */
-.btn.ghost { background:transparent; box-shadow:none; border-style:dashed; }
-.btn.ghost:hover { background:var(--card); border-style:solid; }
 .hero { min-height:calc(100vh - 45px); display:flex; flex-direction:column; justify-content:center; padding-top:clamp(150px,19vh,210px); padding-bottom:clamp(48px,7vh,88px); }
 .swoosh { left:0; right:0; top:-34px; width:100%; overflow:visible;
   -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 28%); mask-image:linear-gradient(90deg, transparent 0%, #000 28%); }
@@ -790,7 +788,6 @@ html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(
 .btn, .act, .mbtn { --base:var(--ink); transition:transform .18s cubic-bezier(.3,1.6,.5,1), box-shadow .18s cubic-bezier(.3,1.6,.5,1), background .2s; }
 .foot .btn { --base:#000; }
 .btn:hover, .act:hover, .mbtn:hover { transform:translateY(-3px); box-shadow:0 6px 0 var(--base), inset 0 2px 0 rgba(255,255,255,.45); }
-.btn.ghost:hover { box-shadow:0 6px 0 var(--base); }
 .btn:active, .act:active, .mbtn:active { transform:translateY(3px); box-shadow:0 0 0 var(--base), inset 0 2px 4px rgba(0,0,0,.18); transition-duration:.06s; }
 .act:hover span:last-child { transform:translateX(5px); }
 @media (prefers-reduced-motion: reduce) { .btn, .act, .mbtn { transition:background .2s; } }

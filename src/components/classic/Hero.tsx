@@ -40,7 +40,7 @@ export default function Hero() {
             <a className="btn" href={`mailto:${CONTACTS.email}`}>
               Email me
             </a>
-            <a className="btn ghost" href={PROFILE.caseStudiesPdf} download>
+            <a className="btn" href={PROFILE.caseStudiesPdf} download>
               Case studies<span className="hide-m"> · PDF</span>
             </a>
           </div>
