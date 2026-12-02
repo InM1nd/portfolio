@@ -832,7 +832,8 @@ html.js .foot-stripes.in i { transform:scaleX(1); transition:transform 1.4s cubi
 .ref figcaption b { font-size:14px; }
 .ref figcaption .mono { font-size:10px; }
 .ref-docs { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
-.ref-docs .chip { background:var(--paper); }
+.ref-docs .chip { background:var(--paper); transition:none; }
+.ref-docs .chip:is(:hover, :focus-visible) { background:var(--ink); color:var(--paper); }
 @media (max-width:900px) { .ref { grid-template-columns:1fr; } .ref figcaption { align-items:flex-start; text-align:left; } .ref-docs { justify-content:flex-start; } }
 @media print { .ref { box-shadow:none; break-inside:avoid; } }
 
