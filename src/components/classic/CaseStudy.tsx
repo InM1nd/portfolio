@@ -1,8 +1,9 @@
-import { bySlug } from '@/content/projects'
+import { projectForCase } from '@/content/projects'
 import { PROFILE, REFERENCES } from '@/content/profile'
 import type { CaseImage, ClassicCaseStudy as Study } from '@/lib/case-studies'
 import { classicCaseNav, shotTransitionName } from '@/lib/classic-case-studies'
 import Art from './Art'
+import CaseFlow from './CaseFlow'
 import CaseLightbox from './CaseLightbox'
 import { actionsFor, ext, statusTab } from './links'
 import ShareButton from './ShareButton'
@@ -61,7 +62,7 @@ function CopySection({ title, paragraphs }: { title: string; paragraphs?: string
 }
 
 export default function CaseStudy({ study }: { study: Study }) {
-  const project = bySlug(study.slug)
+  const project = projectForCase(study.slug)
   const nav = classicCaseNav(study.slug)
   const tab = project ? statusTab(project.status) : undefined
   const actions = project ? actionsFor(project).filter((a) => !a.href.startsWith('/projects/')) : []
@@ -89,7 +90,7 @@ export default function CaseStudy({ study }: { study: Study }) {
     <>
       <div className="runhead mono muted">
         <span>
-          {project?.featured ? 'Case file' : 'Additional case'} · {String(nav.index + 1).padStart(2, '0')} / {String(nav.total).padStart(2, '0')}<span className="rh-name"> · {name}</span>
+          {project?.featured || project?.spotlight ? 'Case file' : 'Additional case'} · {String(nav.index + 1).padStart(2, '0')} / {String(nav.total).padStart(2, '0')}<span className="rh-name"> · {name}</span>
         </span>
         <a className="rh-sec" href="/#work">
           ← All work
@@ -146,6 +147,8 @@ export default function CaseStudy({ study }: { study: Study }) {
         </div>
         {hero ? (
           <Figure image={hero} n={1} tab={tab} vt={vt} />
+        ) : study.flow ? (
+          <CaseFlow flow={study.flow} name={name} tab={tab} />
         ) : (
           <div className="frame cs-art" style={vt ? { viewTransitionName: vt } : undefined}>
             <Art name={name} label="no public screen" tone={nav.index} />
@@ -181,6 +184,24 @@ export default function CaseStudy({ study }: { study: Study }) {
 
       <CopySection title="Outcome" paragraphs={study.outcome} />
 
+      {study.sources && study.sources.length > 0 && (
+        <section className="sec cs-sources">
+          <h2 className="kicker">Sources</h2>
+          <ul className="cs-src">
+            {study.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener">
+                  <b>{s.label}</b>
+                  <span aria-hidden="true"> ↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                {s.note && <span className="muted">{s.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {gallery.length > 0 && (
         <section className="sec cs-gallery">
           <h2 className="kicker">Screenshots</h2>
@@ -196,14 +217,14 @@ export default function CaseStudy({ study }: { study: Study }) {
         {nav.prev && (
           <a href={`/projects/${nav.prev.slug}/`} className="cs-nav">
             <span className="mono muted">← Previous case</span>
-            <b className="wide">{bySlug(nav.prev.slug)?.title ?? nav.prev.name}</b>
+            <b className="wide">{projectForCase(nav.prev.slug)?.title ?? nav.prev.name}</b>
             <span className="muted">{nav.prev.classicTitle}</span>
           </a>
         )}
         {nav.next && (
           <a href={`/projects/${nav.next.slug}/`} className="cs-nav next">
             <span className="mono muted">Next case →</span>
-            <b className="wide">{bySlug(nav.next.slug)?.title ?? nav.next.name}</b>
+            <b className="wide">{projectForCase(nav.next.slug)?.title ?? nav.next.name}</b>
             <span className="muted">{nav.next.classicTitle}</span>
           </a>
         )}

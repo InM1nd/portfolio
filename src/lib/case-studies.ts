@@ -13,6 +13,22 @@ export type CaseLine = {
   emphasis: string
 }
 
+/** One step of a case's schematic flow. `short` is the label used where space is tight (the home callout). */
+export type CaseFlowStep = { short: string; host: string; title: string; text: string }
+
+/** A semantic diagram for a case with no public screen — drawn from this data, never a fake screenshot. */
+export type CaseFlow = {
+  /** Brand mark shown with the diagram (a real image, not a product screenshot). */
+  mark: string
+  markAlt: string
+  /** Accessible name for the ordered list. */
+  label: string
+  caption: string
+  steps: CaseFlowStep[]
+}
+
+export type CaseSource = { label: string; url: string; note?: string }
+
 export type CaseStudy = {
   slug: string
   name: string
@@ -33,6 +49,10 @@ export type CaseStudy = {
   stack: string[]
   decisions: CaseLine[]
   images: CaseImage[]
+  /** Classic case page: schematic that takes the hero's place when there is no screenshot. */
+  flow?: CaseFlow
+  /** Classic case page: checked links behind the claims. */
+  sources?: CaseSource[]
 }
 
 export type ClassicCaseStudy = Omit<CaseStudy, 'title'>
@@ -397,10 +417,74 @@ const JOBBER: ClassicCaseStudy = {
   images: [],
 }
 
+const TANDEM: ClassicCaseStudy = {
+  slug: 'tandem',
+  name: 'Tandem',
+  classicTitle: 'From task card to reviewed branch',
+  kicker: 'Developer tooling · Unofficial T3 Code fork',
+  lead: 'Tandem is my personal fork of T3 Code. It carries a task card from the board where I write it to a Git branch on another machine, and takes the brief, notes and last handoff along.',
+  role: 'Maintainer of a personal tool',
+  status: 'Unofficial fork · personal tool',
+  access: 'Source on GitHub · Android is a personal development build',
+  context: [
+    'T3 Code is a control surface for AI coding agents. Remote linking between machines, the mobile platform and the Git worktree primitive all come from it; Tandem is an unofficial fork built on top.',
+    'In my setup a card is written on a MacBook and the work runs on a WSL workstation linked over Tailscale. The fork answers one question: how does a card reach a worker on the other machine without retyping the brief, and come back as something I can review?',
+  ],
+  ownership: [
+    'Tandem is a personal tool that I maintain. It is a fork, not an original, so this page describes only what the fork adds.',
+    'What I added: a custom project board and workflow; a “Start on” choice of target machine and a view of the primary board; an Android fork with its own app identity, a live board, card details and status updates, plus workers, work modes and usage; and fork-owned RPC with separate SQLite migrations.',
+  ],
+  decisions: [
+    {
+      emphasis: 'The brief travels; the status stays.',
+      text: 'The brief travels; the status stays. Hybrid Board turns a cross-host card into a filled draft that carries the brief, notes and last handoff. The originating board keeps ownership of the status and is updated separately — there is no automated cross-host status sync.',
+    },
+    {
+      emphasis: 'One service behind the UI and MCP.',
+      text: 'One service behind the UI and MCP. On a board’s own host, the server resolves a short card ID and attaches the case context and task state. The UI and the MCP tools reuse the same server service, and writes are serialized to preserve handoffs.',
+    },
+    {
+      emphasis: 'One card, one worktree.',
+      text: 'One card, one worktree. Megathread delegation is a different job from Hybrid Board: it hands a single task to a worker in its own Git worktree, with a branch, a worker status and a handoff for review. Hybrid Board moves a card between machines; Megathread turns a card into a branch.',
+    },
+    {
+      emphasis: 'Fork-owned RPC and storage.',
+      text: 'Fork-owned RPC and storage. The fork’s additions use their own RPC and their own SQLite migrations, kept apart from what comes from T3 Code.',
+    },
+  ],
+  note: 'Also in the fork: Jcode per-model routing and Claude MCP on demand.',
+  outcome: [
+    'The hybrid board is implemented in the fork; the commit below is the implementation. The Android integration is a personal development build for my own use.',
+    'Known limit: a card’s status is changed on its originating board, separately from the draft on the other machine.',
+  ],
+  stack: ['TypeScript', 'React', 'Effect', 'Electron', 'MCP', 'SQLite', 'Android'],
+  images: [],
+  flow: {
+    mark: '/projects/tandem-mark.png',
+    markAlt: 'Tandem brand mark',
+    label: 'From task card to reviewed branch, in five steps',
+    caption: 'Schematic of the card-to-branch flow — a diagram, not a product screenshot',
+    steps: [
+      { short: 'Brief', host: 'MacBook · Project Board', title: 'Write the brief', text: 'A card with a brief and acceptance criteria.' },
+      { short: 'Start on', host: 'Start on', title: 'Pick a workstation', text: 'Choose a WSL workstation, linked over Tailscale.' },
+      { short: 'Draft', host: 'Hybrid Board', title: 'Fill the draft', text: 'The cross-host card becomes a draft with the brief, notes and last handoff. Status stays on the originating board.' },
+      { short: 'Resolve', host: 'Board host · server', title: 'Resolve the card', text: 'The server resolves the short card ID and attaches case context and task state.' },
+      { short: 'Worktree', host: 'Megathread worker', title: 'One card, one worktree', text: 'A branch, a worker status and a handoff for review.' },
+    ],
+  },
+  sources: [
+    { label: 'Source · t3code-jcode', url: 'https://github.com/InM1nd/t3code-jcode', note: 'The fork’s repository.' },
+    { label: 'Hybrid board · commit 8c68681', url: 'https://github.com/InM1nd/t3code-jcode/commit/8c68681728938c399a8bb19413d989cb8e0f3128', note: 'The hybrid implementation.' },
+    { label: 'Desktop release · v0.1.17', url: 'https://github.com/InM1nd/t3code-jcode/releases/tag/v0.1.17', note: 'A desktop release of the fork; it is not a record of the hybrid board or the Android app.' },
+    { label: 'T3 Code · upstream', url: 'https://github.com/pingdotgg/t3code', note: 'Where remote linking, the mobile platform and worktrees come from.' },
+  ],
+}
+
 /** Match the order of the featured and catalog projects on the classic home. */
 export function orderClassicCases(slugs: readonly string[]): ClassicCaseStudy[] {
   return slugs.map((slug) => {
     if (slug === JOBBER.slug) return JOBBER
+    if (slug === TANDEM.slug) return TANDEM
     const study = getCase(slug)
     if (!study) throw new Error(`Missing classic case study: ${slug}`)
     return slug === 'marswalk' ? { ...study, ...MARSWALK_CLASSIC } : study

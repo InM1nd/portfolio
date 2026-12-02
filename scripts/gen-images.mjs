@@ -77,18 +77,27 @@ const fonts = [
 ]
 mkdirSync(join(root, 'og/cases'), { recursive: true })
 for (const [i, c] of cases.entries()) {
-  const name = (PROJECTS.find((p) => p.slug === c.slug)?.title ?? c.name).toUpperCase()
+  // the case slug can differ from the project's stable slug (Tandem is project `t3-code`)
+  const project = PROJECTS.find((p) => p.caseSlug === c.slug) ?? PROJECTS.find((p) => p.slug === c.slug)
+  const name = (project?.title ?? c.name).toUpperCase()
   const [hero] = c.images
+  const rings = [STRIPES[4], STRIPES[3], STRIPES[2], STRIPES[1]].map((color, i) => h('circle', { cx: 370, cy: 70, r: 95 + i * 27, stroke: color, strokeWidth: 24, fill: 'none' }))
   let artwork
   if (hero) {
     const tmp = join(tmpdir(), `og-${c.slug}.png`)
     execFileSync('sips', ['-s', 'format', 'png', '-Z', '1000', join(root, hero.src.slice(1)), '--out', tmp], { stdio: 'ignore' })
     const shot = `data:image/png;base64,${readFileSync(tmp).toString('base64')}`
     artwork = h('img', { src: shot, width: 470, height: 330, style: { objectFit: 'cover', objectPosition: 'top' } })
+  } else if (c.flow?.mark) {
+    // no public screen but a real brand mark: the mark on the ring art, never a made-up UI
+    const markImg = `data:image/png;base64,${readFileSync(join(root, c.flow.mark.slice(1))).toString('base64')}`
+    const target = [STRIPES[4], STRIPES[3], STRIPES[2], STRIPES[1]].map((color, i) => h('circle', { cx: 235, cy: 165, r: 112 + i * 27, stroke: color, strokeWidth: 24, fill: 'none' }))
+    artwork = h('div', { style: { display: 'flex', position: 'relative', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', background: '#F2EFE9' } },
+      h('svg', { width: 470, height: 330, viewBox: '0 0 470 330', style: { position: 'absolute', top: 0, left: 0 } }, ...target),
+      h('img', { src: markImg, width: 144, height: 144, style: { borderRadius: 34, border: '4px solid #1A1A1A' } }))
   } else {
     artwork = h('div', { style: { display: 'flex', position: 'relative', width: '100%', height: '100%', alignItems: 'flex-end', padding: 28, background: '#F2EFE9', color: '#1A1A1A', fontFamily: 'Archivo', fontSize: 88, fontWeight: 800 } },
-      h('svg', { width: 470, height: 330, viewBox: '0 0 470 330', style: { position: 'absolute', top: 0, left: 0 } },
-        ...[STRIPES[4], STRIPES[3], STRIPES[2], STRIPES[1]].map((color, i) => h('circle', { cx: 370, cy: 70, r: 95 + i * 27, stroke: color, strokeWidth: 24, fill: 'none' }))),
+      h('svg', { width: 470, height: 330, viewBox: '0 0 470 330', style: { position: 'absolute', top: 0, left: 0 } }, ...rings),
       name.slice(0, 2))
   }
   const el = h('div', { style: { width: 1200, height: 630, display: 'flex', background: '#EAE6DF', position: 'relative', fontFamily: 'Inter' } },

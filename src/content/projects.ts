@@ -13,6 +13,8 @@ export type Project = {
   kind: 'web' | 'mobile' | 'tool'
   /** Classic site: position in "Selected work". Others go to "More work". */
   featured?: number
+  /** Classic site: a compact callout right after the featured entries, before "More work". Needs `caseSlug`; the copy comes from that case study. */
+  spotlight?: boolean
   /** Classic site copy for a featured project: the long entry with its control card. */
   classic?: {
     kicker: string
@@ -49,7 +51,7 @@ export type Project = {
   /** Brand mark shown with a schematic (not a product screenshot). */
   mark?: string
   links: { label: string; url: string }[]
-  /** Case study route under /projects, when this card has one. */
+  /** Case study route under /projects, when this card has one. May differ from `slug` (the stable key). */
   caseSlug?: string
 }
 
@@ -470,8 +472,9 @@ export const PROJECTS: Project[] = [
   {
     id: '09',
     slug: 't3-code',
-    title: 'T3 Code',
+    title: 'Tandem',
     kind: 'tool',
+    spotlight: true,
     code: 'T3CODE_FORK',
     name: 'T3 CODE FORK',
     group: 'DEV TOOLS',
@@ -494,6 +497,7 @@ pingdotgg/t3code ─fork──▶│ Board ◀──▶ MCP   files         │
                          │                  delegates     │
                          └────────────────────────────────┘`,
     links: [{ label: 'REPO', url: 'https://github.com/InM1nd/t3code-jcode' }],
+    caseSlug: 'tandem',
   },
   {
     id: '10',
@@ -584,6 +588,11 @@ export const CATALOG = [
     apps: mobileApps,
   },
 ]
-export const HOME_CASE_ORDER = [...FEATURED, ...MORE_WORK].flatMap((p) => p.caseSlug ? [p.caseSlug] : [])
+/** Featured callouts that sit between the featured entries and "More work". */
+export const SPOTLIGHT = PROJECTS.filter((p) => p.spotlight && p.caseSlug)
+/** Same order as the home page: featured entries, the callout(s), then the catalog. */
+export const HOME_CASE_ORDER = [...FEATURED, ...SPOTLIGHT, ...MORE_WORK].flatMap((p) => p.caseSlug ? [p.caseSlug] : [])
 export const DEV_TOOLS = PROJECTS.filter((p) => p.kind === 'tool')
 export const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug)
+/** The project a case study belongs to — its `caseSlug` can differ from the project's stable `slug`. */
+export const projectForCase = (caseSlug: string) => PROJECTS.find((p) => p.caseSlug === caseSlug) ?? bySlug(caseSlug)

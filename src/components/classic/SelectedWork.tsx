@@ -1,7 +1,8 @@
-import { FEATURED, type Project } from '@/content/projects'
+import { FEATURED, SPOTLIGHT, type Project } from '@/content/projects'
 import { shotTransitionName } from '@/lib/classic-case-studies'
 import Art from './Art'
 import { actionsFor, ext, statusTab } from './links'
+import SpotlightCase from './SpotlightCase'
 
 const Blinds = () => (
   <span className="blinds" aria-hidden="true">
@@ -113,6 +114,9 @@ export default function SelectedWork({ children }: { children?: React.ReactNode 
       <h2 className="wide sec-title ink2">Selected work</h2>
       {FEATURED.map((p, i) => (
         <Entry key={p.slug} p={p} index={i} />
+      ))}
+      {SPOTLIGHT.map((p) => (
+        <SpotlightCase key={p.slug} project={p} />
       ))}
       {children}
     </section>
