@@ -19,6 +19,16 @@ export const PROFILE = {
   caseStudiesPdf: '/Oleksandr_Zabolotnyi_Case_Studies.pdf',
 } as const
 
+/** Technologies listed in the portfolio CV, with repeated entries removed. */
+export const CV_SKILLS = [
+  { title: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
+  { title: 'Runtime & libraries', items: ['Node.js', 'Three.js'] },
+  { title: 'Data', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'Supabase'] },
+  { title: 'Tools', items: ['Git / GitHub', 'Vercel', 'Docker', 'Sanity CMS'] },
+  { title: 'Quality', items: ['Vitest', 'Playwright', 'Node contract tests', 'GitHub Actions', 'axe (WCAG)'] },
+  { title: 'AI workflow', items: ['GPT', 'Claude', 'Cursor', 'Codex', 'MCP'] },
+] as const
+
 export const CONTACTS = {
   email: 'iamzabolotnyi@gmail.com',
   linkedin: { handle: 'oleksandr-zabolotnyi1', url: 'https://www.linkedin.com/in/oleksandr-zabolotnyi1/' },

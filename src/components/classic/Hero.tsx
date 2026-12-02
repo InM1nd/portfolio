@@ -69,7 +69,11 @@ export default function Hero() {
             </div>
             <div className="w2">
               <span className="mono">Core stack</span>
-              <b>{PROFILE.core}</b>
+              <b>
+                <a className="hero-skills-link" href="#skills">
+                  {PROFILE.core} <span aria-hidden="true">↓</span>
+                </a>
+              </b>
             </div>
           </div>
         </div>

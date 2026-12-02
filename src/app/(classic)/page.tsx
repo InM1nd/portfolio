@@ -5,6 +5,7 @@ import Hero from '@/components/classic/Hero'
 import MoreWork from '@/components/classic/MoreWork'
 import SelectedWork from '@/components/classic/SelectedWork'
 import Sidebar from '@/components/classic/Sidebar'
+import Skills from '@/components/classic/Skills'
 import { EXPERIENCE } from '@/content/experience'
 import { CONTACTS, PROFILE } from '@/content/profile'
 
@@ -37,6 +38,7 @@ export default function Home() {
           </span>
         </div>
         <Hero />
+        <Skills />
         <SelectedWork>
           <MoreWork />
         </SelectedWork>
