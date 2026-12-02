@@ -13,8 +13,8 @@ export type Project = {
   kind: 'web' | 'mobile' | 'tool'
   /** Classic site: position in "Selected work". Others go to "More work". */
   featured?: number
-  /** Classic site: a compact callout right after the featured entries, before "More work". Needs `caseSlug`; the copy comes from that case study. */
-  spotlight?: boolean
+  /** Classic site: one-sentence callout after the featured entries. Requires `caseSlug`. */
+  spotlight?: string
   /** Classic site copy for a featured project: the long entry with its control card. */
   classic?: {
     kicker: string
@@ -474,7 +474,7 @@ export const PROJECTS: Project[] = [
     slug: 't3-code',
     title: 'Tandem',
     kind: 'tool',
-    spotlight: true,
+    spotlight: 'Run agents on my PC over Tailscale. Check in on Android.',
     code: 'T3CODE_FORK',
     name: 'T3 CODE FORK',
     group: 'DEV TOOLS',
