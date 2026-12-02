@@ -21,6 +21,8 @@ export type CaseFlow = {
   /** Brand mark shown with the diagram (a real image, not a product screenshot). */
   mark: string
   markAlt: string
+  /** Optional decorative sticker copy for the case introduction. */
+  sticker?: { title: string; caption: string }
   /** Accessible name for the ordered list. */
   label: string
   caption: string
@@ -423,9 +425,9 @@ const TANDEM: ClassicCaseStudy = {
   classicTitle: 'Multi-agent coding across devices',
   kicker: 'Developer tooling · Unofficial T3 Code fork',
   lead: 'Tandem is my T3 Code fork for multi-agent development. I plan on my MacBook, run heavy jobs on my PC over Tailscale, and follow up on Android.',
-  role: 'Fork maintainer · Workflow, backend and mobile',
-  status: 'Unofficial fork · Personal setup',
-  access: 'Source on GitHub · Android development build',
+  role: 'Fork maintainer',
+  status: 'Personal fork',
+  access: 'GitHub · Android dev build',
   context: [
     'I wanted to keep the MacBook as my everyday workspace while moving multi-agent runs, builds and test suites to my desktop PC. A remote session gave me somewhere to run the work. I also needed a way to send a task with its context, track each agent and pick up the work from my phone.',
     'T3 Code provides linked environments, the mobile client and Git worktrees. I use that foundation to connect the MacBook to a Tandem server running in WSL on my Windows PC over Tailscale.',
@@ -462,6 +464,7 @@ const TANDEM: ClassicCaseStudy = {
   flow: {
     mark: '/projects/tandem-mark.png',
     markAlt: 'Tandem brand mark',
+    sticker: { title: 'MacBook → WSL', caption: 'Android check-in' },
     label: 'Multi-agent development workflow from MacBook to PC, Android and review',
     caption: 'Workflow diagram showing where I plan, run and review agent work.',
     steps: [

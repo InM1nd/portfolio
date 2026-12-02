@@ -95,12 +95,23 @@ export default function CaseStudy({ study }: { study: Study }) {
         </a>
       </div>
 
-      <section className="sec cs-head">
+      <section className={`sec cs-head${study.slug === 'tandem' ? ' cs-tandem' : ''}`}>
         <div className="cs-grid">
           <div>
             <span className="kicker">{study.kicker}</span>
             <h1 className="wide ink2">{study.classicTitle}</h1>
             <p className="lede">{study.lead}</p>
+            {study.flow?.sticker && (
+              <div className="cs-stickers" aria-hidden="true">
+                <span className="cs-sticker-mark">
+                  <img src={study.flow.mark} alt="" width={96} height={96} decoding="async" />
+                </span>
+                <span className="cs-sticker-ticket mono">
+                  <b>{study.flow.sticker.title}</b>
+                  <span>{study.flow.sticker.caption}</span>
+                </span>
+              </div>
+            )}
           </div>
           <aside className="ctrl cs-ctrl">
             <div className="ctrl-hd mono">

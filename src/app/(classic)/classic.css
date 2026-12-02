@@ -1118,6 +1118,32 @@ html .page-wipe.out i { animation:pw-cover .28s cubic-bezier(.7,0,.25,1) both; a
 }
 @media print { .spot { box-shadow:none; break-inside:avoid; } }
 
+/* ───── Tandem case intro: two stickers and a compact spec card */
+.cs-stickers { display:flex; flex-wrap:wrap; align-items:center; gap:18px; margin-top:clamp(22px,3vw,40px); padding:4px 8px 8px; }
+.cs-sticker-mark, .cs-sticker-ticket { border:2px solid var(--ink); box-shadow:0 0 0 4px var(--card), 0 0 0 5px var(--line), 3px 6px 0 4px rgba(26,26,26,.14); }
+.cs-sticker-mark { display:grid; place-items:center; width:clamp(68px,7vw,92px); aspect-ratio:1; border-radius:50%;
+  background:var(--paper) var(--grain); transform:rotate(-10deg); }
+.cs-sticker-mark img { width:62%; border-radius:25%; }
+.cs-sticker-ticket { display:grid; gap:2px; padding:10px 14px; border-radius:8px; color:var(--ink); background:var(--yellow) var(--grain); transform:rotate(5deg); }
+.cs-sticker-ticket b { font-size:clamp(12px,1.3vw,15px); }
+.cs-sticker-ticket span { font-size:10px; }
+@media print { .cs-stickers { display:none; } }
+
+.cs-tandem .cs-grid { gap:clamp(24px,3vw,48px); margin-bottom:clamp(32px,4vw,60px); }
+.cs-tandem .ctrl-hd { padding:8px 12px; }
+.cs-tandem .cs-spec { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.cs-tandem .cs-spec > div { grid-column:auto; min-width:0; padding:8px 12px; border-bottom:0; }
+.cs-tandem .cs-spec > div:nth-child(even) { border-left:1px solid var(--line); }
+.cs-tandem .cs-spec > div:nth-child(n+3) { border-top:1px solid var(--line); }
+.cs-tandem .cs-spec dt { margin-bottom:3px; }
+.cs-tandem .cs-spec dd { font-size:14px; }
+.cs-tandem .cs-stack { gap:5px; padding:8px 12px 10px; }
+.cs-tandem .cs-chips { gap:4px; }
+.cs-tandem .cs-chips li { padding:2px 6px; }
+.cs-tandem .acts { padding:8px 10px 10px; }
+.cs-tandem .act { min-height:44px; padding-block:8px; }
+.cs-tandem .cs-more { padding:8px 12px 9px; }
+
 /* ───── case page: schematic flow in place of a screenshot (real mark + semantic steps, nothing painted as a fake UI) */
 .cs-flow .frame { container-type:inline-size; }
 .flow { padding:clamp(16px,2.4vw,28px); background:var(--paper); }
