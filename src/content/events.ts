@@ -15,6 +15,15 @@ export type Event = {
 
 export const EVENTS: Event[] = [
   {
+    date: '2026-12-02',
+    name: 'Vibe Code Wednesday · Roundtable 05',
+    organizer: 'weXelerate Events',
+    kind: 'Meetup',
+    role: 'Attendee',
+    url: 'https://luma.com/wexele-2fvj',
+    logo: '/events/wexelerate.png',
+  },
+  {
     date: '2026-11-28',
     name: 'Codex Community Build: Vienna',
     organizer: 'Codex Events',

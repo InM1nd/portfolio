@@ -1008,7 +1008,7 @@ html:has(.cs-lb[open]) { overflow:hidden; }
   .stickers { display:grid; grid-template-columns:1fr; gap:0; padding:20px 4px 12px; }
   .stk { zoom:.8; }
   .stk:nth-child(odd) { justify-self:start; }
-  .stk:nth-child(even) { justify-self:end; margin-top:-90px; }
+  .stk:nth-child(even) { justify-self:end; margin-top:-16px; }
   .stk:hover, .stk:focus-visible, .stk:active { z-index:2; }
 }
 
