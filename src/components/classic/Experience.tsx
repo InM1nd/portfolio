@@ -92,20 +92,22 @@ export default function Experience({ now }: { now: string }) {
         </div>
         <div className="stickers">
           {EVENTS.map((e) => {
-            const { d, m } = day(e.date)
+            const date = e.date ? day(e.date) : undefined
             const Tag = e.url ? 'a' : 'article'
             return (
-              <Tag key={e.date + e.name} className="stk" {...(e.url ? { href: e.url, target: '_blank', rel: 'noopener' } : {})}>
+              <Tag key={`${e.date ?? ''}:${e.name}`} className="stk" {...(e.url ? { href: e.url, target: '_blank', rel: 'noopener' } : {})}>
                 {e.logo && (
                   <span className="stk-logo">
                     <img src={e.logo} alt="" width={140} height={140} loading="lazy" />
                   </span>
                 )}
                 <span className="stk-kind mono">{e.kind}</span>
-                <span className="stk-date">
-                  <b className="wide">{d}</b>
-                  <span className="mono">{m}</span>
-                </span>
+                {date && (
+                  <span className="stk-date">
+                    <b className="wide">{date.d}</b>
+                    <span className="mono">{date.m}</span>
+                  </span>
+                )}
                 <b className="stk-name wide">{e.name}</b>
                 <span className="stk-org mono">
                   {e.organizer}

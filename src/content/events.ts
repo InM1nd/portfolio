@@ -1,13 +1,13 @@
 /**
- * Community & events, newest first — rendered as ticket stubs on the classic site.
+ * Community stickers, followed by dated events (newest first).
  * Add one from its public page: `npm run add-event -- <url> [--role Participant] [--kind "Build event"] [--note "…"]`
  */
 export type Event = {
-  date: string // YYYY-MM-DD
+  date?: string // YYYY-MM-DD. Omit for a recurring community.
   name: string
   organizer: string
   kind: string // e.g. 'Build event', 'Meetup'
-  role: 'Participant' | 'Speaker' | 'Attendee' | 'Organizer'
+  role: 'Participant' | 'Speaker' | 'Attendee' | 'Organizer' | 'Regular attendee'
   note?: string
   url?: string // must respond — check before adding
   logo?: string // organiser's own logo in /public/events, shown masked on the sticker
@@ -15,12 +15,11 @@ export type Event = {
 
 export const EVENTS: Event[] = [
   {
-    date: '2026-12-02',
-    name: 'Vibe Code Wednesday · Roundtable 05',
-    organizer: 'weXelerate Events',
-    kind: 'Meetup',
-    role: 'Attendee',
-    url: 'https://luma.com/wexele-2fvj',
+    name: 'Vibe Code Wednesday',
+    organizer: 'weXelerate',
+    kind: 'Community',
+    role: 'Regular attendee',
+    url: 'https://www.meetup.com/vibe-code-wednesday-every-wednesday-at-wexelerate/',
     logo: '/events/wexelerate.png',
   },
   {
