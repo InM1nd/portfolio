@@ -13,8 +13,8 @@ export type CaseLine = {
   emphasis: string
 }
 
-/** One step of a case's schematic flow. */
-export type CaseFlowStep = { host: string; title: string; text: string }
+/** One step of a case's schematic flow. `short` is the label used where space is tight (the home callout). */
+export type CaseFlowStep = { short: string; host: string; title: string; text: string }
 
 /** A semantic diagram for a case with no public screen — drawn from this data, never a fake screenshot. */
 export type CaseFlow = {
@@ -465,11 +465,11 @@ const TANDEM: ClassicCaseStudy = {
     label: 'Multi-agent development workflow from MacBook to PC, Android and review',
     caption: 'Workflow diagram showing where I plan, run and review agent work.',
     steps: [
-      { host: 'MacBook · Project Board', title: 'Write the brief', text: 'Capture the goal and acceptance criteria on a task card.' },
-      { host: 'MacBook → PC · Tailscale', title: 'Choose where to run', text: 'Open a draft on the PC with the brief, notes and last handoff.' },
-      { host: 'Windows PC · WSL', title: 'Run agents in parallel', text: 'Megathread gives each worker a Git worktree. Builds and tests run on the PC.' },
-      { host: 'Android · Tandem', title: 'Follow up from the phone', text: 'See workers, reply to prompts and update board cards.' },
-      { host: 'MacBook · Tandem', title: 'Review the work', text: 'Inspect branches, check results and read the workers’ handoffs.' },
+      { short: 'Plan', host: 'MacBook · Project Board', title: 'Write the brief', text: 'Capture the goal and acceptance criteria on a task card.' },
+      { short: 'Send', host: 'MacBook → PC · Tailscale', title: 'Choose where to run', text: 'Open a draft on the PC with the brief, notes and last handoff.' },
+      { short: 'Run', host: 'Windows PC · WSL', title: 'Run agents in parallel', text: 'Megathread gives each worker a Git worktree. Builds and tests run on the PC.' },
+      { short: 'Check in', host: 'Android · Tandem', title: 'Follow up from the phone', text: 'See workers, reply to prompts and update board cards.' },
+      { short: 'Review', host: 'MacBook · Tandem', title: 'Review the work', text: 'Inspect branches, check results and read the workers’ handoffs.' },
     ],
   },
   sources: [
