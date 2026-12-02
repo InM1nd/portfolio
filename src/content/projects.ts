@@ -592,7 +592,7 @@ export const CATALOG = [
 export const SPOTLIGHT = PROJECTS.filter((p) => p.spotlight && p.caseSlug)
 /** Same order as the home page: featured entries, the callout(s), then the catalog. */
 export const HOME_CASE_ORDER = [...FEATURED, ...SPOTLIGHT, ...MORE_WORK].flatMap((p) => p.caseSlug ? [p.caseSlug] : [])
-export const DEV_TOOLS = PROJECTS.filter((p) => p.kind === 'tool')
+export const DEV_TOOLS = PROJECTS.filter((p) => p.kind === 'tool' && !SPOTLIGHT.includes(p))
 export const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug)
 /** The project a case study belongs to — its `caseSlug` can differ from the project's stable `slug`. */
 export const projectForCase = (caseSlug: string) => PROJECTS.find((p) => p.caseSlug === caseSlug) ?? bySlug(caseSlug)
