@@ -9,7 +9,8 @@ import { hit, slug } from '@/lib/track'
  */
 export default function ClassicEffects() {
   useEffect(() => {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+    const reduce = reducedMotion.matches
     const cleanups: (() => void)[] = []
 
     // Screenshots start opening before they enter the viewport.
@@ -129,24 +130,25 @@ export default function ClassicEffects() {
       })
     }
 
-    // phones: navigating between home and case studies plays the menu's stripe wipe instead of a View Transition.
-    // Stripes cover (~360ms), then the browser navigates; the next page's boot script slides them off.
+    // Stripes cover the page before navigation. The destination slides them off.
+    const wipe = document.querySelector('.page-wipe')
+    let navigationTimer: ReturnType<typeof setTimeout> | undefined
     const onNav = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-      if (reduce || !matchMedia('(max-width:900px)').matches) return
+      if (reducedMotion.matches || !wipe) return
       const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]')
       if (!a || a.target || a.hasAttribute('download')) return
       const u = new URL(a.href, location.href)
       const page = u.pathname === '/' || /^\/projects\/[\w-]+\/?$/.test(u.pathname)
       if (u.origin !== location.origin || !page || u.pathname === location.pathname) return
       e.preventDefault()
-      try { sessionStorage.setItem('oz-wipe', '1') } catch {}
-      wipe?.classList.add('out') // on the element, not <html>: no document-wide style recalc on the first frame
-      setTimeout(() => location.assign(u.href), 360)
+      if (wipe.classList.contains('out')) return
+      wipe.classList.add('out')
+      navigationTimer = setTimeout(() => {
+        try { sessionStorage.setItem('oz-wipe', '1') } catch {}
+        location.assign(u.href)
+      }, 360)
     }
-    const wipe = document.querySelector('.page-wipe')
-    // Safari may ignore the media-scoped `@view-transition { navigation:none }` — never snapshot a page under the stripes
-    const onSwap = (e: Event) => { if (wipe?.classList.contains('out')) (e as Event & { viewTransition?: { skipTransition(): void } }).viewTransition?.skipTransition() }
     // back/forward cache restores the page still covered — slide the stripes off again
     const onShow = (e: PageTransitionEvent) => {
       if (!e.persisted || !wipe?.classList.contains('out')) return
@@ -156,9 +158,12 @@ export default function ClassicEffects() {
       root.classList.add('wipe-in')
     }
     document.addEventListener('click', onNav)
-    addEventListener('pageswap', onSwap)
     addEventListener('pageshow', onShow)
-    cleanups.push(() => { document.removeEventListener('click', onNav); removeEventListener('pageswap', onSwap); removeEventListener('pageshow', onShow) })
+    cleanups.push(() => {
+      clearTimeout(navigationTimer)
+      document.removeEventListener('click', onNav)
+      removeEventListener('pageshow', onShow)
+    })
 
     // mobile: the timeline scrolls sideways — start at today
     const tc = document.querySelector('.tl-chart')

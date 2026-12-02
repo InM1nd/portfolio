@@ -706,16 +706,8 @@ html.intro-on .swoosh path:nth-child(3), html.intro-on .swoosh-m path:nth-child(
 html.intro-on .swoosh path:nth-child(4), html.intro-on .swoosh-m path:nth-child(4) { animation-delay:1.69s; }
 html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(5) { animation-delay:1.77s; }
 
-/* ───────── motion: page transitions (cross-document View Transitions; ignored where unsupported) */
-@view-transition { navigation:auto; }
-.side { view-transition-name:side; }
-::view-transition-group(side) { animation:none; }
-::view-transition-old(root) { animation:vt-out .25s ease both; }
-::view-transition-new(root) { animation:vt-in .5s cubic-bezier(.2,.8,.2,1) both; }
+/* ───────── motion: same-page project filters */
 ::view-transition-group(*) { animation-duration:.5s; animation-timing-function:cubic-bezier(.2,.8,.2,1); }
-@keyframes vt-out { to { opacity:0; transform:translateY(-12px); } }
-@keyframes vt-in { from { opacity:0; transform:translateY(18px); } }
-
 
 @media (prefers-reduced-motion: reduce) {
   .intro { display:none; }
@@ -1063,31 +1055,29 @@ html.vt-local::view-transition-old(root), html.vt-local::view-transition-new(roo
   .cs-nav.next { grid-column:2; text-align:right; }
 }
 
-/* ───── phones: one stripe wipe for everything — the intro's exit and every home ⇄ case navigation.
-   Transform-only, so it stays on the compositor while the page hydrates. */
-.page-wipe { display:none; }
+/* ───── page navigation: five stripes slide across without resizing page content */
+.page-wipe { display:none; position:fixed; inset:0; z-index:3500; flex-direction:column; pointer-events:none; }
+.page-wipe.out, html.wipe-in .page-wipe { display:flex; }
+.page-wipe i { flex:1; transform:translateX(-101%); }
+.page-wipe i:nth-child(1) { background:var(--red); --d:0; }
+.page-wipe i:nth-child(2) { background:var(--orange); --d:1; }
+.page-wipe i:nth-child(3) { background:var(--yellow); --d:2; }
+.page-wipe i:nth-child(4) { background:var(--teal); --d:3; }
+.page-wipe i:nth-child(5) { background:var(--ink); --d:4; }
+
+html.wipe-in .page-wipe i { animation:pw-reveal .42s cubic-bezier(.7,0,.25,1) both; animation-delay:calc(120ms + var(--d) * 25ms); }
+/* The last stripe finishes covering the screen at 360ms, then the click handler navigates. */
+html .page-wipe.out i { animation:pw-cover .28s cubic-bezier(.7,0,.25,1) both; animation-delay:calc(var(--d) * 20ms); }
+
 @media (max-width:900px) {
-  @view-transition { navigation:none; }
-  .page-wipe { position:fixed; inset:0; z-index:3500; display:flex; flex-direction:column; pointer-events:none; }
-  .page-wipe i { flex:1; transform:translateX(-101%); will-change:transform; }
-  .page-wipe i:nth-child(1) { background:var(--red); --d:0; } .page-wipe i:nth-child(2) { background:var(--orange); --d:1; }
-  .page-wipe i:nth-child(3) { background:var(--yellow); --d:2; } .page-wipe i:nth-child(4) { background:var(--teal); --d:3; }
-  .page-wipe i:nth-child(5) { background:var(--ink); --d:4; }
-
-  /* intro: stripes cover it at 1.15s, it disappears under them, they slide off as the hero swoosh starts drawing */
-  html.intro-on .page-wipe i { animation:mnav-wipe .48s cubic-bezier(.7,0,.25,1) both; animation-delay:calc(1.15s + var(--d) * 20ms); }
+  /* The mobile intro ends under the same stripes. */
+  html.intro-on:not(.intro-done) .page-wipe { display:flex; }
+  html.intro-on:not(.intro-done) .page-wipe:not(.out) i { animation:mnav-wipe .48s cubic-bezier(.7,0,.25,1) both; animation-delay:calc(1.15s + var(--d) * 20ms); }
   html.intro-on .intro { animation:intro-cut 0s linear 1.42s forwards; }
-  html.intro-done .page-wipe i { animation:none; }
 
-  /* arriving from a stripe navigation: start covered, slide off; the swoosh waits for them */
-  html.wipe-in .page-wipe i { animation:pw-reveal .42s cubic-bezier(.7,0,.25,1) both; animation-delay:calc(120ms + var(--d) * 25ms); }
   html.wipe-in .swoosh-m path:nth-child(1) { animation-delay:.3s; } html.wipe-in .swoosh-m path:nth-child(2) { animation-delay:.38s; }
   html.wipe-in .swoosh-m path:nth-child(3) { animation-delay:.46s; } html.wipe-in .swoosh-m path:nth-child(4) { animation-delay:.54s; }
   html.wipe-in .swoosh-m path:nth-child(5) { animation-delay:.62s; }
-  /* leaving: cover, then the click handler navigates (360ms) */
-  html .page-wipe.out i { animation:pw-cover .28s cubic-bezier(.7,0,.25,1) both; animation-delay:calc(var(--d) * 20ms); }
-
-  /* the swoosh repaints on its own layer */
   .swoosh-m { will-change:transform; }
 }
 @keyframes acc-in { from { opacity:0; transform:translateY(-6px); } }

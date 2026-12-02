@@ -4,9 +4,9 @@ import type { CaseFlow as Flow } from '@/lib/case-studies'
  * Hero for a case with no public screen: the real brand mark and a semantic diagram of the flow.
  * An ordered list in the HTML (reads in order with no CSS or JS); the layout is schematic, not a product UI.
  */
-export default function CaseFlow({ flow, name, tab, vt }: { flow: Flow; name: string; tab?: [string, string]; vt?: string }) {
+export default function CaseFlow({ flow, name, tab }: { flow: Flow; name: string; tab?: [string, string] }) {
   return (
-    <figure className="fig cs-fig cs-flow" style={vt ? { viewTransitionName: vt } : undefined}>
+    <figure className="fig cs-fig cs-flow">
       {tab && <span className={`tab ${tab[0]}`}>{tab[1]}</span>}
       <div className="frame">
         <div className="flow">

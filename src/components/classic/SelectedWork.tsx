@@ -1,5 +1,4 @@
 import { FEATURED, SPOTLIGHT, type Project } from '@/content/projects'
-import { shotTransitionName } from '@/lib/classic-case-studies'
 import Art from './Art'
 import { actionsFor, ext, statusTab } from './links'
 import SpotlightCase from './SpotlightCase'
@@ -21,7 +20,6 @@ function Entry({ p, index }: { p: Project; index: number }) {
   const dot = p.status === 'LIVE' ? 'live' : p.status === 'NDA' ? 'nda' : 'demo'
   const acts = actionsFor(p)
   const primary = acts[0]
-  const vt = shotTransitionName(p)
   const shotInner = (
     <>
       {image ? (
@@ -64,13 +62,12 @@ function Entry({ p, index }: { p: Project; index: number }) {
               className={image ? 'shot shot-link shot-reveal' : 'shot shot-link'}
               href={primary.href}
               tabIndex={-1}
-              style={vt ? { viewTransitionName: vt } : undefined}
               {...ext(primary.external)}
             >
               {shotInner}
             </a>
           ) : (
-            <div className={image ? 'shot shot-reveal' : 'shot'} style={vt ? { viewTransitionName: vt } : undefined}>
+            <div className={image ? 'shot shot-reveal' : 'shot'}>
               {shotInner}
             </div>
           )}

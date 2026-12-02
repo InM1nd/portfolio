@@ -1,7 +1,7 @@
 import { projectForCase } from '@/content/projects'
 import { PROFILE, REFERENCES } from '@/content/profile'
 import type { CaseImage, ClassicCaseStudy as Study } from '@/lib/case-studies'
-import { classicCaseNav, shotTransitionName } from '@/lib/classic-case-studies'
+import { classicCaseNav } from '@/lib/classic-case-studies'
 import Art from './Art'
 import CaseFlow from './CaseFlow'
 import CaseLightbox from './CaseLightbox'
@@ -18,7 +18,7 @@ const Blinds = () => (
   </span>
 )
 
-function Figure({ image, n, tab, vt }: { image: CaseImage; n: number; tab?: [string, string]; vt?: string }) {
+function Figure({ image, n, tab }: { image: CaseImage; n: number; tab?: [string, string] }) {
   return (
     <figure className={`fig cs-fig${image.narrow ? ' narrow' : ''}`}>
       {tab && <span className={`tab ${tab[0]}`}>{tab[1]}</span>}
@@ -28,7 +28,6 @@ function Figure({ image, n, tab, vt }: { image: CaseImage; n: number; tab?: [str
           className={n > 1 ? 'shot shot-link shot-zoom shot-reveal' : 'shot shot-link shot-zoom'}
           data-lb={n - 1}
           aria-label={`Inspect Fig. ${n}: ${image.caption}`}
-          style={vt ? { viewTransitionName: vt } : undefined}
         >
           <img
             src={image.src}
@@ -84,7 +83,6 @@ export default function CaseStudy({ study }: { study: Study }) {
     if (short(i) && short(i + 1)) { wide[i] = false; wide[i + 1] = false; i++ } else wide[i] = true
   }
   const docs = REFERENCES.filter((r) => r.project === study.slug).flatMap((r) => r.docs)
-  const vt = shotTransitionName(project)
 
   return (
     <>
@@ -146,11 +144,11 @@ export default function CaseStudy({ study }: { study: Study }) {
           </aside>
         </div>
         {hero ? (
-          <Figure image={hero} n={1} tab={tab} vt={vt} />
+          <Figure image={hero} n={1} tab={tab} />
         ) : study.flow ? (
           <CaseFlow flow={study.flow} name={name} tab={tab} />
         ) : (
-          <div className="frame cs-art" style={vt ? { viewTransitionName: vt } : undefined}>
+          <div className="frame cs-art">
             <Art name={name} label="no public screen" tone={nav.index} />
           </div>
         )}

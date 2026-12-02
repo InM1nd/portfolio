@@ -7,15 +7,9 @@ import SelectedWork from '@/components/classic/SelectedWork'
 import Sidebar from '@/components/classic/Sidebar'
 import { EXPERIENCE } from '@/content/experience'
 import { CONTACTS, PROFILE } from '@/content/profile'
-import { MORE_WORK } from '@/content/projects'
-import { shotTransitionName } from '@/lib/classic-case-studies'
 
 /** Build month, for the timeline's "now" marker and present-day bars. */
 const NOW = new Date().toISOString().slice(0, 7)
-const CATALOG_SHOTS = Object.fromEntries(MORE_WORK.flatMap((project) => {
-  const name = shotTransitionName(project)
-  return name ? [[project.slug, name]] : []
-}))
 
 /** Person schema — every field is a fact already on the page. */
 const PERSON = {
@@ -44,7 +38,7 @@ export default function Home() {
         </div>
         <Hero />
         <SelectedWork>
-          <MoreWork shotNames={CATALOG_SHOTS} />
+          <MoreWork />
         </SelectedWork>
         <Experience now={NOW} />
         <Footer />

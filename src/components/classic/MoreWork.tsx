@@ -110,7 +110,7 @@ function MobileApps({ title, apps }: { title: string; apps: Project[] }) {
 }
 
 /** Cards render on the server too (client components prerender); the filter only toggles `hidden`. */
-export default function MoreWork({ shotNames }: { shotNames: Record<string, string> }) {
+export default function MoreWork() {
   const [filter, setFilter] = useState<Filter>('all')
   const [touched, setTouched] = useState(false)
   /**
@@ -151,7 +151,6 @@ export default function MoreWork({ shotNames }: { shotNames: Record<string, stri
         {webWork.map((p, i) => {
           const tab = statusTab(p.status)
           const primary = actionsFor(p, true)[0]
-          const vt = shotNames[p.slug]
           const thumbInner = (
             <>
               {p.image ? (
@@ -172,11 +171,11 @@ export default function MoreWork({ shotNames }: { shotNames: Record<string, stri
           return (
             <article key={p.slug} className="wcard" data-kind={p.kind} style={{ viewTransitionName: `card-${p.slug}` }}>
               {primary ? (
-                <a className="wthumb" href={primary.href} tabIndex={-1} style={vt ? { viewTransitionName: vt } : undefined} {...ext(primary.external)}>
+                <a className="wthumb" href={primary.href} tabIndex={-1} {...ext(primary.external)}>
                   {thumbInner}
                 </a>
               ) : (
-                <span className="wthumb" style={vt ? { viewTransitionName: vt } : undefined}>
+                <span className="wthumb">
                   {thumbInner}
                 </span>
               )}
