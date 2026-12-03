@@ -433,31 +433,39 @@ const TANDEM: ClassicCaseStudy = {
     'Tandem builds on T3 Code’s linked environments, mobile client and Git worktrees. In my setup, Tailscale connects the MacBook and Android phone to the Tandem server running in WSL on my Windows PC.',
   ],
   ownership: [
-    'I maintain the fork and built the workflow from board card to reviewed branch. I implemented the project board and its server API, the shared view of the primary board, the machine picker for launching cards, and Megathread’s worker dispatch and review controls.',
+    'I design and maintain the fork, direct coding agents, and review and integrate their changes. My work spans the Project Board and its server API, task and work-in-progress transfers between machines, and Megathread’s worker dispatch and review controls.',
     'I adapted the Expo and React Native client for Android. It adds a live board with card details and status updates, a Workers panel that flags sessions awaiting input, a work-mode picker, and token usage per turn and per thread.',
   ],
   decisions: [
     {
-      emphasis: 'Carry the brief to the target machine.',
-      text: 'Carry the brief to the target machine. On the board’s own host, the server resolves a short card ID. Across hosts, “Start on” opens a draft with the goal, acceptance criteria, notes and latest handoff. I update the card’s status on its source board after work runs elsewhere.',
+      emphasis: 'Move the task and its unfinished work.',
+      text: 'Move the task and its unfinished work. “Start on” sends the brief, acceptance criteria, notes and last handoff to the chosen machine. Offload moves an uncommitted patch and new files into a fresh remote worktree. Pull checks for conflicts before writing changes back to the local checkout. The task status stays on the source board.',
     },
     {
       emphasis: 'Approve the plan before agents start.',
-      text: 'Approve the plan before agents start. Megathread proposes task cards, models, a review depth and a token estimate. Once I approve the run, each worker gets its own Git worktree. The lead thread reviews and integrates the branches and runs final checks. I can see each worker’s status, branch and token usage before deciding when to merge.',
+      text: 'Approve the plan before agents start. Megathread proposes cards, models, a review depth and a token estimate. After approval, each worker gets an isolated Git worktree. The lead thread reviews and integrates the branches and runs final checks. Workers shows each job’s status, branch and token usage before I decide when to merge.',
+    },
+    {
+      emphasis: 'Check whether a handoff still matches the code.',
+      text: 'Check whether a handoff still matches the code. Clients subscribe to the same board service that agents access over MCP. The server stores Git hashes for files referenced in a handoff. When a later turn references the card, its prompt flags any changed or deleted file covered by those hashes.',
     },
     {
       emphasis: 'Go straight to the agent that needs input.',
       text: 'Go straight to the agent that needs input. The Android Workers panel shows which sessions are running or waiting. I can open the relevant thread to reply or approve a step, then check the brief or move the card on the connected board.',
     },
     {
-      emphasis: 'Give clients and agents one board service.',
-      text: 'Give clients and agents one board service. The UI subscribes to changes and agents access the same service through MCP. The server serializes writes and broadcasts updates to subscribers. Separate RPC contracts and SQLite migrations help keep the fork maintainable as T3 Code evolves.',
+      emphasis: 'Show where the context budget goes.',
+      text: 'Show where the context budget goes. The usage panel breaks down prompt-cache reads and writes, the starting context and Claude advisor calls. Cache Guard is opt-in. It can warn before a large idle Claude session’s cache expires, keep it warm with capped pings, or request a handoff to resume in a fresh thread.',
+    },
+    {
+      emphasis: 'Share Jcode daemons by model route.',
+      text: 'Share Jcode daemons by model route. Tandem integrates Jcode through the Agent Client Protocol and reuses a daemon across sessions with the same provider, model and profile. Each session keeps its own workspace, and a project-local MCP bridge gives it access to the project board.',
     },
   ],
-  note: 'Tandem also integrates Jcode with per-model routing and shared daemons, and lets Claude load MCP servers on demand.',
+  note: 'Fork-specific RPCs and SQLite migrations stay separate from upstream. The server blocks agent launches in protected checkouts, and previews for linked environments can open in the browser on the machine running the work.',
   outcome: [
-    'The PC now handles parallel agent runs, builds and verification while I keep using the MacBook for planning and review. When I step away, I can answer a worker’s question or approve a step from Android. When I return, I can pick up from the task card, the worker’s branch and its handoff.',
-    'I used the linked WSL workstation to build this portfolio and run its browser checks. The cross-machine board is on a public feature branch, and the Android extensions run in my personal development build.',
+    'The PC handles parallel agent runs, builds and verification while I plan and review from the MacBook. I can answer an agent from Android and return to its branch and handoff. I used the linked WSL workstation to build and browser-test this portfolio.',
+    'In a local comparison of five parallel Jcode sessions, shared daemons used about 1.05 GB of memory versus 3.3 GB with one daemon per session. The hybrid workflow and cache controls are merged into Tandem’s main branch. The Android extensions run in my personal development build.',
   ],
   stack: ['TypeScript', 'React', 'Electron', 'Expo', 'React Native', 'Effect', 'SQLite', 'MCP', 'WSL', 'Tailscale'],
   images: [],
@@ -469,7 +477,7 @@ const TANDEM: ClassicCaseStudy = {
     caption: 'Workflow diagram showing where I plan, run and review agent work.',
     steps: [
       { short: 'Plan', host: 'MacBook · Project Board', title: 'Write the brief', text: 'Capture the goal and acceptance criteria on a task card.' },
-      { short: 'Send', host: 'MacBook → PC · Tailscale', title: 'Choose where to run', text: 'Open a draft on the PC with the brief, notes and last handoff.' },
+      { short: 'Send', host: 'MacBook → PC · Tailscale', title: 'Choose where to run', text: 'Send the brief and handoff or offload unfinished changes to a remote worktree.' },
       { short: 'Run', host: 'Windows PC · WSL', title: 'Run agents in parallel', text: 'Megathread gives each worker a Git worktree. Builds and tests run on the PC.' },
       { short: 'Check in', host: 'Android · Tandem', title: 'Follow up from the phone', text: 'See workers, reply to prompts and update board cards.' },
       { short: 'Review', host: 'MacBook · Tandem', title: 'Review the work', text: 'Inspect branches, check results and read the workers’ handoffs.' },
@@ -477,7 +485,8 @@ const TANDEM: ClassicCaseStudy = {
   },
   sources: [
     { label: 'Tandem · Source code', url: 'https://github.com/InM1nd/t3code-jcode' },
-    { label: 'Hybrid board · Implementation', url: 'https://github.com/InM1nd/t3code-jcode/commit/8c68681728938c399a8bb19413d989cb8e0f3128', note: 'Primary board view and target-machine picker.' },
+    { label: 'Hybrid workflow & cache controls', url: 'https://github.com/InM1nd/t3code-jcode/pull/65', note: 'Merged change covering offload, handoff checks and cache telemetry.' },
+    { label: 'Jcode · Routing and memory comparison', url: 'https://github.com/InM1nd/t3code-jcode/blob/aed4f8745b4eaaf518fe9eb01940a979aa098448/docs/internals/jcode-provider.md#isolation-daemon-per-provider-and-model', note: 'Daemon isolation and the five-session memory measurement.' },
     { label: 'Megathread · Work modes', url: 'https://github.com/InM1nd/t3code-jcode/blob/a0d8caa7f1718fd8ddcd9cce376cf17259f1492c/docs/user/work-modes.md', note: 'Worker dispatch, review profiles and usage.' },
     { label: 'Fork architecture', url: 'https://github.com/InM1nd/t3code-jcode/blob/a0d8caa7f1718fd8ddcd9cce376cf17259f1492c/docs/fork/isolation.md', note: 'RPC, persistence and upstream integration.' },
     { label: 'Desktop release · v0.1.17', url: 'https://github.com/InM1nd/t3code-jcode/releases/tag/v0.1.17' },
