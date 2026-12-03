@@ -19,14 +19,14 @@ export const PROFILE = {
   caseStudiesPdf: '/Oleksandr_Zabolotnyi_Case_Studies.pdf',
 } as const
 
-/** Technologies listed in the portfolio CV, with repeated entries removed. */
+/** Technologies from the current CV, in the same groups. */
 export const CV_SKILLS = [
-  { title: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
-  { title: 'Runtime & libraries', items: ['Node.js', 'Three.js'] },
-  { title: 'Data', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'Supabase'] },
-  { title: 'Tools', items: ['Git / GitHub', 'Vercel', 'Docker', 'Sanity CMS'] },
-  { title: 'Quality', items: ['Vitest', 'Playwright', 'Node contract tests', 'GitHub Actions', 'axe (WCAG)'] },
-  { title: 'AI workflow', items: ['GPT', 'Claude', 'Cursor', 'Codex', 'MCP'] },
+  { title: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn / Radix'] },
+  { title: 'Backend & Data', items: ['Node.js', 'REST APIs', 'PostgreSQL', 'MongoDB', 'Prisma', 'Supabase', 'Inngest'] },
+  { title: 'AI & Agents', items: ['LLM features', 'Vercel AI SDK', 'Gemini', 'MCP', 'Claude Code', 'Codex'] },
+  { title: 'Product & Design', items: ['Figma', 'UI/UX', 'Design systems', 'Accessibility (WCAG)'] },
+  { title: 'Quality', items: ['Vitest', 'Playwright', 'axe', 'GitHub Actions'] },
+  { title: 'Tools', items: ['Git', 'Docker', 'Vercel', 'Sanity CMS'] },
 ] as const
 
 export const CONTACTS = {

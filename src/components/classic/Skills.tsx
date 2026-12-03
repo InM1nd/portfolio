@@ -4,16 +4,14 @@ export default function Skills() {
   return (
     <section className="sec skills" id="skills" aria-labelledby="skills-title">
       <h2 className="wide sec-title" id="skills-title">Skills</h2>
-      <div className="skills-grid">
+      <dl className="skills-index">
         {CV_SKILLS.map(({ title, items }) => (
-          <div className="skills-group" key={title}>
-            <h3 className="mono">{title}</h3>
-            <ul className="skills-tags" role="list">
-              {items.map((item) => <li key={item}>{item}</li>)}
-            </ul>
+          <div key={title}>
+            <dt className="mono">{title}</dt>
+            <dd>{items.join(' · ')}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   )
 }
