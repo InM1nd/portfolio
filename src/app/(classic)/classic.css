@@ -784,6 +784,22 @@ html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(
 .stk-org { font-size:10px; opacity:.85; line-height:1.35; }
 .stk-org span { display:block; text-transform:none; letter-spacing:.02em; }
 .stk-role { margin-top:3px; padding:3px 8px 2px; border-radius:999px; background:var(--ac); color:var(--bg); font-size:10px; font-weight:700; letter-spacing:.02em; white-space:nowrap; }
+/* desktop: one zigzag ribbon across the full width, six to a row; the lower stickers lie on top of the upper ones */
+@media (min-width:901px) {
+  .events { container-type:inline-size; }
+  .stickers { justify-content:space-evenly; }
+  @container (min-width:800px) {
+    .stickers { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 0; padding:16px 38px 14px; }
+    .stk { justify-self:center; }
+    .stk:nth-child(even) { margin-top:198px; z-index:1; }
+    .stk:hover, .stk:focus-visible { z-index:2; }
+  }
+  @container (min-width:1000px) {
+    .stickers { padding-inline:26px; }
+    .stk:nth-child(even) { margin-top:168px; }
+  }
+  @container (min-width:1320px) { .stk:nth-child(even) { margin-top:84px; } }
+}
 @media print { .stk { break-inside:avoid; box-shadow:none; transform:none; } }
 @media (prefers-reduced-motion: reduce) { .qr-laser { display:none; } .stk, .qr-frame { transition:none; } }
 
