@@ -9,7 +9,7 @@ export const SKILLS: Skill[] = [
   { name: 'Next.js', match: /next\.?js/i, projects: ['marswalk', 'fitloyalty', 'tripweave', 'obrio', 'appscanner'] },
   { name: 'TypeScript', match: /typescript|\bts\b/i, projects: ['marswalk', 'fitloyalty', 'obrio', 'tripweave', 'buzzle'] },
   { name: 'JavaScript', match: /javascript|\bjs\b|es6/i, projects: ['marswalk', 'fitloyalty', 'tripweave'] },
-  { name: 'Node.js', match: /node(\.?js)?\b/i, projects: ['marswalk', 'appscanner'] },
+  { name: 'Node.js', match: /node(\.?js)?\b/i, projects: ['marswalk', 'appscanner', 'flick'] },
   { name: 'Tailwind CSS', match: /tailwind/i, projects: ['marswalk', 'fitloyalty'] },
   { name: 'React Native / Expo', match: /react[ -]?native|\bexpo\b|mobile app/i, projects: ['buzzle', 'karten'] },
   { name: 'PostgreSQL / SQL', match: /postgres|\bsql\b/i, projects: ['tripweave', 'appscanner', 'quizzley'] },
@@ -27,7 +27,7 @@ export const SKILLS: Skill[] = [
   { name: 'i18n / multilingual', match: /i18n|multilingual|localization|internationali|mehrsprachig/i, projects: ['marswalk', 'fitloyalty'] },
   { name: 'Dashboards / data viz', match: /dashboard|data vi|chart|analytics/i, projects: ['fitloyalty', 'obrio'] },
   { name: 'Product / UX ownership', match: /product|\bux\b|ui design|figma|user experience|design system/i, projects: ['jobber', 'fitloyalty', 'obrio'] },
-  { name: 'PWA', match: /\bpwa\b|progressive web/i, projects: ['tripweave'] },
+  { name: 'PWA', match: /\bpwa\b|progressive web/i, projects: ['tripweave', 'flick'] },
   { name: 'Vercel', match: /vercel/i, projects: ['marswalk'] },
   { name: 'Docker', match: /docker|container/i, projects: [] },
 ]

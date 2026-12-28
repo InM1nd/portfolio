@@ -336,6 +336,63 @@ export const CASE_STUDIES: CaseStudy[] = [
       img('tripweave/03-explore.webp', 2000, 997, 'Explore — Social Spot Importer and saved places'),
     ],
   },
+  {
+    slug: 'flick',
+    name: 'Flick',
+    title: 'Running a home PC from the phone',
+    classicTitle: 'Phone remote for a home PC',
+    kicker: 'Own tool · Web app · 2026',
+    lead:
+      'Flick is a phone-first control panel for my home PC. One tap frees the memory Linux holds before a game, another brings Linux back for work. It also puts the PC to sleep, wakes it from the phone and sends it files. The same page is installed as an app on my MacBook.',
+    role: 'Product owner — idea, decisions and testing',
+    status: 'In use · private',
+    access: 'Private, runs on my own PC',
+    context: [
+      'My Windows PC also runs Linux, with coding agents, databases and background services. That takes memory I want back before a game, and switching things off by hand could cut off work that was still running.',
+      'I wanted one page that shows what is running, how much memory it takes and whether it is safe to stop.',
+    ],
+    ownership: [
+      'The idea, the priorities and the trade-offs are mine: which programs each mode closes, what the PC waits for before it sleeps, and what to leave out. Remote screen and mouse control stayed out, because another tool already does that.',
+      'An AI coding agent wrote the code and the tests to my direction. I tested sleep, power-off, restart and wake on the real PC.',
+    ],
+    decisions: [
+      {
+        emphasis: 'The page lives outside what it controls.',
+        text: 'The page lives outside what it controls. Linux is one of the things Flick switches off, so the server runs on the Windows side and passes requests on to a small API inside Linux. The page works in both states.',
+      },
+      {
+        emphasis: 'Nothing is cut off silently.',
+        text: 'Nothing is cut off silently. Before Linux or the PC goes down, Flick checks for running agents, a backup, a game and an incoming file, and names what it finds. Sleep can wait until all of it has been quiet for a while. If a check fails, Flick assumes something is running.',
+      },
+      {
+        emphasis: 'A sleeping PC cannot serve a page.',
+        text: 'A sleeping PC cannot serve a page. The phone keeps a copy of Flick, so it still opens and offers a Wake button. An Android app sends the wake signal over the home Wi-Fi.',
+      },
+      {
+        emphasis: '“Turn off” means hibernate.',
+        text: '“Turn off” means hibernate. After a normal Windows shutdown the PC may not wake over the network. Flick shuts Linux down cleanly and then hibernates, so open programs come back too.',
+      },
+      {
+        emphasis: 'Files go straight to disk.',
+        text: 'Files go straight to disk. An upload is never held in memory, so a long video is fine. Names are cleaned, existing files are never replaced and a half-received file is removed.',
+      },
+      {
+        emphasis: 'Private by default.',
+        text: 'Private by default. Flick is reachable only from my own devices on Tailscale. Other websites cannot send it commands, and a link or text shared from the phone waits for a tap before it reaches the PC.',
+      },
+    ],
+    outcome: [
+      'Flick has run on my PC since December 2026. On this 32 GB machine, about 19 GB is free with Linux off, compared with about 11.5 GB with it on. Switching Linux on or off takes roughly 20 seconds.',
+      'The tests run the real server against a simulated Windows, so sleep timers, refused commands and broken uploads can be checked without touching the PC. The interface is in English and Russian, with a dark and a light theme.',
+    ],
+    stack: ['Node.js', 'JavaScript', 'PWA', 'Web Push', 'PowerShell', 'WSL', 'systemd', 'Tailscale'],
+    images: [
+      img('flick/01-overview.webp', 2000, 1250, 'Work mode in a laptop-size window, Play mode on a phone-size screen'),
+      img('flick/02-phone.webp', 1600, 1000, 'Main screen, programs and games, and the page when the PC does not answer'),
+      img('flick/03-sleep.webp', 640, 1376, 'Sleep now or on a timer', true),
+      img('flick/04-send.webp', 640, 1376, 'Memory, hardware and the field for links, text and files', true),
+    ],
+  },
 ]
 
 export const CASE_PDF = '/Oleksandr_Zabolotnyi_Case_Studies.pdf'
