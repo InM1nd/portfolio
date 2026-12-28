@@ -65,7 +65,7 @@ function MobileApps({ title, apps }: { title: string; apps: Project[] }) {
           const primary = acts[0]
           const thumbSrc = app.thumb ?? app.image
           const thumb = thumbSrc ? (
-            <img src={thumbSrc} alt={`${app.title} screenshot`} loading="lazy" decoding="async" width={256} height={256} />
+            <img src={thumbSrc} alt={`${app.title} ${app.thumb ? 'app icon' : 'screenshot'}`} loading="lazy" decoding="async" width={256} height={256} />
           ) : (
             <Art name={app.title} label="" tone={i + 1} />
           )

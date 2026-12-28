@@ -44,7 +44,7 @@ export type Project = {
   accent: string
   /** Real screenshot of the product (not the marketing page). */
   image?: string
-  /** Smaller square/compact thumbnail when rendered as an app icon. */
+  /** The app's own launcher icon, shown on the mobile apps strip. */
   thumb?: string
   /** Terminal schematic, shown when there is no public screen to capture. */
   schematic?: string
@@ -294,7 +294,7 @@ export const PROJECTS: Project[] = [
     status: 'LIVE',
     accent: '#FFB51F',
     image: '/projects/buzzle.webp',
-    thumb: '/projects/buzzle-thumb.webp',
+    thumb: '/projects/buzzle-icon.webp',
     links: [
       { label: 'OPEN', url: 'https://inm1nd.github.io/buzzle/' },
       { label: 'REPO', url: 'https://github.com/InM1nd/buzzle' },
@@ -323,6 +323,7 @@ export const PROJECTS: Project[] = [
     stack: ['Expo SDK 57', 'React Native', 'TypeScript'],
     status: 'LIVE',
     accent: '#FF6B00',
+    thumb: '/projects/karten-icon.webp',
     schematic: ` deck ──▶ daily queue ──▶ swipe grade
  999 entries · 16 topics
  116 austrian variants
@@ -355,6 +356,7 @@ export const PROJECTS: Project[] = [
     stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'SQLite', 'Gemini'],
     status: "LIVE",
     accent: '#EF4444',
+    thumb: '/projects/grabbit-icon.webp',
     schematic: ` share sheet ──▶ preview
  instagram · tiktok · youtube
  x · reddit · any link
