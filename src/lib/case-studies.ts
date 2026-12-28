@@ -664,12 +664,102 @@ const DESKBEAM: ClassicCaseStudy = {
   ],
 }
 
+const CORTEX: ClassicCaseStudy = {
+  slug: 'cortex',
+  name: 'Cortex',
+  classicTitle: 'Shared memory for me and my agents',
+  kicker: 'Own product · macOS, Android and MCP · 2026',
+  lead: 'Cortex is one knowledge base for my notes and my AI coding agents. I capture a thought on the Mac or the phone, AI suggests where it belongs, and I approve it. The agents search the same notes while they work. I run it as the product owner; AI coding agents write most of the code under my review.',
+  role: 'Product owner — specs, key decisions and testing',
+  status: 'Released · v0.5.0',
+  access: 'GitHub · own server needed',
+  context: [
+    'I work on many repositories with several coding agents. A decision or a fix worked out in one project is invisible to an agent that starts fresh in another, and my own ideas end up in a different place again.',
+    'Cortex keeps both in one library. There is a menu bar app for the Mac, an app for Android, and a command line with an MCP server for the agents. The backend is Supabase, hosted on my own PC.',
+  ],
+  ownership: [
+    'I set what gets built and in which order, choose between the options the agents bring me, and test the result on my own devices. The rules I settle on, such as agent access to a secret being off by default, are written into the repository for the next agent to follow.',
+  ],
+  decisions: [
+    {
+      emphasis: 'Let AI propose and me decide.',
+      text: 'Let AI propose and me decide. A capture goes to Gemini or Claude, which suggests a title, a type, a project and links to existing notes. I accept, edit or dismiss each suggestion in one review queue. Notes that agents save arrive there as drafts by default.',
+    },
+    {
+      emphasis: 'Capture first, connect later.',
+      text: 'Capture first, connect later. The Mac shortcut and the Android app write to a local queue before anything touches the network. Uploads can be repeated without creating duplicates, so a sleeping server or a lost connection does not cost a note.',
+    },
+    {
+      emphasis: 'Give agents short answers.',
+      text: 'Give agents short answers. Search returns one line per note, and the agent opens only the ones it needs. Results cover the current repository plus a shared library. The descriptions of all 11 tools have to fit in 1,400 tokens, and a test enforces it.',
+    },
+    {
+      emphasis: 'Keep secrets out of the notes.',
+      text: 'Keep secrets out of the notes. Notes go to an AI model for sorting and search, so passwords and .env files live in separate tables that never do. They are encrypted on the device with AES-256-GCM, and the key stays in the macOS Keychain or in a private file on Linux. The server stores ciphertext, plus readable details such as names and descriptions.',
+    },
+    {
+      emphasis: 'Let an agent use a secret without printing it.',
+      text: 'Let an agent use a secret without printing it. Access is off for every new secret until I turn it on. An allowed agent can start a command with the values filled in, and the command’s output shows *** in their place.',
+    },
+    {
+      emphasis: 'Make the map stay still.',
+      text: 'Make the map stay still. The first map moved its notes around like a physics toy. The current one has four fixed layouts, and filtering, searching or hovering never moves a note.',
+    },
+  ],
+  note: 'Known limits: the secrets have had no independent security audit, and they do not protect against a malicious program running under my own account. They are not in the Android app yet. Cortex needs its own Supabase server; there is no hosted version.',
+  features: [
+    { name: 'Quick Capture', text: 'A small window over any app, opened with a shortcut. It takes text, dictation and files.' },
+    { name: 'Linked notes', text: 'Typed links between notes, each with an optional reason, and [[wikilinks]] while writing.' },
+    { name: 'Harvest', text: 'An agent reads a repository and drafts its reusable patterns, decisions and snippets for review.' },
+    { name: 'Stale check', text: 'A check flags notes taken from code when the file has changed since.' },
+    { name: 'Tandem board', text: 'A note can be sent to the task board in Tandem, where the agents pick it up.' },
+    { name: 'Offline copy', text: 'A read-only Markdown mirror keeps search working for agents when the server is asleep.' },
+  ],
+  wentWrong: [
+    'A broad search such as “best practices” always filled the list with notes from unrelated projects, because vector search returns the nearest match however far away it is. Now a note has to be close enough to count, and a search can come back empty.',
+    'Signing out on the phone also signed out my other devices. Dictation then failed with “Couldn’t reach the server”, which pointed at the wrong problem. Sign-out now stays on one device, and the app shows the real error.',
+  ],
+  outcome: [
+    'Cortex has been running since December 2026. At the end of that month it held 273 notes and 376 links between them.',
+    'A version tag builds and publishes both apps, and each can update itself from GitHub. Database tests try to read another user’s data and have to fail.',
+  ],
+  stack: ['TypeScript', 'React', 'Tauri', 'Rust', 'Expo', 'React Native', 'Supabase', 'PostgreSQL', 'pgvector', 'Deno', 'Gemini', 'MCP', 'Web Crypto', 'GitHub Actions'],
+  images: [
+    img('cortex/01-map.webp', 2000, 1250, 'The map on the Mac: notes grouped by project, with their links. Demo data.'),
+    img('cortex/02-review.webp', 2000, 1250, 'Review: an AI suggestion with its project, tags and links, waiting for my decision. Demo data.'),
+    img('cortex/03-note.webp', 2000, 1250, 'A note in the editor, with its links and the reasons behind them. Demo data.'),
+    img('cortex/04-secrets.webp', 2000, 1250, 'Secrets: hidden values, the agent access switch and the access log. Made-up secrets.'),
+    img('cortex/05-light.webp', 2000, 1250, 'The same map in the light Desk style. Demo data.'),
+    img('cortex/06-phone.webp', 1600, 1000, 'Android app: review, notes and projects. Browser preview with demo data.'),
+  ],
+  flow: {
+    mark: '/projects/cortex-mark.png',
+    markAlt: 'Cortex app icon',
+    sticker: { title: 'Mac · Android · MCP', caption: 'One memory' },
+    label: 'How a thought becomes something an agent can use',
+    caption: 'How a thought becomes something an agent can use.',
+    steps: [
+      { short: 'Capture', host: 'Mac or Android', title: 'Write it down', text: 'Text, voice or a file, online or not.' },
+      { short: 'Sort', host: 'Server · AI', title: 'Get a suggestion', text: 'AI proposes a type, a project and links.' },
+      { short: 'Approve', host: 'Mac or Android', title: 'Accept or edit it', text: 'A capture becomes a note only when I accept it.' },
+      { short: 'Reuse', host: 'Coding agent · MCP', title: 'Find it again', text: 'An agent in any project searches the same library.' },
+    ],
+  },
+  sources: [
+    { label: 'Cortex · Source code', url: 'https://github.com/InM1nd/cortex', note: 'Mac and Android apps, command line, MCP server and database.' },
+    { label: 'Secrets · What they protect against', url: 'https://github.com/InM1nd/cortex/blob/main/packages/brain/README.md#what-this-protects-against', note: 'The threat model, with its limits.' },
+    { label: 'Database security tests', url: 'https://github.com/InM1nd/cortex/blob/main/supabase/tests/verify_security.sql' },
+    { label: 'Cortex · Latest release', url: 'https://github.com/InM1nd/cortex/releases/latest' },
+  ],
+}
+
 /** Match the order of the featured and catalog projects on the classic home. */
 export function orderClassicCases(slugs: readonly string[]): ClassicCaseStudy[] {
   return slugs.map((slug) => {
     if (slug === JOBBER.slug) return JOBBER
     if (slug === TANDEM.slug) return TANDEM
     if (slug === DESKBEAM.slug) return DESKBEAM
+    if (slug === CORTEX.slug) return CORTEX
     const study = getCase(slug)
     if (!study) throw new Error(`Missing classic case study: ${slug}`)
     return slug === 'marswalk' ? { ...study, ...MARSWALK_CLASSIC } : study
