@@ -25,6 +25,7 @@ export default function Hero() {
         <div>
           <span className="kicker">00 — Overview</span>
           <h1 className="wide ink2">
+            <span className="hero-name mono">{PROFILE.name} · Vienna</span>
             Full&#8209;stack
             <br />
             product

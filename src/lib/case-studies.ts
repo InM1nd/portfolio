@@ -753,13 +753,207 @@ const CORTEX: ClassicCaseStudy = {
   ],
 }
 
+const KARTEN: ClassicCaseStudy = {
+  slug: 'karten',
+  name: 'Karten',
+  classicTitle: 'German flashcards for life in Austria',
+  kicker: 'Own product · Android app · 2026',
+  lead: 'Karten is an Android flashcard app for everyday German at levels A1 to B1, including the words people use in Austria. It works offline, needs no account and plans each day’s cards with spaced repetition.',
+  role: 'Product owner — design, key decisions and testing',
+  status: 'Released · v1.5.0',
+  access: 'APK on GitHub',
+  context: [
+    'Everyday German in Austria has words of its own: Paradeiser for tomatoes, Erdäpfel for potatoes, Jänner for January. Living here also means office forms, a rental contract and visits to the doctor.',
+    'Karten is built around those situations. The deck has 999 entries in 16 topics: 301 at A1, 425 at A2 and 273 at B1. Of these, 116 also show the Austrian variant.',
+  ],
+  ownership: [
+    'I run Karten as the product owner: the idea, the design, the priorities and the testing are mine. AI coding agents write most of the code under my review.',
+  ],
+  decisions: [
+    {
+      emphasis: 'The app plans the day.',
+      text: 'The app plans the day. A simplified SM-2 scheduler mixes cards that are due with new ones. Words above your level come later. Swipe left for forgot, up for hard, right for got it; a forgotten card comes back in the same session.',
+    },
+    {
+      emphasis: 'Progress stays on the phone.',
+      text: 'Progress stays on the phone. There is no account and no server. The app keeps its data on the device, backs it up before changing its format and goes online to look for updates.',
+    },
+    {
+      emphasis: 'Interface and card language are separate.',
+      text: 'Interface and card language are separate. Both can be English, Ukrainian or Russian. You can read the app in English and still see the meanings in Ukrainian.',
+    },
+    {
+      emphasis: 'Learn phrases for a situation.',
+      text: 'Learn phrases for a situation. Three packs cover the public office, the doctor and the landlord. Each has 15 phrases to read, hear and learn as a set.',
+    },
+    {
+      emphasis: 'Forgive the keyboard, show the mistake.',
+      text: 'Forgive the keyboard, show the mistake. The typing drill accepts ae for ä and ignores capitals, then marks the exact letters that were off.',
+    },
+  ],
+  features: [
+    { name: 'der, die, das', text: 'An article game played with swipes: left, up or right.' },
+    { name: 'Listening', text: 'Hear a word or a phrase, slower if needed, and pick the translation. Mistakes go back to review.' },
+    { name: 'Speed round', text: 'Four answers, against the clock.' },
+    { name: 'Own words', text: 'Add your own cards and search the whole dictionary.' },
+    { name: 'Word of the day', text: 'A home-screen widget with one word a day.' },
+    { name: 'Daily goal', text: '10 to 50 cards a day. A weekly streak freeze covers one missed day.' },
+  ],
+  outcome: [
+    'Version 1.5.0 is on GitHub as an Android APK, and the app can update itself from Settings. The source is open under the MIT licence. It is not on Google Play.',
+    'Automated tests cover the scheduler, the deck, the games and the main screens. The app has no analytics, so I have no usage numbers to show.',
+  ],
+  stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'Reanimated', 'AsyncStorage', 'Android widget', 'Jest'],
+  images: [
+    img('karten/01-overview.webp', 2000, 1250, 'Karten: the daily queue, an answered card and the practice menu. Rendered from the app’s code with sample progress.'),
+    img('karten/02-practice.webp', 2000, 1250, 'Phrases for the public office, a listening question and the dark theme.'),
+  ],
+  sources: [
+    { label: 'Karten · Source code', url: 'https://github.com/InM1nd/karten', note: 'MIT licence.' },
+    { label: 'Karten · Latest release', url: 'https://github.com/InM1nd/karten/releases/latest', note: 'Android APK, arm64.' },
+  ],
+}
+
+const BUZZLE: ClassicCaseStudy = {
+  slug: 'buzzle',
+  name: 'Buzzle',
+  classicTitle: 'A cosy bee-hive game with a daily puzzle',
+  kicker: 'Own product · Android, Telegram and web · 2026',
+  lead: 'Buzzle is a cosy idle game about a bee hive, with a honeycomb puzzle that is the same for everyone each day. It runs on Android, inside Telegram and in the browser, with no account, no ads and nothing to buy.',
+  role: 'Product owner — design, key decisions and testing',
+  status: 'Live · v1.7.1',
+  access: 'Browser, Telegram, APK',
+  context: [
+    'Buzzle has two halves. The hive makes honey while the game is closed, so there is something to collect when you come back. The puzzle is the active part: drag across three or more neighbouring cells of one colour to clear them.',
+    'Each half feeds the other. Puzzles pay for new combs and bees, and the bees and the flower garden make the puzzles worth more.',
+  ],
+  ownership: [
+    'I run Buzzle as the product owner: the idea, the design direction, the priorities and the playtesting are mine. AI coding agents write most of the code under my review. Some of the artwork is made with AI tools as well, and I choose what goes into the game.',
+  ],
+  decisions: [
+    {
+      emphasis: 'One puzzle a day, the same for everyone.',
+      text: 'One puzzle a day, the same for everyone. The board is generated from the date, so every player gets the same 20 moves and can earn up to three stars.',
+    },
+    {
+      emphasis: 'One codebase, three places to play.',
+      text: 'One codebase, three places to play. The Android app is built with Expo and React Native. The same code, exported for the web, runs in the browser and as a Telegram Mini App.',
+    },
+    {
+      emphasis: 'A save must survive a bad connection.',
+      text: 'A save must survive a bad connection. Telegram’s cloud storage takes only small values, so the save is split into parts. A new save goes into a free slot first and replaces the old one only when it is complete.',
+    },
+    {
+      emphasis: 'Let bots play it first.',
+      text: 'Let bots play it first. A script plays 90 days of the game as a casual and as an active player. It shows how long unlocks take before I change a price.',
+    },
+    {
+      emphasis: 'Surprise boxes, but no money.',
+      text: 'Surprise boxes, but no money. Boxes are earned by playing and cannot be bought. The odds are shown in the game, epic and legendary items are guaranteed after a set number of golden boxes, and duplicates turn into shop currency.',
+    },
+  ],
+  features: [
+    { name: 'Bees', text: '15 bees, each with its own bonus, levels and outfits.' },
+    { name: 'Garden', text: 'Flowers that grow while the game is closed, as long as they are watered.' },
+    { name: 'Seasons', text: 'Autumn and winter scenes, a pumpkin event and an advent calendar.' },
+    { name: 'Cocoa Sort', text: 'A winter mini-game about pouring layered drinks, with 300 levels.' },
+    { name: 'Three languages', text: 'English, Ukrainian and Russian.' },
+    { name: 'Statistics you can turn off', text: 'Anonymous retention statistics, with a switch in Settings.' },
+  ],
+  wentWrong: [
+    'In the first Cocoa Sort, pouring a drink stuttered. The animation changed the layout on the JavaScript thread. I had it moved to transforms on the native driver: in a browser trace with the processor slowed six times, the pause at the start of a pour fell from 392 to 99 ms.',
+    'Cocoa Sort was not ready for the winter release. Version 1.7.0 shipped with a locked card that showed the opening date, and the game followed in 1.7.1.',
+  ],
+  outcome: [
+    'Version 1.7.1 came out in December 2026. You can play it in the browser or in Telegram, or install the Android APK from GitHub. The source is open under the MIT licence.',
+  ],
+  stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'Telegram Mini App', 'PostHog', 'Playwright'],
+  images: [
+    img('buzzle/01-overview.webp', 2000, 1250, 'Buzzle 1.7.1 in December: the hive, the daily puzzle and the Play tab. Sample save.'),
+    img('buzzle/02-more.webp', 2000, 1250, 'The bee collection, the garden and Cocoa Sort.'),
+  ],
+  sources: [
+    { label: 'Buzzle · Play in the browser', url: 'https://inm1nd.github.io/buzzle/' },
+    { label: 'Buzzle · Play in Telegram', url: 'https://t.me/Buzzle_game_bot' },
+    { label: 'Buzzle · Source code', url: 'https://github.com/InM1nd/buzzle', note: 'MIT licence.' },
+    { label: 'Buzzle · Latest release', url: 'https://github.com/InM1nd/buzzle/releases/latest', note: 'Android APK, arm64.' },
+  ],
+}
+
+const GRABBIT: ClassicCaseStudy = {
+  slug: 'grabbit',
+  name: 'Grabbit',
+  classicTitle: 'One place for saved social posts',
+  kicker: 'Own product · Android app · 2026',
+  lead: 'Grabbit is an Android app that saves posts from Instagram, TikTok, YouTube, X, Reddit and any website to boards on your phone. Share a link, and AI writes a short description, adds tags and picks the board.',
+  role: 'Product owner — design, key decisions and testing',
+  status: 'Released · v1.11.2',
+  access: 'APK on GitHub',
+  context: [
+    'Every social app has its own list of saved posts, and a recipe or a travel idea is hard to find again once it is in one of them. Grabbit puts them in one place that can be searched.',
+    'Saving starts in Android’s Share menu. If a post cannot be read from its link, a screenshot works too. The app began in October 2026 as Polka, was called Pinbox for a while and is now Grabbit.',
+  ],
+  ownership: [
+    'I run Grabbit as the product owner: the idea, the design, the priorities and the testing are mine. AI coding agents write most of the code under my review.',
+  ],
+  decisions: [
+    {
+      emphasis: 'Save first, process later.',
+      text: 'Save first, process later. A link goes into the phone’s database before any network request. Without a connection the post waits in a queue and is not marked as failed.',
+    },
+    {
+      emphasis: 'Let the AI say it is unsure.',
+      text: 'Let the AI say it is unsure. The model returns a board and how confident it is. A new board is created only when it is sure enough. In doubt, the app compares the post by meaning with the boards and moves it only if one is clearly closer.',
+    },
+    {
+      emphasis: 'Keep the AI key off the phone.',
+      text: 'Keep the AI key off the phone. Requests go through a small proxy that holds the Gemini key, allows only the models the app uses and limits each device per day. You can also use your own Gemini, ChatGPT or Claude key.',
+    },
+    {
+      emphasis: 'Say where the data goes.',
+      text: 'Say where the data goes. Posts, boards and notes are stored on the phone, and there are no accounts. To describe a post, its text and sometimes its picture are sent to the AI provider. The proxy does not store them.',
+    },
+    {
+      emphasis: 'Instagram login is optional.',
+      text: 'Instagram login is optional. It is only needed for private posts. It happens on Instagram’s own page, and the session stays on the phone.',
+    },
+  ],
+  features: [
+    { name: 'Search by meaning', text: 'Ask in your own words, or open similar posts from a saved one.' },
+    { name: 'Marks', text: 'Try it, Done or Not important, with filters for each.' },
+    { name: 'Reminders', text: 'Tomorrow, at the weekend or at a time you choose.' },
+    { name: 'Sort all', text: 'Posts without a board are sorted in one go.' },
+    { name: 'Backup', text: 'Export and import everything as a JSON file.' },
+    { name: 'Three languages', text: 'English, Ukrainian and Russian.' },
+  ],
+  wentWrong: [
+    'After a release with new animations, AI descriptions could stop arriving. The queue waited for the interface to finish animating, and some animations never reported that they had. Since 1.10.4 it waits a second at most.',
+    'Versions 1.11.0 and 1.11.1 were built without the address of the AI proxy, so posts piled up without descriptions. In 1.11.2 the address is part of the app, and the affected posts go back into the queue by themselves.',
+  ],
+  outcome: [
+    'Version 1.11.2 is on GitHub as an Android APK, and the app can update itself from Settings. It is not on Google Play.',
+    'The source code is public to read, with all rights reserved. Lint, type checks and tests run on GitHub automatically.',
+  ],
+  stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'SQLite', 'Gemini', 'Vercel Functions', 'Sentry', 'GitHub Actions'],
+  images: [
+    img('grabbit/01-overview.webp', 2000, 1250, 'Grabbit: the feed, the boards and a saved post. Browser preview of the app’s interface with demo posts.'),
+    img('grabbit/02-board.webp', 2000, 1250, 'A board overview and a post described from its article text. Demo posts.'),
+  ],
+  sources: [
+    { label: 'Grabbit · Source code', url: 'https://github.com/InM1nd/grabbit', note: 'Public to read, all rights reserved.' },
+    { label: 'Grabbit · Latest release', url: 'https://github.com/InM1nd/grabbit/releases/latest', note: 'Android APK, arm64.' },
+    { label: 'Grabbit · Privacy policy', url: 'https://github.com/InM1nd/grabbit/blob/main/docs/PRIVACY.md' },
+  ],
+}
+
+/** Cases that exist only on the classic site. */
+const CLASSIC_ONLY = [JOBBER, TANDEM, DESKBEAM, CORTEX, KARTEN, BUZZLE, GRABBIT]
+
 /** Match the order of the featured and catalog projects on the classic home. */
 export function orderClassicCases(slugs: readonly string[]): ClassicCaseStudy[] {
   return slugs.map((slug) => {
-    if (slug === JOBBER.slug) return JOBBER
-    if (slug === TANDEM.slug) return TANDEM
-    if (slug === DESKBEAM.slug) return DESKBEAM
-    if (slug === CORTEX.slug) return CORTEX
+    const own = CLASSIC_ONLY.find((item) => item.slug === slug)
+    if (own) return own
     const study = getCase(slug)
     if (!study) throw new Error(`Missing classic case study: ${slug}`)
     return slug === 'marswalk' ? { ...study, ...MARSWALK_CLASSIC } : study

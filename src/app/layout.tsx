@@ -2,13 +2,14 @@ import type { Metadata, Viewport } from "next";
 import SiteAnalytics from "@/components/SiteAnalytics";
 
 const SITE_URL = "https://inm1nd.vercel.app";
+const TITLE = "Oleksandr Zabolotnyi — Full-stack Product Engineer in Vienna";
 const DESCRIPTION =
-  "Full-stack product engineer in Vienna. I design web products and build them — production sites, client portals and my own products. React, Next.js, TypeScript and Node since 2021.";
+  "Oleksandr Zabolotnyi is a full-stack product engineer in Vienna, open to roles: web products designed and built with React, Next.js, TypeScript and Node.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Oleksandr Zabolotnyi — Full-stack Product Engineer",
+    default: TITLE,
     template: "%s — Oleksandr Zabolotnyi",
   },
   description: DESCRIPTION,
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Oleksandr Zabolotnyi",
-    title: "Oleksandr Zabolotnyi — Full-stack Product Engineer",
+    title: TITLE,
     description: DESCRIPTION,
     locale: "en_US",
     // generated once with next/og from the classic design (Archivo + stripes); static so crawlers get a real .png
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oleksandr Zabolotnyi — Full-stack Product Engineer",
+    title: TITLE,
     description: DESCRIPTION,
     images: ["/og-classic.png"],
   },

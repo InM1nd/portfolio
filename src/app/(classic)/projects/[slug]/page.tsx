@@ -6,6 +6,7 @@ import Footer from '@/components/classic/Footer'
 import Sidebar from '@/components/classic/Sidebar'
 import { projectForCase } from '@/content/projects'
 import { CLASSIC_CASE_STUDIES, getClassicCase } from '@/lib/classic-case-studies'
+import { caseJsonLd } from '@/lib/json-ld'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -49,6 +50,10 @@ export default async function CasePage({ params }: Props) {
         <Footer />
       </main>
       <ClassicEffects />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseJsonLd(study, projectForCase(study.slug)?.title ?? study.name)) }}
+      />
     </>
   )
 }

@@ -280,15 +280,15 @@ export const PROJECTS: Project[] = [
     group: 'PRODUCTS',
     tagline: 'Cozy hive idle game and daily puzzle',
     year: '2026',
-    role: 'Solo — product, design, build',
+    role: 'Product owner — design, key decisions and testing',
     outcome:
       'Android app and Telegram Mini App. The hive makes honey while it is closed; a daily honeycomb puzzle earns more. No account, no ads, nothing to buy. English, Ukrainian and Russian.',
     highlights: [
-      "Play in the browser, in Telegram, or from the Android APK (v1.6.1)",
-      "The hive keeps making honey while the app is closed: 19 combs, 13 bees, a flower garden",
+      "Play in the browser, in Telegram, or from the Android APK (v1.7.1)",
+      "The hive keeps making honey while the app is closed: 19 combs, 15 bees, a flower garden",
       "Daily and weekend honeycomb puzzles with a shared seed, bombs and jokers",
       "Saves on the device, or chunked into Telegram CloudStorage inside Telegram",
-      "22 logic test files and a balance-simulation script",
+      "25 logic test files and a balance-simulation script",
     ],
     stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'Telegram Mini App'],
     status: 'LIVE',
@@ -299,6 +299,7 @@ export const PROJECTS: Project[] = [
       { label: 'OPEN', url: 'https://inm1nd.github.io/buzzle/' },
       { label: 'REPO', url: 'https://github.com/InM1nd/buzzle' },
     ],
+    caseSlug: 'buzzle',
   },
   {
     id: '18',
@@ -311,9 +312,9 @@ export const PROJECTS: Project[] = [
     group: 'PRODUCTS',
     tagline: 'German cards, including Austrian words',
     year: '2026',
-    role: 'Solo — product, design, build',
+    role: 'Product owner — design, key decisions and testing',
     outcome:
-      'Android vocabulary app. Offline spaced-repetition deck for everyday German at A1–B1: 999 entries in 16 topics, 116 with the Austrian variant. Interface in Russian, English and Ukrainian; the card meanings stay Russian.',
+      'Android vocabulary app. Offline spaced-repetition deck for everyday German at A1–B1: 999 entries in 16 topics, 116 with the Austrian variant. Interface and card meanings in English, Ukrainian or Russian.',
     highlights: [
       "999 entries in 16 topics (A1–B1), 116 with the Austrian variant",
       "Daily queue from an SM-2-style scheduler, with streaks, a streak freeze and swipe grading",
@@ -332,6 +333,7 @@ export const PROJECTS: Project[] = [
       ├── speed round
       └── typing drill`,
     links: [{ label: 'REPO', url: 'https://github.com/InM1nd/karten' }],
+    caseSlug: 'karten',
   },
   {
     id: '19',
@@ -344,9 +346,9 @@ export const PROJECTS: Project[] = [
     group: 'PRODUCTS',
     tagline: "Android shelf for saved social posts",
     year: '2026',
-    role: 'Solo — product, design, build',
+    role: 'Product owner — design, key decisions and testing',
     outcome:
-      'Android organizer for saved social posts (started as Polka, then Pinbox). Posts are stored in SQLite on the phone before any network call; AI goes through a rate-limited proxy or your own Gemini key. Released as APKs on GitHub; the source is public but all rights reserved.',
+      'Android organizer for saved social posts (started as Polka, then Pinbox). Posts are stored in SQLite on the phone before any network call; AI goes through a rate-limited proxy or your own Gemini, ChatGPT or Claude key. Released as APKs on GitHub; the source is public but all rights reserved.',
     highlights: [
       "Share a link or screenshot from Instagram, TikTok, YouTube, X, Reddit or any site",
       "Preview from oEmbed, Open Graph or JSON-LD; Gemini writes the title and tags and picks the board",
@@ -367,6 +369,7 @@ export const PROJECTS: Project[] = [
         ▼
  sqlite on the phone`,
     links: [{ label: 'REPO', url: 'https://github.com/InM1nd/grabbit' }],
+    caseSlug: 'grabbit',
   },
   {
     id: '07',

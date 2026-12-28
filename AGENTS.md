@@ -48,6 +48,10 @@ go on the page.
 - Cortex: his own project, same wording as Jobber (product owner; AI agents write most of the code under his
   review). Screenshots use the app's demo data — say so. The 273 notes / 376 links count is from 28 Dec 2026; keep it dated.
   MIT licence since 28 Dec 2026. Secrets: never "secure" or "audited" — state the limits.
+- Karten, Buzzle and Grabbit: same wording as Jobber (product owner; AI agents write most of the code under his
+  review). None is on Google Play. Screens are rendered from the apps' own code with sample data; Grabbit's come
+  from its browser preview with demo posts. Grabbit sends post text and pictures to an AI provider — never write
+  that everything stays on the phone.
 - Never add a live link without checking it responds. Dead links are worse than omissions.
 - No self-rated skill bars, no "CLEARANCE: EXPERT", no seniority claims the CV doesn't make.
 - The site must not contradict the CV. Experience starts 2021, not 2020.
