@@ -193,6 +193,7 @@ export default function CaseStudy({ study }: { study: Study }) {
         </section>
       )}
 
+      <CopySection title="What went wrong" paragraphs={study.wentWrong} />
       <CopySection title="Outcome" paragraphs={study.outcome} />
 
       {study.sources && study.sources.length > 0 && (
