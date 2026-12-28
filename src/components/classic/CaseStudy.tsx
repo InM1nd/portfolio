@@ -193,6 +193,20 @@ export default function CaseStudy({ study }: { study: Study }) {
         </section>
       )}
 
+      {study.features && (
+        <section className="sec">
+          <h2 className="kicker">What else it does</h2>
+          <dl className="cs-feats">
+            {study.features.map((f) => (
+              <div key={f.name}>
+                <dt className="wide">{f.name}</dt>
+                <dd>{f.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       <CopySection title="What went wrong" paragraphs={study.wentWrong} />
       <CopySection title="Outcome" paragraphs={study.outcome} />
 

@@ -43,6 +43,8 @@ export type CaseStudy = {
   /** Classic case page: longer copy. Facts only — sourced from the repo, the CV or the employer's letters. */
   context?: string[]
   ownership?: string[]
+  /** Smaller functions that need a line each, not a decision. */
+  features?: { name: string; text: string }[]
   /** Real problems met in use and what changed because of them. */
   wentWrong?: string[]
   outcome?: string[]
@@ -388,6 +390,14 @@ export const CASE_STUDIES: CaseStudy[] = [
         emphasis: 'Private by default.',
         text: 'Private by default. Flick is reachable only from my own devices on Tailscale. Other websites cannot send it commands, and a link or text shared from the phone waits for a tap before it reaches the PC.',
       },
+    ],
+    features: [
+      { name: 'Steam games', text: 'Installed games with their covers and sizes. Pick one, confirm, and it starts on the PC.' },
+      { name: 'Sound and music', text: 'Volume, mute, pause and track controls for whatever the PC is playing.' },
+      { name: 'Hardware', text: 'Graphics card temperature, load and power, processor load and free space on each drive. A nearly full drive is highlighted.' },
+      { name: 'Notifications', text: 'A push message when the coding agents finish, when one needs an answer or when a service breaks.' },
+      { name: 'Schedule', text: 'At night the PC can go to sleep after 20 quiet minutes. In the morning it can wake at a set time and start Linux.' },
+      { name: 'Autostart', text: 'A switch for each background program that opens with Windows.' },
     ],
     wentWrong: [
       'The first version did not notice when the PC woke up. The phone kept saying the PC was going to sleep, then reported an error, although sleep had worked. Now the message clears as soon as the PC wakes, and the phone shows when the PC is asleep.',
