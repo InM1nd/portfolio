@@ -39,6 +39,8 @@ export type CaseStudy = {
   /** Classic case page: longer copy. Facts only — sourced from the repo, the CV or the employer's letters. */
   context?: string[]
   ownership?: string[]
+  /** Real problems met in use and what changed because of them. */
+  wentWrong?: string[]
   outcome?: string[]
   kicker: string
   lead: string
@@ -381,6 +383,10 @@ export const CASE_STUDIES: CaseStudy[] = [
         text: 'Private by default. Flick is reachable only from my own devices on Tailscale. Other websites cannot send it commands, and a link or text shared from the phone waits for a tap before it reaches the PC.',
       },
     ],
+    wentWrong: [
+      'The first version did not notice when the PC woke up. The phone kept saying the PC was going to sleep, then reported an error, although sleep had worked. Now the message clears as soon as the PC wakes, and the phone shows when the PC is asleep.',
+      'On my Android phone Flick never appeared in the Share menu, even when installed as an app. I moved sharing to the HTTP Shortcuts app, which already sent the wake signal.',
+    ],
     outcome: [
       'Flick has run on my PC since December 2026. On this 32 GB machine, about 19 GB is free with Linux off, compared with about 11.5 GB with it on. Switching Linux on or off takes roughly 20 seconds.',
       'The tests run the real server against a simulated Windows, so sleep timers, refused commands and broken uploads can be checked without touching the PC. The interface is in English and Russian, with a dark and a light theme.',
@@ -388,9 +394,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     stack: ['Node.js', 'JavaScript', 'PWA', 'Web Push', 'PowerShell', 'WSL', 'systemd', 'Tailscale'],
     images: [
       img('flick/01-overview.webp', 2000, 1250, 'Work mode in a laptop-size window, Play mode on a phone-size screen'),
-      img('flick/02-phone.webp', 1600, 1000, 'Main screen, programs and games, and the page when the PC does not answer'),
-      img('flick/03-sleep.webp', 640, 1376, 'Sleep now or on a timer', true),
-      img('flick/04-send.webp', 640, 1376, 'Memory, hardware and the field for links, text and files', true),
+      img('flick/02-light.webp', 2000, 1250, 'The laptop layout in the light theme'),
+      img('flick/03-sleep.webp', 2000, 1250, 'Sleep now, after everything finishes, or on a timer'),
+      img('flick/04-hardware.webp', 2000, 1250, 'Memory, hardware, sending to the PC, and Steam games'),
+      img('flick/05-autostart.webp', 2000, 1250, 'Which programs start with Windows'),
+      img('flick/06-phone.webp', 1600, 1000, 'Phone: main screen, apps, PC not answering'),
+      img('flick/07-phone-panels.webp', 2000, 1250, 'Phone: light theme, sleep, links and files'),
     ],
   },
 ]
