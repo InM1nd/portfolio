@@ -500,6 +500,34 @@ pingdotgg/t3code ─fork──▶│ Board ◀──▶ MCP   files         │
     caseSlug: 'tandem',
   },
   {
+    id: '16',
+    slug: 'deskbeam',
+    title: 'DeskBeam',
+    kind: 'tool',
+    spotlight: true,
+    code: 'DESKBEAM_LAN',
+    name: 'DESKBEAM',
+    group: 'DEV TOOLS',
+    tagline: 'Mac screen on a Windows PC or a Google TV',
+    year: '2026',
+    role: 'Product owner — specs, key decisions and testing',
+    outcome: 'One-click, encrypted screen sharing between a Mac, a Windows PC and a Google TV. Works together with Cyclop Enhanced on the Mac.',
+    highlights: [
+      'Mirror the Mac or add a second display, with sound, remote control and a shared clipboard',
+      'Open PC: the Windows desktop in a window on the Mac, with mouse and keyboard',
+      'Own Google TV app instead of Google Cast',
+    ],
+    stack: ['Rust', 'Swift', 'Java', 'Direct3D 11', 'HEVC'],
+    status: 'LIVE',
+    accent: '#2EDBB8',
+    mark: '/projects/deskbeam-mark.png',
+    schematic: `╭─ MAC ─────────────╮            ┌─ WINDOWS PC  DeskBeam.exe
+│ ● CYCLOP ENHANCED │◀─ Noise ─▶│
+╰───────────────────╯            └─ GOOGLE TV   DeskBeam-tv.apk`,
+    links: [{ label: 'REPO', url: 'https://github.com/InM1nd/deskbeam' }],
+    caseSlug: 'deskbeam',
+  },
+  {
     id: '10',
     slug: 'cyclop',
     title: 'Cyclop Enhanced',
@@ -507,11 +535,12 @@ pingdotgg/t3code ─fork──▶│ Board ◀──▶ MCP   files         │
     code: 'CYCLOP_NOTCH',
     name: 'CYCLOP ENHANCED',
     group: 'DEV TOOLS',
-    tagline: 'MacBook notch as a working tool',
+    tagline: 'MacBook notch as a working tool — and the Mac side of DeskBeam',
     year: '2026',
     role: 'Fork — own features on top of akalikbergenov/cyclop',
-    outcome: 'Native macOS notch utility; the fork adds developer-facing panels.',
+    outcome: 'Native macOS notch utility; the fork adds developer-facing panels and the controls for DeskBeam screen sharing.',
     highlights: [
+      'DeskBeam tab: share the screen to a Windows PC or a Google TV, or open the PC on the Mac',
       'Usage tab: live Claude, Codex and Cursor limits',
       'Memory tab: pressure like Activity Monitor, cache cleanup',
       'Pomodoro with a coloured notch rim, keep-awake with the lid closed',
@@ -522,8 +551,8 @@ pingdotgg/t3code ─fork──▶│ Board ◀──▶ MCP   files         │
     schematic: `               ┌─ USAGE     claude · codex · cursor
 ╭── notch ──╮  │
 │ ● CYCLOP  │──┼─ MEMORY    pressure · cache cleanup
-╰───────────╯  │
-               └─ POMODORO  rim · awake with lid closed`,
+╰───────────╯  ├─ POMODORO  rim · awake with lid closed
+               └─ DESKBEAM  mac → pc · tv`,
     links: [{ label: 'REPO', url: 'https://github.com/InM1nd/cyclop_enchanced' }],
   },
 ]

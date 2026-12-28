@@ -42,6 +42,9 @@ go on the page.
   not "open source" / "MIT" until one is added.
 - Jobber: he is the product owner; AI coding agents write most of the code under his review.
   Say exactly that. The repo is private and there is no screenshot — it gets an art placeholder.
+- DeskBeam: his own project, same wording as Jobber (product owner; AI agents write most of the code under
+  his review). It works only together with Cyclop Enhanced on the Mac — always say so. Its screenshots show
+  the real apps with a demo Mac picture and demo device names. No screen-to-screen latency figure: not measured.
 - Never add a live link without checking it responds. Dead links are worse than omissions.
 - No self-rated skill bars, no "CLEARANCE: EXPERT", no seniority claims the CV doesn't make.
 - The site must not contradict the CV. Experience starts 2021, not 2020.

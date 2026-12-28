@@ -494,11 +494,85 @@ const TANDEM: ClassicCaseStudy = {
   ],
 }
 
+const DESKBEAM: ClassicCaseStudy = {
+  slug: 'deskbeam',
+  name: 'DeskBeam',
+  classicTitle: 'A Mac screen on the PC and the TV',
+  kicker: 'Own product · macOS, Windows and Google TV · 2026',
+  lead: 'DeskBeam puts my MacBook’s screen on a Windows PC or a Google TV in one click, and opens the PC in a window on the Mac. It works together with Cyclop Enhanced, my fork of a macOS notch app, which captures the screen and holds all the controls. I run it as the product owner; AI coding agents write most of the code under my review.',
+  role: 'Product owner — specs, key decisions and testing',
+  status: 'Released · v2.1.0',
+  access: 'GitHub Releases',
+  context: [
+    'I use a MacBook and a Windows PC, and there is a Google TV in the living room. I wanted the Mac’s screen on the PC, with sound and one click to start it. Then came the reverse, the PC’s desktop on the Mac, and then the TV.',
+    'There are two halves. Cyclop Enhanced lives in the MacBook’s notch: its DeskBeam tab pairs devices, starts a share and opens the PC. DeskBeam is the app on the other end, a tray app on Windows and a full-screen app on the TV. DeskBeam does not work on its own: it needs Cyclop Enhanced on the Mac.',
+  ],
+  ownership: [
+    'I set what gets built and in which order, choose between the options the agents bring me, and test the result on my own MacBook, PC and TV. The wire protocol is written down in the repository, so the Swift, Rust and Java sides are built against the same document.',
+    'Cyclop itself is a fork of akalikbergenov/cyclop. The DeskBeam tab and the capture, encoding and streaming behind it are my fork’s addition; the DeskBeam apps for Windows and TV started from an empty repository.',
+  ],
+  decisions: [
+    {
+      emphasis: 'Rewrite the Windows app in Rust.',
+      text: 'Rewrite the Windows app in Rust. The first version was a .NET tray app that decoded video in WebView2. Version 1.0 replaced it with native Rust on Direct3D 11, Media Foundation and WASAPI: one file of under 6 MB, with nothing else to install and the video decoded on the GPU.',
+    },
+    {
+      emphasis: 'Drop Google Cast and write a TV app.',
+      text: 'Drop Google Cast and write a TV app. Google Cast was the obvious route, but its delay bothered me. The TV now runs its own small app, plain Java with no libraries, that feeds the stream straight to the hardware decoder.',
+    },
+    {
+      emphasis: 'Encrypt everything, pair once.',
+      text: 'Encrypt everything, pair once. A 12-character code shown on the Mac pairs a device. The code never crosses the network: it keys a Noise handshake, and screen, sound, input and clipboard all travel inside that encrypted channel.',
+    },
+    {
+      emphasis: 'Find out why the TV stuttered.',
+      text: 'Find out why the TV stuttered. About once a second the TV’s Wi-Fi went silent for 80 ms. The cause was the TV itself, listening for Miracast devices on another channel. The app pauses that listening during a share and turns it back on afterwards.',
+    },
+    {
+      emphasis: 'Find out why the TV stayed black.',
+      text: 'Find out why the TV stayed black. The first real share showed nothing, although test clips had played. At 1440p the Mac’s encoder asked the decoder to keep 12 reference pictures, and the TV’s chip refused the whole stream. Capping it at 4 for TVs fixed it, and TV tests now use the app’s real encoder.',
+    },
+  ],
+  note: 'Known limits: Windows hides administrator (UAC) prompts and the lock screen from DeskBeam, so Open PC cannot show or control them. The TV has to have DeskBeam open to receive a share.',
+  outcome: [
+    'I use it on my own three devices. In a test on my TCL Google TV, all 600 frames of a ten-second 1440p clip at 60 fps were shown, with about 6 ms of decoding per frame. That is decoding time only; I have not measured the delay from screen to screen.',
+    'Both apps are public on GitHub. DeskBeam builds, tests and publishes its Windows and TV versions from a version tag, and each app can update itself from GitHub.',
+  ],
+  stack: ['Swift', 'ScreenCaptureKit', 'VideoToolbox', 'Rust', 'Direct3D 11', 'Media Foundation', 'WASAPI', 'Java', 'Android TV', 'Noise Protocol', 'GitHub Actions'],
+  images: [
+    img('deskbeam/viewer.webp', 1774, 997, 'DeskBeam on Windows receiving a 1440p stream at 60 fps. The Mac screen is a demo picture, sent through the real encoder and connection.'),
+    img('deskbeam/cyclop-pc.webp', 2000, 632, 'Cyclop Enhanced on the Mac: the DeskBeam tab with a PC ready to share to. Demo device names.'),
+    img('deskbeam/cyclop-tv.webp', 2000, 632, 'The same Cyclop tab while the Mac’s screen is on the TV. Demo device names.'),
+    img('deskbeam/settings.webp', 1100, 760, 'DeskBeam settings on Windows. The Mac’s network address is removed.'),
+  ],
+  flow: {
+    mark: '/projects/deskbeam-mark.png',
+    markAlt: 'DeskBeam app icon',
+    sticker: { title: 'Mac → PC · TV', caption: 'Works with Cyclop' },
+    label: 'How a Mac screen reaches the PC or the TV',
+    caption: 'How a share travels from the Mac to the PC or the TV.',
+    steps: [
+      { short: 'Pair', host: 'Mac · Cyclop Enhanced', title: 'Pair once', text: 'Type the code from the Mac on the PC or TV.' },
+      { short: 'Share', host: 'Mac · Cyclop Enhanced', title: 'Press Share', text: 'Cyclop captures the screen and encodes it on the Mac’s video hardware.' },
+      { short: 'Encrypt', host: 'Local network', title: 'Send it encrypted', text: 'Picture, sound, input and clipboard use one encrypted protocol.' },
+      { short: 'Show', host: 'PC or TV · DeskBeam', title: 'Show it', text: 'DeskBeam decodes on the GPU or the TV’s chip and draws the frame.' },
+    ],
+  },
+  sources: [
+    { label: 'DeskBeam · Source code', url: 'https://github.com/InM1nd/deskbeam', note: 'Windows app, Google TV app and setup guide.' },
+    { label: 'Cyclop Enhanced · Source code', url: 'https://github.com/InM1nd/cyclop_enchanced', note: 'The Mac side: capture, encoding and controls.' },
+    { label: 'DeskBeam wire protocol', url: 'https://github.com/InM1nd/deskbeam/blob/main/PROTOCOL.md' },
+    { label: 'DeskBeam · Latest release', url: 'https://github.com/InM1nd/deskbeam/releases/latest' },
+    { label: 'Cyclop · Upstream', url: 'https://github.com/akalikbergenov/cyclop' },
+  ],
+}
+
 /** Match the order of the featured and catalog projects on the classic home. */
 export function orderClassicCases(slugs: readonly string[]): ClassicCaseStudy[] {
   return slugs.map((slug) => {
     if (slug === JOBBER.slug) return JOBBER
     if (slug === TANDEM.slug) return TANDEM
+    if (slug === DESKBEAM.slug) return DESKBEAM
     const study = getCase(slug)
     if (!study) throw new Error(`Missing classic case study: ${slug}`)
     return slug === 'marswalk' ? { ...study, ...MARSWALK_CLASSIC } : study
