@@ -242,6 +242,34 @@ export const PROJECTS: Project[] = [
     caseSlug: 'jobber',
   },
   {
+    id: '21',
+    slug: 'flick',
+    title: 'Flick',
+    kind: 'web',
+    card: { meta: '2026 · own tool', blurb: 'A phone-first control panel for my home PC. One tap frees the memory Linux holds before a game, another brings Linux back for work. It puts the PC to sleep once everything has finished, wakes it from the phone and takes links, text and files.' },
+    code: 'FLICK_PC',
+    name: 'FLICK',
+    group: 'PRODUCTS',
+    tagline: 'Phone remote for a home PC',
+    year: '2026',
+    role: 'Product owner — idea, decisions and testing',
+    outcome:
+      'A control panel I use from my phone and MacBook to run my Windows and Linux PC. I decided what it does and tested it on the real machine; an AI coding agent wrote the code.',
+    highlights: [
+      'Play and Work modes switch Linux and a chosen set of Windows programs together',
+      'Before Linux or the PC goes down, Flick names the agents, backup or game still running',
+      'The page stays available when the PC is off and can wake it over the home Wi-Fi',
+      'Links open on the PC, text lands in its clipboard, files stream to Downloads',
+      'Reachable only through my private Tailscale network; no npm dependencies on the server',
+    ],
+    stack: ['Node.js', 'JavaScript', 'PWA', 'PowerShell', 'WSL', 'Tailscale'],
+    status: 'PRIVATE',
+    accent: '#2FB463',
+    image: '/case-studies/flick/01-overview.webp',
+    links: [],
+    caseSlug: 'flick',
+  },
+  {
     id: '17',
     slug: 'buzzle',
     title: 'Buzzle',
@@ -573,7 +601,7 @@ export const ARCHIVE: {
 
 /** Classic site helpers. */
 export const FEATURED = PROJECTS.filter((p) => p.featured).sort((a, b) => a.featured! - b.featured!)
-const MORE_ORDER = ['piplet', 'appscanner', 'quizzley', 'buzzle', 'karten', 'polka']
+const MORE_ORDER = ['flick', 'piplet', 'appscanner', 'quizzley', 'buzzle', 'karten', 'polka']
 export const MORE_WORK = PROJECTS.filter((p) => !p.featured && p.kind !== 'tool').sort(
   (a, b) => MORE_ORDER.indexOf(a.slug) - MORE_ORDER.indexOf(b.slug),
 )
