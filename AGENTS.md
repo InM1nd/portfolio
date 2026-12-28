@@ -45,6 +45,9 @@ go on the page.
 - DeskBeam: his own project, same wording as Jobber (product owner; AI agents write most of the code under
   his review). It works only together with Cyclop Enhanced on the Mac — always say so. Its screenshots show
   the real apps with a demo Mac picture and demo device names. No screen-to-screen latency figure: not measured.
+- Cortex: his own project, same wording as Jobber (product owner; AI agents write most of the code under his
+  review). Screenshots use the app's demo data — say so. The 273 notes / 376 links count is from 28 Dec 2026; keep it dated.
+  No licence file, so "public on GitHub", not "open source". Secrets: never "secure" or "audited" — state the limits.
 - Never add a live link without checking it responds. Dead links are worse than omissions.
 - No self-rated skill bars, no "CLEARANCE: EXPERT", no seniority claims the CV doesn't make.
 - The site must not contradict the CV. Experience starts 2021, not 2020.

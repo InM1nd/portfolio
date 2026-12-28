@@ -500,6 +500,36 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: '22',
+    slug: 'cortex',
+    title: 'Cortex',
+    kind: 'tool',
+    spotlight: true,
+    code: 'CORTEX_BRAIN',
+    name: 'CORTEX',
+    group: 'DEV TOOLS',
+    tagline: 'Shared memory for me and my coding agents',
+    year: '2026',
+    role: 'Product owner — specs, key decisions and testing',
+    outcome:
+      'One knowledge base for my own notes and for my coding agents, with a Mac app, an Android app, a command line and an MCP server on a self-hosted backend.',
+    highlights: [
+      'Quick capture by text, voice or file on the Mac and Android; captures wait on the device when offline',
+      'AI proposes a type, project and links for each capture; nothing becomes a note until I accept it',
+      'Agents search, read and save notes over MCP; what they save starts as a draft by default',
+      'Passwords and .env files encrypted on the device, with agent access off by default',
+    ],
+    stack: ['TypeScript', 'React', 'Tauri', 'Expo', 'Supabase', 'MCP'],
+    status: 'LIVE',
+    accent: '#FF4B2B',
+    mark: '/projects/cortex-mark.png',
+    schematic: `mac · android ── capture ──▶ review ──▶ ┌────────┐
+                                        │ CORTEX │
+coding agents ◀──── MCP · search ─────▶ └────────┘`,
+    links: [{ label: 'REPO', url: 'https://github.com/InM1nd/cortex' }],
+    caseSlug: 'cortex',
+  },
+  {
     id: '09',
     slug: 't3-code',
     title: 'Tandem',
