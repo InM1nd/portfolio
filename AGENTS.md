@@ -117,7 +117,8 @@ piling on decoration.
   Everything honours `prefers-reduced-motion` and ends in its final state when motion is off.
 - **"What it does" tiles** (`tiles` in `case-studies.ts`, drawings in `components/classic/tiles/`): static SVG plus
   the shared `mo-*` keyframes, no client JS. The first tile is the big dark one, so the count must be a multiple of 3
-  (6 or 9). Schematic only, never a fake screen; label and text carry the facts and follow §1. The still picture must
+  (6 or 9). Schematic only, never a fake screen; label and text carry the facts and follow §1. Motion must show the
+  feature itself (cause, then result) and match how the product really works — check its source; otherwise leave the tile still. The still picture must
   be complete without motion, and must read at about 100px wide (phones). `ft-line` never fills — use `ft-o` for a filled shape.
 - **Layout:** the page scrolls normally. The sidebar is sticky and must fit the viewport without
   its own scrollbar — it sheds parts on short screens (status rows first, QR last).

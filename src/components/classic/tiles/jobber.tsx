@@ -8,28 +8,31 @@ export const jobber = {
         <At key={f} x={52} y={38 + i * 69}><rect className="ft-o" width="106" height="48" rx="8" fill="#2B2925" /><circle cx="22" cy="24" r="9" fill={f} /><path d="M42 18 h48 M42 31 h30" stroke="#F7F5F0" strokeWidth="4.5" strokeLinecap="round" opacity=".7" /></At>
       ))}
       <path className="ft-o" d="M290 100 H392 L366 160 V222 L316 236 V160z" fill={O} />
-      <M k="move" t={2} y={14}><path d="M326 122 h32" stroke={INK} strokeWidth="8" strokeLinecap="round" /></M>
+      {/* the same job from two sources goes in twice and comes out once */}
+      {[[176, 48, 62], [176, 186, -62]].map(([x, y, dy]) => <At key={y} x={x} y={y}><M k="go" t={6} x={146} y={dy}><rect width="36" height="26" rx="5" fill={Y} stroke={INK} strokeWidth="3" /><path d="M8 10 h20 M8 17 h12" stroke={INK} strokeWidth="3" strokeLinecap="round" /></M></At>)}
       {[0, 1, 2].map((i) => (
-        <At key={i} x={474} y={66 + i * 70}><M k="land" t={6} d={i * 0.5} x={-50}>
-          <rect width="156" height="58" rx="9" fill="#F7F5F0" /><path d="M16 22 h64 M16 37 h40" stroke={INK} strokeWidth="5" strokeLinecap="round" opacity=".55" />
-          <rect x="96" y="21" width="46" height="16" rx="8" fill="#CFCAC1" /><rect x="96" y="21" width={[42, 32, 20][i]} height="16" rx="8" fill={['#2FA36B', Y, R][i]} />
+        <At key={i} x={474} y={66 + i * 70}><M k="land" t={6} d={3.2 + i * 0.2} x={-50}>
+          <rect width="156" height="58" rx="9" fill={i === 0 ? Y : '#F7F5F0'} /><path d="M16 22 h64 M16 37 h40" stroke={INK} strokeWidth="5" strokeLinecap="round" opacity=".55" />
+          <rect x="96" y="21" width="46" height="16" rx="8" fill="#CFCAC1" /><rect x="96" y="21" width={[42, 32, 20][i]} height="16" rx="8" fill={['#2FA36B', O, R][i]} />
         </M></At>
       ))}
       <g className="ft-tag"><text x="105" y="26" textAnchor="middle">Sources</text><text x="341" y="78" textAnchor="middle">One pool</text><text x="552" y="48" textAnchor="middle">Match</text></g>
     </Big>
   ) },
-  'jobber-deck': { tone: 'yellow', art: (
+  'jobber-decide': { tone: 'yellow', art: (
     <Svg>
-      <At x={106} y={68} r={8}><Box x={-32} y={-42} w={64} h={84} r={9} f={T} /></At>
-      <At x={100} y={66}><M k="go" t={3.6} x={56} y={4}><Box x={-32} y={-44} w={64} h={88} r={9} /><circle cx="-14" cy="-24" r="8" fill={O} /><Thin d="M-20 -4 h40 M-20 10 h28 M-20 24 h34" /></M></At>
-      <Cross x={30} y={66} s={1.5} c={R} /><Tick x={169} y={67} s={1.6} c={T} />
+      <Box x={16} y={12} w={96} h={106} r={10} /><circle cx="36" cy="32" r="8" fill={T} /><Thin d="M52 32 h44 M30 50 h64" />
+      <At x={42} y={94}><Dot r={15} f={R} /><Cross x={0} y={0} s={0.95} c="#fff" /></At><At x={86} y={94}><Dot r={15} f="#2FA36B" /><Tick x={-1} y={1} s={1} c="#fff" /></At>
+      <At x={46} y={68}><M k="go" t={5} x={102} y={-6}><Box x={-19} y={-11} w={38} h={22} r={11} f={O} /><path d="M-9 0 h18" stroke={INK} strokeWidth="4" strokeLinecap="round" /></M></At>
+      {[44, 88].map((h, i) => <Box key={i} x={130 + i * 20} y={112 - h} w={15} h={h} r={3} f={T} />)}<M k="growy" t={5} d={1.5}><Box x={170} y={46} w={15} h={66} r={3} f={T} /></M>
     </Svg>
   ) },
   'jobber-tracker': { art: (
     <Svg>
-      <path d="M26 65 H174" stroke="#CFCAC1" strokeWidth="9" strokeLinecap="round" /><M k="growx" t={6}><path d="M26 65 H174" stroke={O} strokeWidth="9" strokeLinecap="round" /></M>
-      {[Y, O, R, '#2FA36B'].map((f, i) => <At key={f} x={26 + i * 49.3} y={65}><M k="pulse" t={6} d={i * 0.7}><Dot r={i === 3 ? 21 : 16} f={f} /></M></At>)}
+      <path d="M26 65 H174" stroke="#CFCAC1" strokeWidth="9" strokeLinecap="round" />
+      {[Y, O, R, '#2FA36B'].map((f, i) => <Dot key={f} x={26 + i * 49.3} y={65} r={i === 3 ? 21 : 16} f={f} />)}
       <Tick x={173} y={66} s={1.4} c="#fff" />
+      <At x={124.6} y={65}><M k="land" t={7} x={-98.6}><circle r="23" fill="none" stroke={INK} strokeWidth="5" /></M></At>
     </Svg>
   ) },
   'jobber-drafts': { art: (
@@ -41,9 +44,10 @@ export const jobber = {
   ) },
   'jobber-filter': { tone: 'teal', art: (
     <Svg>
-      <Box x={20} y={52} w={160} h={16} r={5} f={Y} />{[44, 72, 100, 128, 156].map((x) => <circle key={x} cx={x} cy="60" r="3.5" fill={INK} />)}
-      {[36, 82, 122, 164].map((x, i) => <At key={x} x={x} y={32}><M k="land" t={4} d={i * 0.3} y={-22}><Dot r={11} f={i === 1 ? '#2FA36B' : '#CFCAC1'} /></M></At>)}
-      <At x={82} y={88}><M k="land" t={4} d={0.6} y={-14}><Dot r={11} f="#2FA36B" /></M></At><At x={122} y={106}><path d="M0 -13 l4 8.5 l9 1 l-6.5 6.5 l1.5 9 l-8 -4.5 l-8 4.5 l1.5 -9 l-6.5 -6.5 l9 -1z" fill={Y} stroke={INK} strokeWidth="2" /></At>
+      {[36, 82, 122, 164].map((x, i) => i !== 1 && <Dot key={x} x={x} y={32} r={12} f="#CFCAC1" />)}
+      <M k="land" t={5} y={-58}><Dot x={82} y={90} r={12} f={Y} /></M>
+      <Box x={20} y={48} w={160} h={16} r={5} f="#F7F5F0" />{[44, 72, 100, 128, 156].map((x) => <circle key={x} cx={x} cy="56" r="3.5" fill={INK} />)}
+      <Box x={108} y={80} w={74} h={20} r={10} /><M k="growx" t={5} d={1.4}><rect x="110" y="82" width="56" height="16" rx="8" fill={O} /></M>
     </Svg>
   ) },
   'jobber-agents': { tone: 'orange', art: (

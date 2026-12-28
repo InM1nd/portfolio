@@ -1,4 +1,4 @@
-import { At, Big, Box, Dot, Draw, INK, Line, M, MINT, O, R, Svg, T, Thin, Y, type Tile } from './kit'
+import { At, Big, Box, CARD, Dot, Draw, INK, Line, M, MINT, O, R, Svg, T, Thin, Y, type Tile } from './kit'
 
 const COL = [R, O, Y, MINT]
 /** Which row × column cells have people in them. */
@@ -7,19 +7,21 @@ const FILLED = ['1101', '1011', '0110', '1110']
 export const obrio = {
   'obrio-matrix': { art: (
     <Big>
-      {COL.map((f, c) => <rect key={f} x={196 + c * 108} y="28" width="96" height="30" rx="8" fill={f} />)}
+      {COL.map((f, c) => <g key={f}><rect x={196 + c * 108} y="28" width="96" height="30" rx="8" fill="#F7F5F0" /><path d={`M${214 + c * 108} 43 h${[58, 40, 52, 34][c]}`} stroke={INK} strokeWidth="6" strokeLinecap="round" /></g>)}
       {FILLED.map((row, r) => (
         <g key={r}>
-          <rect x="52" y={74 + r * 60} width="128" height="48" rx="8" fill="#F7F5F0" /><path d={`M68 ${98 + r * 60} h${[78, 54, 88, 64][r]}`} stroke={INK} strokeWidth="7" strokeLinecap="round" />
+          <rect x="52" y={74 + r * 60} width="128" height="48" rx="8" fill={COL[r]} /><path d={`M68 ${98 + r * 60} h${[78, 54, 88, 64][r]}`} stroke={INK} strokeWidth="7" strokeLinecap="round" />
           {COL.map((f, c) => (
             <g key={c}>
               <rect className="ft-o" x={196 + c * 108} y={74 + r * 60} width="96" height="48" rx="8" fill="#2B2925" />
-              {row[c] === '1' && [0, 1, 2].slice(0, 2 + ((r + c) % 2)).map((p) => <At key={p} x={222 + c * 108 + p * 22} y={98 + r * 60}><M k="pop" t={8} d={(r + c) * 0.3 + p * 0.1}><circle r="13" fill={f} stroke="#2B2925" strokeWidth="3" /></M></At>)}
+              {row[c] === '1' && [0, 1, 2].slice(0, 2 + ((r + c) % 2)).map((p) => <circle key={p} cx={222 + c * 108 + p * 22} cy={98 + r * 60} r="13" fill={COL[r]} stroke="#2B2925" strokeWidth="3" />)}
             </g>
           ))}
         </g>
       ))}
-      <M k="move" t={8} x={0} y={120}><rect x="46" y="68" width="582" height="60" rx="11" fill="none" stroke="#fff" strokeWidth="4" /></M>
+      {/* a function and a stream cross on the people who do both */}
+      <M k="move" t={7} y={120}><rect x="46" y="128" width="582" height="60" rx="11" fill="none" stroke="#fff" strokeWidth="5" /></M>
+      <M k="move" t={7} x={-216}><rect x="406" y="22" width="108" height="292" rx="11" fill="none" stroke="#fff" strokeWidth="5" /></M>
     </Big>
   ) },
   'obrio-org': { art: (
@@ -36,7 +38,11 @@ export const obrio = {
   ) },
   'obrio-filters': { art: (
     <Svg>
-      {[[30, 60, R], [65, 128, O], [100, 88, T]].map(([y, x, f], i) => <g key={i}><path d={`M24 ${y} H176`} stroke={INK} strokeWidth="6" strokeLinecap="round" /><M k="move" t={5} d={i * 0.5} x={i === 1 ? -44 : 40}><Dot x={x as number} y={y as number} r={13} f={f as string} /></M></g>)}
+      {[0, 1, 2].map((i) => <g key={i}><Box x={10 + i * 62} y={14} w={56} h={28} r={14} f={i === 1 ? O : CARD} /><path d={`M${24 + i * 62} 28 h28`} stroke={INK} strokeWidth="5" strokeLinecap="round" /></g>)}
+      {Array.from({ length: 8 }, (_, i) => {
+        const hit = [1, 4, 6].includes(i), dot = <Dot x={31 + (i % 4) * 46} y={70 + Math.floor(i / 4) * 34} r={13} f={hit ? O : '#CFCAC1'} />
+        return hit ? <g key={i}>{dot}</g> : <M key={i} k="fade" t={5}>{dot}</M>
+      })}
     </Svg>
   ) },
   'obrio-glossary': { tone: 'orange', art: (
@@ -48,7 +54,7 @@ export const obrio = {
   'obrio-sso': { tone: 'teal', art: (
     <Svg>
       <path className="ft-line" style={{ strokeWidth: 9 }} d="M76 58 V42 a24 24 0 0 1 48 0 V58" /><Box x={58} y={56} w={84} h={60} r={10} f={Y} />
-      <M k="pulse" t={2.6}><circle cx="100" cy="80" r="9" fill={INK} /><path d="M100 80 V98" stroke={INK} strokeWidth="8" strokeLinecap="round" /></M>
+      <circle cx="100" cy="80" r="9" fill={INK} /><path d="M100 80 V98" stroke={INK} strokeWidth="8" strokeLinecap="round" />
     </Svg>
   ) },
 } satisfies Record<string, Tile>

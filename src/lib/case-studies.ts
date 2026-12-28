@@ -108,11 +108,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tiles: [
       { art: 'fitloyalty-today', label: 'Who is drifting away', text: 'Members who have been away for 14 to 29 days come up first, with a ready message for each. All data in the demo is simulated.' },
-      { art: 'fitloyalty-brand', label: 'The studio’s own brand', text: 'Colour, app name and logo, with a live preview before saving.' },
+      { art: 'fitloyalty-brand', label: 'The studio’s own brand', text: 'Colour and app name, with a live preview before saving.' },
       { art: 'fitloyalty-csv', label: 'Private churn check', text: 'The studio’s CSV is read in the browser and never leaves the device.' },
       { art: 'fitloyalty-rewards', label: 'Rewards', text: 'Streaks, points and perks in the member app.' },
       { art: 'fitloyalty-cohorts', label: 'Cohorts', text: 'Retention by signup month.' },
-      { art: 'fitloyalty-setup', label: 'Setup wizard', text: 'A few guided steps and a tour, in English and German.' },
+      { art: 'fitloyalty-briefing', label: 'Morning briefing', text: 'A ranked list for the day: who, why, and a draft message to edit.' },
     ],
     decisions: [
       {
@@ -121,7 +121,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         emphasis: 'Branding as a setting, not a fork.',
-        text: 'Branding as a setting, not a fork. Studios set colour, app name and logo; the live preview shows the member app in their brand before they save.',
+        text: 'Branding as a setting, not a fork. Studios set colour and app name; the live preview shows the member app in their brand before they save.',
       },
       {
         emphasis: 'Privacy by design.',
@@ -251,12 +251,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       "A private, single-user tool behind an owner-only login. Every change goes through CI: unit and integration tests on PostgreSQL, and Playwright end-to-end tests with axe accessibility checks.",
     ],
     tiles: [
-      { art: 'appscanner-sources', label: 'Six portals, one list', text: 'The same flat on several portals becomes one entry.' },
       { art: 'appscanner-cost', label: 'Known, likely, unknown', text: 'Each cost shows whether it is confirmed, estimated or still missing.' },
+      { art: 'appscanner-sources', label: 'Six portals, one list', text: 'Listings from six portals in one list. The same ad is not saved twice.' },
       { art: 'appscanner-score', label: 'Explained score', text: '100 points over 8 categories, explained line by line. Unknown facts earn nothing.' },
       { art: 'appscanner-quote', label: 'AI with receipts', text: 'A value read by a model has to quote the listing. If it cannot, it is shown as unclear.' },
-      { art: 'appscanner-compare', label: 'Side by side', text: 'Compare up to four flats.' },
-      { art: 'appscanner-alerts', label: 'Telegram alerts', text: 'Alerts arrive in Telegram, without repeats.' },
+      { art: 'appscanner-compare', label: 'Side by side', text: 'Compare up to four flats, with the best value marked.' },
+      { art: 'appscanner-alerts', label: 'Telegram alerts', text: 'New strong matches, price drops and viewing reminders, without repeats.' },
     ],
     decisions: [
       {
@@ -288,25 +288,25 @@ export const CASE_STUDIES: CaseStudy[] = [
     classicTitle: 'Group trip planner',
     kicker: 'Collaborative planning · Own product',
     lead:
-      'A shared planner for group trips: itinerary, map, budget and documents in one place, with places imported straight from TikTok, Instagram and YouTube posts.',
+      'A shared planner for group trips: itinerary, budget and documents in one place, with places imported straight from TikTok, Instagram and YouTube posts.',
     live: 'https://tripweave-six.vercel.app/',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Leaflet', 'LLM APIs'],
     context: [
-      "Group trips get planned across chats, spreadsheets and saved posts. TripWeave puts the itinerary, map, budget and documents in one place the whole group can see.",
+      "Group trips get planned across chats, spreadsheets and saved posts. TripWeave puts the itinerary, budget and documents in one place the whole group can see.",
     ],
     ownership: [
-      "Solo product, design and build, developed with AI coding assistants: Next.js, PostgreSQL through Prisma on Supabase, Supabase auth and Leaflet maps.",
+      "Solo product, design and build, developed with AI coding assistants: Next.js, PostgreSQL through Prisma on Supabase, and Supabase auth.",
     ],
     outcome: [
-      "Live and installable as a PWA with an offline page. Trips are shared by invite link with owner, admin and member roles.",
+      "Live and installable as a PWA with an offline page. Friends join a trip by invite link as members, and the owner can make them admins.",
     ],
     tiles: [
       { art: 'tripweave-board', label: 'The trip as a board', text: 'Each day is a column and each plan a card with time, place, source and cost. Drag a card to move it.' },
-      { art: 'tripweave-import', label: 'From post to place', text: 'A TikTok, Instagram or YouTube post becomes a place on the map.' },
-      { art: 'tripweave-vote', label: 'Vote on places', text: 'Anyone can suggest a place. The group votes before it goes into the plan.' },
-      { art: 'tripweave-map', label: 'Map', text: 'Every place is a pin on one shared map.' },
+      { art: 'tripweave-import', label: 'From post to place', text: 'A TikTok, Instagram or YouTube Shorts link becomes a saved place for the trip.' },
+      { art: 'tripweave-vote', label: 'Vote on places', text: 'Anyone can suggest a place, and the group votes on it.' },
+      { art: 'tripweave-spreadsheet', label: 'Bring your spreadsheet', text: 'An Excel or CSV plan becomes cards on the right days.' },
       { art: 'tripweave-budget', label: 'Budget', text: 'Costs sit next to the plan, one budget per trip.' },
-      { art: 'tripweave-invite', label: 'Invite by link', text: 'Friends join as owner, admin or member.' },
+      { art: 'tripweave-invite', label: 'Invite by link', text: 'Friends join with one link. The owner can make them admins.' },
     ],
     decisions: [
       {
@@ -315,11 +315,11 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         emphasis: 'Decide together.',
-        text: 'Decide together. Anyone can suggest a place and the group votes before it goes into the plan.',
+        text: 'Decide together. Anyone can suggest a place and the group votes on it.',
       },
       {
         emphasis: 'From saved post to plan.',
-        text: 'From saved post to plan. Vision and text models turn a social post into a place on the map, with a fallback between providers.',
+        text: 'From saved post to plan. Vision and text models turn a social post into a saved place, with a fallback between providers.',
       },
       {
         emphasis: "Several models, one call.",
@@ -360,7 +360,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { art: 'flick-hardware', label: 'Hardware', text: 'Graphics card temperature, load and power, processor load and free space on each drive.' },
       { art: 'flick-alerts', label: 'Notifications', text: 'When the coding agents finish, when one needs an answer or when a service breaks.' },
       { art: 'flick-schedule', label: 'Schedule', text: 'Sleep at night after 20 quiet minutes, wake at a set time in the morning and start Linux.' },
-      { art: 'flick-autostart', label: 'Autostart', text: 'A switch for each background program that opens with Windows.' },
+      { art: 'flick-guard', label: 'Nothing cut off silently', text: 'Flick names what is still running. Sleep can wait until it is done.' },
     ],
     decisions: [
       {
@@ -427,7 +427,7 @@ const MARSWALK_CLASSIC: Partial<ClassicCaseStudy> = {
   ],
   tiles: [
     { art: 'marswalk-library', label: 'One set of components', text: 'The website, the client portal and the internal tools share one component library.' },
-    { art: 'marswalk-languages', label: 'German and English', text: 'The whole website in both languages.' },
+    { art: 'marswalk-migration', label: 'Webflow to Next.js', text: 'I led the SEO side of the migration: permanent redirects, hreflang and a sitemap, in German and English.' },
     { art: 'marswalk-publish', label: 'The team publishes', text: 'The agency publishes its case studies itself, in Sanity.' },
     { art: 'marswalk-portal', label: 'Client portal', text: 'Clients see their content plans, recommendations and collaboration details.' },
     { art: 'marswalk-inbox', label: 'Community Inbox', text: 'TikTok and Instagram comments in one place for account managers.' },
@@ -475,9 +475,9 @@ const JOBBER: ClassicCaseStudy = {
   ],
   tiles: [
     { art: 'jobber-pool', label: 'Many sources, one list', text: 'Roles from ATS boards, job sites and Hacker News land in one pool without duplicates, each scored against my profile.' },
-    { art: 'jobber-deck', label: 'Swipe to review', text: 'New roles come as a deck of cards: keep or skip.' },
-    { art: 'jobber-tracker', label: 'One tracker', text: 'Every application sits in one of four stages: to apply, applied, interview or offer.' },
-    { art: 'jobber-filter', label: 'Rules first, AI second', text: 'A cheap filter removes the obvious misses. Gemini scores what is left.' },
+    { art: 'jobber-decide', label: 'Keep or skip', text: 'I’ll apply or Not for me on each match. The reason for a skip tunes the next scores.' },
+    { art: 'jobber-tracker', label: 'One tracker', text: 'Every application in one place, from to apply to offer, including on hold, rejected and skipped.' },
+    { art: 'jobber-filter', label: 'Rules first, AI second', text: 'A cheap filter removes the obvious misses. AI scores the best of the rest.' },
     { art: 'jobber-drafts', label: 'Drafts with a fact guard', text: 'Cover letters stay drafts, and claims my record does not back up get a flag.' },
     { art: 'jobber-agents', label: 'Open to my agents', text: 'An API and an MCP server let my AI agents list, add and update jobs.' },
   ],
@@ -528,7 +528,7 @@ const TANDEM: ClassicCaseStudy = {
     { art: 'tandem-move', label: 'Move unfinished work', text: 'Offload sends an uncommitted patch and new files to a fresh worktree on the PC.' },
     { art: 'tandem-phone', label: 'Answer from the phone', text: 'The Android Workers panel shows who is running and who is waiting for me.' },
     { art: 'tandem-handoff', label: 'Handoff check', text: 'The next prompt flags files that changed or disappeared since the handoff was written.' },
-    { art: 'tandem-budget', label: 'Token usage', text: 'See what the prompt cache, the starting context and advisor calls cost.' },
+    { art: 'tandem-start', label: 'Start on the PC', text: 'A card on the project board can start its agent on another machine.' },
     { art: 'tandem-daemons', label: 'Shared daemons', text: 'Five parallel Jcode sessions used about 1.05 GB of memory instead of 3.3.' },
   ],
   decisions: [
@@ -615,7 +615,7 @@ const DESKBEAM: ClassicCaseStudy = {
     { art: 'deskbeam-control', label: 'Remote control', text: 'One mouse and keyboard for both. Ctrl can act as Cmd.' },
     { art: 'deskbeam-sound', label: 'Sound comes along', text: 'It plays on the PC or TV while the Mac mutes itself.' },
     { art: 'deskbeam-clipboard', label: 'Shared clipboard', text: 'Copy on one computer, paste on the other.' },
-    { art: 'deskbeam-stats', label: 'Live numbers', text: 'Frame rate, codec and bitrate in a bar over the picture.' },
+    { art: 'deskbeam-pair', label: 'Pair once, encrypted', text: 'A 12-character code pairs a device. After that, everything between the two is encrypted.' },
   ],
   decisions: [
     {
@@ -701,7 +701,7 @@ const CORTEX: ClassicCaseStudy = {
     { art: 'cortex-harvest', label: 'Harvest', text: 'An agent reads a repository and drafts its patterns, decisions and snippets for review.' },
     { art: 'cortex-stale', label: 'Stale check', text: 'Flags notes taken from code when the file has changed since.' },
     { art: 'cortex-secrets', label: 'Use a secret, see ***', text: 'An allowed agent can run a command with a secret filled in. The output shows *** in its place.' },
-    { art: 'cortex-board', label: 'Tandem board', text: 'A note can be sent to the task board in Tandem, where the agents pick it up.' },
+    { art: 'cortex-search', label: 'Search by meaning', text: 'Finds notes by words and by meaning, in the current project and the shared library.' },
     { art: 'cortex-offline', label: 'Offline copy', text: 'A read-only Markdown mirror keeps search working for agents when the server is asleep.' },
   ],
   decisions: [
@@ -790,7 +790,7 @@ const KARTEN: ClassicCaseStudy = {
     { art: 'karten-austrian', label: 'Austrian words', text: '116 entries also show the word used in Austria, such as Paradeiser for a tomato.' },
     { art: 'karten-articles', label: 'der, die, das', text: 'An article game played with swipes: left, up or right.' },
     { art: 'karten-listening', label: 'Listening', text: 'Hear a word or a phrase, slower if needed, and pick the translation. Mistakes go back to review.' },
-    { art: 'karten-speed', label: 'Speed round', text: 'Four answers, against the clock.' },
+    { art: 'karten-situations', label: 'Phrases for real situations', text: 'For the public office, the doctor and the landlord, 15 in each.' },
     { art: 'karten-typing', label: 'Forgiving typing', text: 'Type ae for ä and it counts. Wrong letters are marked one by one.' },
     { art: 'karten-own', label: 'Own words', text: 'Add your own cards and search the whole dictionary.' },
     { art: 'karten-widget', label: 'Word of the day', text: 'A home-screen widget with one word a day.' },
@@ -880,7 +880,7 @@ const BUZZLE: ClassicCaseStudy = {
     { art: 'buzzle-seasons', label: 'Seasons', text: 'Autumn and winter scenes, a pumpkin event and an advent calendar.' },
     { art: 'buzzle-cocoa', label: 'Cocoa Sort', text: 'A winter mini-game about pouring layered drinks, with 300 levels.' },
     { art: 'buzzle-boxes', label: 'Surprise boxes', text: 'Earned by playing, never sold. The odds are shown in the game.' },
-    { art: 'buzzle-stats', label: 'Statistics switch', text: 'The anonymous retention statistics can be turned off in Settings.' },
+    { art: 'buzzle-save', label: 'A save that survives', text: 'In Telegram, a new save replaces the old one only when it is complete.' },
   ],
   wentWrong: [
     'In the first Cocoa Sort, pouring a drink stuttered. The animation changed the layout on the JavaScript thread. I had it moved to transforms on the native driver: in a browser trace with the processor slowed six times, the pause at the start of a pour fell from 392 to 99 ms.',
@@ -888,6 +888,7 @@ const BUZZLE: ClassicCaseStudy = {
   ],
   outcome: [
     'Version 1.7.1 came out in December 2026, in English, Ukrainian and Russian. You can play it in the browser or in Telegram, or install the Android APK from GitHub. The source is open under the MIT licence.',
+    'PostHog collects anonymous retention statistics, and players can turn them off in Settings.',
   ],
   stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'Telegram Mini App', 'PostHog', 'Playwright'],
   images: [
@@ -926,8 +927,8 @@ const GRABBIT: ClassicCaseStudy = {
     { art: 'grabbit-marks', label: 'Marks', text: 'Try it, Done or Not important, with filters for each.' },
     { art: 'grabbit-reminders', label: 'Reminders', text: 'Tomorrow, at the weekend or at a time you choose.' },
     { art: 'grabbit-sort', label: 'Sort all', text: 'Posts without a board are sorted in one go.' },
-    { art: 'grabbit-backup', label: 'Backup', text: 'Export and import everything as a JSON file.' },
-    { art: 'grabbit-languages', label: 'Three languages', text: 'English, Ukrainian and Russian.' },
+    { art: 'grabbit-backup', label: 'Backup', text: 'Export and import boards, posts, notes and marks as a JSON file.' },
+    { art: 'grabbit-key', label: 'The AI key stays off the phone', text: 'It sits on a small server with a daily limit per device. You can also use your own.' },
   ],
   decisions: [
     {
@@ -956,7 +957,7 @@ const GRABBIT: ClassicCaseStudy = {
     'Versions 1.11.0 and 1.11.1 were built without the address of the AI proxy, so posts piled up without descriptions. In 1.11.2 the address is part of the app, and the affected posts go back into the queue by themselves.',
   ],
   outcome: [
-    'Version 1.11.2 is on GitHub as an Android APK, and the app can update itself from Settings. It is not on Google Play.',
+    'Version 1.11.2 is on GitHub as an Android APK, in English, Ukrainian and Russian, and the app can update itself from Settings. It is not on Google Play.',
     'The source code is public to read, with all rights reserved. Lint, type checks and tests run on GitHub automatically.',
   ],
   stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'SQLite', 'Gemini', 'Vercel Functions', 'Sentry', 'GitHub Actions'],

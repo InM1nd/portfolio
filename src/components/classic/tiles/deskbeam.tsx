@@ -1,18 +1,18 @@
-import { Key, Laptop, MINT, Monitor, O, R, Svg, Y, type Tile } from './kit'
+import { At, Box, INK, Key, Laptop, M, MINT, Monitor, O, R, Svg, T, Wires, Y, type Tile } from './kit'
 
 export const deskbeam = {
   // four streams to the PC, two to the TV: exactly what each of them gets
   'deskbeam-map': { art: (
     <>
       <Svg w={680} h={330}>
-        <g className="ft-wires">
-          <path stroke="var(--red)" d="M246 128 H320 Q352 128 352 104 V96 Q352 62 386 62 H452" />
-          <path stroke="var(--orange)" d="M246 144 H326 Q368 144 368 110 V100 Q368 78 390 78 H452" />
-          <path stroke="var(--yellow)" d="M246 160 H332 Q384 160 384 118 V108 Q384 94 398 94 H452" />
-          <path stroke="#2EDBB8" d="M246 176 H338 Q400 176 400 126 V120 Q400 110 410 110 H452" />
-          <path stroke="var(--red)" d="M246 200 H338 Q368 200 368 230 V238 Q368 262 392 262 H440" />
-          <path stroke="var(--orange)" d="M246 216 H326 Q352 216 352 240 V248 Q352 278 382 278 H440" />
-        </g>
+        {/* a share runs with one device at a time, so the two routes take turns; mouse and keys come back to the Mac */}
+        <M k="fade" t={9}>
+          <Wires of={[[R, 'M246 128 H320 Q352 128 352 104 V96 Q352 62 386 62 H452'], [O, 'M246 144 H326 Q368 144 368 110 V100 Q368 78 390 78 H452'],
+            [Y, 'M452 94 H398 Q384 94 384 108 V118 Q384 160 332 160 H246'], [MINT, 'M246 176 H338 Q400 176 400 126 V120 Q400 110 410 110 H452']]} />
+        </M>
+        <M k="fade" t={9} d={-4.5}>
+          <Wires of={[[R, 'M246 200 H338 Q368 200 368 230 V238 Q368 262 392 262 H440'], [O, 'M246 216 H326 Q352 216 352 240 V248 Q352 278 382 278 H440']]} />
+        </M>
         <Laptop x={36} y={96} w={210} h={136}>
           <rect x="34" y="0" width="142" height="44" rx="8" fill="#000" />
           <circle cx="52" cy="24" r="4" fill="#2EDBB8" />
@@ -20,8 +20,8 @@ export const deskbeam = {
           <rect x="122" y="17" width="40" height="14" rx="5" fill="#2EDBB8" />
           <circle cx="105" cy="92" r="24" fill="var(--orange)" />
         </Laptop>
-        <Monitor x={452} y={22} w={176} h={104}><circle cx="88" cy="52" r="24" fill="var(--orange)" /></Monitor>
-        <Monitor x={440} y={196} w={200} h={104}><circle cx="100" cy="52" r="24" fill="var(--orange)" /></Monitor>
+        <Monitor x={452} y={22} w={176} h={104}><M k="fade" t={9}><circle cx="88" cy="52" r="24" fill="var(--orange)" /></M></Monitor>
+        <Monitor x={440} y={196} w={200} h={104}><M k="fade" t={9} d={-4.5}><circle cx="100" cy="52" r="24" fill="var(--orange)" /></M></Monitor>
         <g className="ft-tag">
           <text x="141" y="278" textAnchor="middle">Mac + Cyclop</text>
           <text x="462" y="118">PC</text>
@@ -87,12 +87,10 @@ export const deskbeam = {
   ) },
   'deskbeam-sound': { art: (
     <Svg w={300}>
-      <g className="ft-eq">
-        {[18, 34, 58, 82, 46, 70, 96, 62, 38, 76, 52, 28, 60, 40, 20].map((bar, i) => (
-          <rect key={i} x={24 + i * 17} y={65 - bar / 2} width="9" height={bar} rx="4.5"
-            fill={['var(--red)', 'var(--orange)', 'var(--yellow)', 'var(--teal)', 'var(--ink)'][Math.floor(i / 3)]} style={{ animationDelay: `${(i * 137) % 900}ms` }} />
-        ))}
-      </g>
+      <Laptop x={26} y={34} w={96} h={62}><path className="ft-o" d="M28 26 h9 l13 -10 v32 l-13 -10 h-9z" fill="#CFCAC1" /><path d="M58 24 l14 15 m0 -15 l-14 15" stroke={R} strokeWidth="5" strokeLinecap="round" /></Laptop>
+      <Monitor x={152} y={16} w={126} h={86}>
+        <g className="ft-eq">{[34, 58, 46, 62, 30].map((bar, i) => <rect key={i} x={20 + i * 19} y={43 - bar / 2} width="11" height={bar} rx="5.5" fill={[R, O, Y, T, INK][i]} style={{ animationDelay: `${(i * 137) % 900}ms` }} />)}</g>
+      </Monitor>
     </Svg>
   ) },
   'deskbeam-clipboard': { art: (
@@ -100,7 +98,7 @@ export const deskbeam = {
       {[40, 192].map((x, i) => (
         <g key={x} transform={`translate(${x} 20)`}>
           <rect className="ft-screen" width="68" height="88" rx="7" />
-          <rect x="12" y="24" width="44" height="22" rx="3" fill={i ? 'var(--yellow)' : 'var(--orange)'} />
+          {i ? <M k="land" t={4.5} x={-152}><rect x="12" y="24" width="44" height="22" rx="3" fill={O} /></M> : <rect x="12" y="24" width="44" height="22" rx="3" fill={O} />}
           <path className="ft-thin" d="M12 58 h44 M12 70 h30" />
           <rect className="ft-line" width="68" height="88" rx="7" />
           <rect x="20" y="-7" width="28" height="14" rx="4" fill="var(--ink)" />
@@ -109,9 +107,12 @@ export const deskbeam = {
       <path className="ft-line" d="M124 52 h52 m-7 -7 l7 7 l-7 7 M176 78 h-52 m7 -7 l-7 7 l7 7" />
     </Svg>
   ) },
-  'deskbeam-stats': { tone: 'teal', art: (
-    <div className="ft-hud" aria-hidden="true">
-      <span>2560×1440</span><span>60 fps</span><span>HEVC 10-bit</span>
-    </div>
+  'deskbeam-pair': { tone: 'teal', art: (
+    <Svg w={300}>
+      <Laptop x={26} y={40} w={84} h={54} /><Monitor x={186} y={30} w={90} h={62} />
+      <path d="M112 68 H184" stroke="#fff" strokeWidth="5" strokeDasharray="2 10" strokeLinecap="round" />
+      <M k="pop" t={6}><Box x={103} y={4} w={90} h={22} r={6} />{[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={117 + i * 12.4} cy="15" r="3.6" fill={INK} />)}</M>
+      <At x={148} y={72}><M k="land" t={6} d={1.2} y={-24}><path className="ft-line" style={{ strokeWidth: 6 }} d="M-10 -10 v-7 a10 10 0 0 1 20 0 v7" /><Box x={-19} y={-11} w={38} h={30} r={6} f={Y} /><circle cy="4" r="4.5" fill={INK} /></M></At>
+    </Svg>
   ) },
 } satisfies Record<string, Tile>

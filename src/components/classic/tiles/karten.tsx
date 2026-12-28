@@ -17,39 +17,40 @@ const Card = ({ c }: { c: string }) => (
 export const karten = {
   'karten-day': { art: (
     <Big>
-      <path d="M232 190 H132 m16 -16 l-16 16 l16 16" stroke={R} strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M448 190 H548 m-16 -16 l16 16 l-16 16" stroke={GREEN} strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M340 92 V28 m-15 15 l15 -15 l15 15" stroke={Y} strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M226 210 H140 m15 -15 l-15 15 l15 15" stroke={R} strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M454 210 H540 m-15 -15 l15 15 l-15 15" stroke={GREEN} strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M340 128 V64 m-15 15 l15 -15 l15 15" stroke={Y} strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <g className="ft-tag">
-        <text x="70" y="198" textAnchor="middle">Forgot</text>
-        <text x="610" y="198" textAnchor="middle">Got it</text>
-        <text x="410" y="48" textAnchor="middle">Hard</text>
+        <text x="74" y="204" textAnchor="middle">Forgot</text><text x="74" y="232" textAnchor="middle" style={{ fill: R }}>today</text>
+        <text x="606" y="204" textAnchor="middle">Got it</text><text x="606" y="232" textAnchor="middle" style={{ fill: GREEN }}>later</text>
+        <text x="340" y="40" textAnchor="middle">Hard: <tspan style={{ fill: Y }}>soon</tspan></text>
       </g>
-      <At x={352} y={206} r={7}><Card c={DAS} /></At>
-      <At x={330} y={204} r={-5}><Card c={DER} /></At>
-      <At x={340} y={200}><M k="go" t={6} d={-4} x={0} y={-150}><Card c={DER} /></M></At>
-      <At x={340} y={200}><M k="go" t={6} d={-2} x={230} y={10}><Card c={DAS} /></M></At>
-      <At x={340} y={200}><M k="go" t={6} x={-230} y={10}><Card c={DIE} /></M></At>
+      <At x={350} y={216} r={7} s={0.72}><Card c={DAS} /></At>
+      {/* a forgotten card goes back into the pile, the other two leave it */}
+      <At x={340} y={210}><M k="move" t={7.5} x={-176}><g transform="scale(.72)"><Card c={DIE} /></g></M></At>
+      <At x={332} y={214} r={-5} s={0.72}><Card c={DER} /></At>
+      <At x={340} y={210}><M k="go" t={7.5} d={-5} y={-86}><g transform="scale(.72)"><Card c={DER} /></g></M></At>
+      <At x={340} y={210}><M k="go" t={7.5} d={-2.5} x={176}><g transform="scale(.72)"><Card c={DAS} /></g></M></At>
     </Big>
   ) },
   'karten-austrian': { art: (
     <Svg>
-      <At x={56} y={70}>
+      <At x={38} y={38} s={0.68}>
         <Dot r={34} f={R} />
         <path className="ft-o" d="M0 -26 l-20 -8 l13 -3 l-4 -12 l11 7 l11 -7 l-4 12 l13 3z" fill={T} />
-        <path d="M-20 -4 q2 -10 10 -14" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" />
       </At>
-      <M k="rock" t={4} o="0% 100%">
-        <path className="ft-line" d="M122 24 V112" />
-        <rect x="122" y="28" width="58" height="15" fill={R} /><rect x="122" y="43" width="58" height="15" fill="#fff" /><rect x="122" y="58" width="58" height="15" fill={R} />
-        <rect className="ft-line" x="122" y="28" width="58" height="45" />
+      <Box x={76} y={20} w={112} h={34} r={9} f="#CFCAC1" /><Txt x={132} y={44} s={20}>Tomate</Txt>
+      <M k="land" t={5} y={-34}>
+        <Box x={10} y={70} w={180} h={46} r={11} f="#fff" />
+        <rect x="20" y="82" width="26" height="8" fill={R} /><rect x="20" y="98" width="26" height="8" fill={R} /><rect className="ft-line" x="20" y="82" width="26" height="24" style={{ strokeWidth: 2 }} />
+        <Txt x={117} y={101} s={19}>Paradeiser</Txt>
       </M>
     </Svg>
   ) },
   'karten-articles': { tone: 'yellow', art: (
     <Svg>
-      {([[36, 'der', DER, 0], [100, 'die', DIE, 0.4], [164, 'das', DAS, 0.8]] as const).map(([x, w, c, d]) => (
-        <At key={w} x={x} y={65}><M k="move" t={2.4} d={d} y={-14}><Box x={-28} y={-25} w={56} h={50} r={13} f={c} /><Txt x={0} y={8} s={23} f="#fff">{w}</Txt></M></At>
+      {([[58, 91, 'der', DER, -24, 0], [100, 40, 'die', DIE, 0, -10], [142, 91, 'das', DAS, 24, 0]] as const).map(([x, y, w, c, dx, dy], i) => (
+        <At key={w} x={x} y={y}><M k="move" t={5.4} d={i * 1.8} x={dx} y={dy}><Box x={-28} y={-25} w={56} h={50} r={13} f={c} /><Txt x={0} y={8} s={23} f="#fff">{w}</Txt></M></At>
       ))}
     </Svg>
   ) },
@@ -61,15 +62,14 @@ export const karten = {
       ))}
     </Svg>
   ) },
-  'karten-speed': { tone: 'orange', art: (
+  'karten-situations': { tone: 'orange', art: (
     <Svg>
-      <Box x={90} y={6} w={20} h={13} r={3} f={INK} /><Line d="M140 30 l9 -9" />
-      <Dot x={100} y={70} r={48} f="#F7F5F0" />
-      <path d="M100 32 v7 M100 101 v7 M62 70 h7 M131 70 h7" stroke={INK} strokeWidth="4" strokeLinecap="round" />
-      <g className="mo mo-spin" style={{ transformBox: 'view-box', transformOrigin: '100px 70px', '--t': '2.5s' } as React.CSSProperties}>
-        <path d="M100 70 V42" stroke={R} strokeWidth="6" strokeLinecap="round" />
-      </g>
-      <circle cx="100" cy="70" r="6" fill={INK} />
+      {[36, 100, 164].map((x, i) => (
+        <At key={x} x={x} y={14}><M k="pop" t={6} d={i * 0.8}><path className="ft-o" d="M-22 0 h44 q5 0 5 5 v22 q0 5 -5 5 h-16 l-6 9 l-6 -9 h-16 q-5 0 -5 -5 v-22 q0 -5 5 -5z" fill="#fff" /><path d="M-15 11 h30 M-15 21 h18" stroke={INK} strokeWidth="4" strokeLinecap="round" /></M></At>
+      ))}
+      <path className="ft-o" d="M12 82 L36 66 L60 82z M12 108 h48 v8 h-48z M17 85 h8 v20 h-8z M32 85 h8 v20 h-8z M47 85 h8 v20 h-8z" fill="#F7F5F0" />
+      <Box x={77} y={70} w={46} h={46} r={9} f="#fff" /><path d="M100 80 v26 M87 93 h26" stroke={R} strokeWidth="9" strokeLinecap="round" />
+      <path className="ft-line" style={{ strokeWidth: 7 }} d="M161 93 H188 M180 93 v10 M188 93 v13" /><circle cx="151" cy="93" r="11" fill="none" stroke={INK} strokeWidth="7" />
     </Svg>
   ) },
   'karten-typing': { art: (
@@ -97,9 +97,9 @@ export const karten = {
   'karten-goal': { art: (
     <Svg>
       <circle cx="72" cy="65" r="44" fill="none" stroke="#CFCAC1" strokeWidth="13" />
-      <path className="mo mo-draw" pathLength={1} d="M72 21 A44 44 0 1 1 28 65" fill="none" stroke={O} strokeWidth="13" strokeLinecap="round" style={{ '--t': '5s' } as React.CSSProperties} />
-      <Tick x={71} y={66} s={1.8} />
-      <At x={158} y={65}><M k="spin" t={14}><path d="M0 -26 V26 M-22.5 -13 L22.5 13 M-22.5 13 L22.5 -13 M-7 -22 l7 7 l7 -7 M-7 22 l7 -7 l7 7" stroke={T} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></M></At>
+      <path className="mo mo-draw" pathLength={1} d="M72 21 A44 44 0 1 1 71.9 21" fill="none" stroke={O} strokeWidth="13" strokeLinecap="round" style={{ '--t': '5s' } as React.CSSProperties} />
+      <path className="ft-line mo mo-draw" pathLength={1} d="M58 66 l10 12 l20 -24" style={{ strokeWidth: 6, '--t': '5s' } as React.CSSProperties} />
+      <path d="M158 39 V91 M135.5 52 L180.5 78 M135.5 78 L180.5 52 M151 43 l7 7 l7 -7 M151 87 l7 -7 l7 7" stroke={T} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
   ) },
 } satisfies Record<string, Tile>
