@@ -62,7 +62,7 @@ export type CaseStudy = {
   /** Classic case page: schematic that takes the hero's place when there is no screenshot. */
   flow?: CaseFlow
   /** Classic case page: what the product does, one illustrated tile per feature. */
-  features?: CaseFeature[]
+  tiles?: CaseFeature[]
   /** Classic case page: checked links behind the claims. */
   sources?: CaseSource[]
 }
@@ -593,7 +593,7 @@ const DESKBEAM: ClassicCaseStudy = {
     'I set what gets built and in which order, choose between the options the agents bring me, and test the result on my own MacBook, PC and TV. The wire protocol is written down in the repository, so the Swift, Rust and Java sides are built against the same document.',
     'Cyclop itself is a fork of akalikbergenov/cyclop. The DeskBeam tab and the capture, encoding and streaming behind it are my fork’s addition; the DeskBeam apps for Windows and TV started from an empty repository.',
   ],
-  features: [
+  tiles: [
     { art: 'map', label: 'One click, three screens', text: 'Pair once, then pick where the Mac’s screen goes. The PC and the TV stay connected side by side.' },
     { art: 'hz', label: '60 or 120 Hz', text: 'A switch for fast PC monitors. The TV gets up to 60.' },
     { art: 'match', label: 'No black bars', text: 'Match PC gives the picture the monitor’s own shape.' },

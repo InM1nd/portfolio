@@ -167,7 +167,7 @@ export default function CaseStudy({ study }: { study: Study }) {
       </section>
 
       <CopySection title="Context" paragraphs={study.context} />
-      {study.features && <CaseFeatures features={study.features} />}
+      {study.tiles && <CaseFeatures features={study.tiles} />}
       <CopySection title="My role" paragraphs={study.ownership} />
 
       {study.decisions.length > 0 && (
