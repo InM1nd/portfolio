@@ -29,6 +29,10 @@ export type CaseFlow = {
   steps: CaseFlowStep[]
 }
 
+/** The drawing on a feature tile (see CaseFeatures). */
+export type CaseFeatureArt = 'map' | 'hz' | 'match' | 'extend' | 'openpc' | 'control' | 'sound' | 'clipboard' | 'stats'
+export type CaseFeature = { art: CaseFeatureArt; label: string; text: string }
+
 export type CaseSource = { label: string; url: string; note?: string }
 
 export type CaseStudy = {
@@ -53,8 +57,8 @@ export type CaseStudy = {
   images: CaseImage[]
   /** Classic case page: schematic that takes the hero's place when there is no screenshot. */
   flow?: CaseFlow
-  /** Classic case page: what the product does, one feature per row. */
-  features?: { label: string; text: string }[]
+  /** Classic case page: what the product does, one illustrated tile per feature. */
+  features?: CaseFeature[]
   /** Classic case page: checked links behind the claims. */
   sources?: CaseSource[]
 }
@@ -514,16 +518,15 @@ const DESKBEAM: ClassicCaseStudy = {
     'Cyclop itself is a fork of akalikbergenov/cyclop. The DeskBeam tab and the capture, encoding and streaming behind it are my fork’s addition; the DeskBeam apps for Windows and TV started from an empty repository.',
   ],
   features: [
-    { label: 'Mirror or Extend', text: 'Show the Mac’s screen as it is, or add the PC or TV as a second display and drag windows onto it.' },
-    { label: '60 or 120 Hz', text: 'A switch in Cyclop’s panel: 120 Hz for high-refresh PC monitors, 60 Hz otherwise. The TV runs at up to 60.' },
-    { label: 'Match PC', text: 'Gives the picture the PC monitor’s own size and shape, so a 16:10 MacBook fills a 16:9 screen with no black bars, cropping or stretching.' },
-    { label: 'Picture quality', text: 'Hardware HEVC with 10-bit colour where the PC’s GPU supports it, and H.264 as the fallback.' },
-    { label: 'Sound', text: 'The Mac’s sound plays on the PC or TV. The Mac’s own speakers can mute during a share and come back afterwards.' },
-    { label: 'Remote control', text: 'Use the Mac with the PC’s mouse and keyboard. Ctrl can act as Cmd, so the usual shortcuts work.' },
-    { label: 'Open PC', text: 'The other direction: the PC’s screen and sound in a window on the Mac, controlled with the Mac’s mouse and keyboard. You can switch between the PC’s monitors.' },
-    { label: 'Shared clipboard', text: 'Text copied on the Mac or the PC can be pasted on the other. Nothing copied is sent to the TV.' },
-    { label: 'Several devices', text: 'The PC and the TV stay paired side by side; a menu in Cyclop picks where the screen goes.' },
-    { label: 'Live stats', text: 'A bar over the picture on Windows shows resolution, frame rate, codec, decoding time and bitrate, with the main controls next to them.' },
+    { art: 'map', label: 'One click, three screens', text: 'Pair once, then pick where the Mac’s screen goes. The PC and the TV stay connected side by side.' },
+    { art: 'hz', label: '60 or 120 Hz', text: 'A switch for fast PC monitors. The TV gets up to 60.' },
+    { art: 'match', label: 'No black bars', text: 'Match PC gives the picture the monitor’s own shape.' },
+    { art: 'extend', label: 'Mirror or extend', text: 'Copy the screen, or drag windows onto a second one.' },
+    { art: 'openpc', label: 'Open the PC', text: 'The PC’s screen and sound in a window on the Mac.' },
+    { art: 'control', label: 'Remote control', text: 'One mouse and keyboard for both. Ctrl can act as Cmd.' },
+    { art: 'sound', label: 'Sound comes along', text: 'It plays on the PC or TV while the Mac mutes itself.' },
+    { art: 'clipboard', label: 'Shared clipboard', text: 'Copy on one computer, paste on the other.' },
+    { art: 'stats', label: 'Live numbers', text: 'Frame rate, codec and bitrate in a bar over the picture.' },
   ],
   decisions: [
     {
