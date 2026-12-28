@@ -758,25 +758,25 @@ html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(
 .note > .mono { flex:none; padding:3px 7px 2px; border-radius:4px; background:var(--ink); color:var(--yellow); font-size:10.5px; transform:rotate(-2deg); }
 
 /* community & events: die-cut vintage stickers */
-.stickers { display:flex; flex-wrap:wrap; gap:40px 48px; padding:16px 10px 10px; }
-.stk { --bg:var(--ink); --fg:var(--paper); --ac:var(--yellow); position:relative; width:260px; aspect-ratio:1; border-radius:50%; padding:40px 34px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; text-align:center; background:var(--bg); color:var(--fg);
-  box-shadow:inset 0 0 0 12px var(--bg), inset 0 0 0 15px var(--red), inset 0 0 0 18px var(--orange), inset 0 0 0 21px var(--yellow), inset 0 0 0 24px var(--teal),
-    0 0 0 7px #fff, 0 0 0 8.5px rgba(26,26,26,.16), 6px 9px 0 8px rgba(26,26,26,.14);
+.stickers { display:flex; flex-wrap:wrap; gap:32px 36px; padding:16px 10px 10px; }
+.stk { --bg:var(--ink); --fg:var(--paper); --ac:var(--yellow); position:relative; width:204px; aspect-ratio:1; border-radius:50%; padding:24px 22px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; text-align:center; background:var(--bg); color:var(--fg);
+  box-shadow:inset 0 0 0 7px var(--bg), inset 0 0 0 9px var(--red), inset 0 0 0 11px var(--orange), inset 0 0 0 13px var(--yellow), inset 0 0 0 15px var(--teal),
+    0 0 0 5px #fff, 0 0 0 6.5px rgba(26,26,26,.16), 4px 7px 0 6px rgba(26,26,26,.14);
   transform:rotate(-6deg); transition:transform .35s cubic-bezier(.3,1.5,.5,1), box-shadow .35s; }
 .stk::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(135deg, rgba(255,255,255,.18), transparent 42%), var(--grain); }
-.stk:nth-child(3n+2) { --bg:var(--orange); --fg:var(--ink); --ac:var(--ink); transform:rotate(5deg); border-radius:30px; }
+.stk:nth-child(3n+2) { --bg:var(--orange); --fg:var(--ink); --ac:var(--ink); transform:rotate(5deg); border-radius:24px; }
 .stk:nth-child(3n+3) { --bg:var(--teal); --fg:var(--paper); --ac:var(--yellow); transform:rotate(-3deg); }
-.stk:hover, .stk:focus-visible { transform:rotate(0) scale(1.04); box-shadow:inset 0 0 0 12px var(--bg), inset 0 0 0 15px var(--red), inset 0 0 0 18px var(--orange), inset 0 0 0 21px var(--yellow), inset 0 0 0 24px var(--teal),
-    0 0 0 7px #fff, 0 0 0 8.5px rgba(26,26,26,.16), 10px 14px 0 8px rgba(26,26,26,.16); }
-.stk-kind { font-size:10px; color:var(--ac); letter-spacing:.14em; }
+.stk:hover, .stk:focus-visible { transform:rotate(0) scale(1.04); box-shadow:inset 0 0 0 7px var(--bg), inset 0 0 0 9px var(--red), inset 0 0 0 11px var(--orange), inset 0 0 0 13px var(--yellow), inset 0 0 0 15px var(--teal),
+    0 0 0 5px #fff, 0 0 0 6.5px rgba(26,26,26,.16), 8px 11px 0 6px rgba(26,26,26,.16); }
+.stk-kind { font-size:10px; color:var(--ac); letter-spacing:.1em; }
 .stk-date { display:flex; align-items:baseline; gap:7px; }
-.stk-date b { font-size:44px; font-weight:800; line-height:1; }
-.stk-date span { font-size:11px; color:var(--ac); }
-.stk-name { font-size:14px; line-height:1.15; text-transform:uppercase; font-variation-settings:"wdth" 112; max-width:180px; }
-.stk-org { font-size:10px; opacity:.85; line-height:1.5; }
+.stk-date b { font-size:32px; font-weight:800; line-height:1; }
+.stk-date span { font-size:10px; color:var(--ac); }
+.stk-name { font-size:12px; line-height:1.15; text-transform:uppercase; font-variation-settings:"wdth" 112; max-width:150px; }
+.stk-org { font-size:10px; opacity:.85; line-height:1.35; }
 .stk-org span { display:block; text-transform:none; letter-spacing:.02em; }
-.stk-role { margin-top:6px; padding:4px 9px 3px; border-radius:999px; background:var(--ac); color:var(--bg); font-size:9.5px; font-weight:700; max-width:190px; }
+.stk-role { margin-top:3px; padding:3px 8px 2px; border-radius:999px; background:var(--ac); color:var(--bg); font-size:10px; font-weight:700; letter-spacing:.02em; white-space:nowrap; }
 @media print { .stk { break-inside:avoid; box-shadow:none; transform:none; } }
 @media (prefers-reduced-motion: reduce) { .qr-laser { display:none; } .stk, .qr-frame { transition:none; } }
 
@@ -789,7 +789,7 @@ html.intro-on .swoosh path:nth-child(5), html.intro-on .swoosh-m path:nth-child(
 @media (prefers-reduced-motion: reduce) { .btn, .act, .mbtn { transition:background .2s; } }
 
 /* organiser mark: a small paper sticker stuck on the event sticker */
-.stk-logo { position:absolute; top:2px; right:6px; z-index:1; width:54px; height:54px; border-radius:50%; display:grid; place-items:center; background:var(--paper);
+.stk-logo { position:absolute; top:-4px; right:0; z-index:1; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--paper);
   box-shadow:0 0 0 3px #fff, 0 0 0 4px rgba(26,26,26,.16), 2px 4px 0 3px rgba(26,26,26,.14); transform:rotate(14deg); transition:transform .35s cubic-bezier(.3,1.5,.5,1); }
 .stk-logo { overflow:hidden; }
 /* the organiser's own app icon, cropped past its rounded corners into the circle, toned toward paper with grain */
@@ -1008,9 +1008,8 @@ html:has(.cs-lb[open]) { overflow:hidden; }
   /* Education repeats the timeline's study entries (same degree, place, years) */
   .three .edu { display:none; }
 
-  /* Events: the stickers keep their proportions, just smaller, and overlap in a loose stagger */
+  /* Events: one column in a loose, overlapping stagger */
   .stickers { display:grid; grid-template-columns:1fr; gap:0; padding:20px 4px 12px; }
-  .stk { zoom:.8; }
   .stk:nth-child(odd) { justify-self:start; }
   .stk:nth-child(even) { justify-self:end; margin-top:-16px; }
   .stk:hover, .stk:focus-visible, .stk:active { z-index:2; }
