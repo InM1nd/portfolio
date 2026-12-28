@@ -166,6 +166,19 @@ export default function CaseStudy({ study }: { study: Study }) {
       </section>
 
       <CopySection title="Context" paragraphs={study.context} />
+      {study.features && study.features.length > 0 && (
+        <section className="sec">
+          <h2 className="kicker">What it does</h2>
+          <ul className="cs-src">
+            {study.features.map((f) => (
+              <li key={f.label}>
+                <b>{f.label}</b>
+                <span className="muted">{f.text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <CopySection title="My role" paragraphs={study.ownership} />
 
       {study.decisions.length > 0 && (

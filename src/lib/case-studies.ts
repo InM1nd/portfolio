@@ -53,6 +53,8 @@ export type CaseStudy = {
   images: CaseImage[]
   /** Classic case page: schematic that takes the hero's place when there is no screenshot. */
   flow?: CaseFlow
+  /** Classic case page: what the product does, one feature per row. */
+  features?: { label: string; text: string }[]
   /** Classic case page: checked links behind the claims. */
   sources?: CaseSource[]
 }
@@ -511,7 +513,23 @@ const DESKBEAM: ClassicCaseStudy = {
     'I set what gets built and in which order, choose between the options the agents bring me, and test the result on my own MacBook, PC and TV. The wire protocol is written down in the repository, so the Swift, Rust and Java sides are built against the same document.',
     'Cyclop itself is a fork of akalikbergenov/cyclop. The DeskBeam tab and the capture, encoding and streaming behind it are my fork’s addition; the DeskBeam apps for Windows and TV started from an empty repository.',
   ],
+  features: [
+    { label: 'Mirror or Extend', text: 'Show the Mac’s screen as it is, or add the PC or TV as a second display and drag windows onto it.' },
+    { label: '60 or 120 Hz', text: 'A switch in Cyclop’s panel: 120 Hz for high-refresh PC monitors, 60 Hz otherwise. The TV runs at up to 60.' },
+    { label: 'Match PC', text: 'Gives the picture the PC monitor’s own size and shape, so a 16:10 MacBook fills a 16:9 screen with no black bars, cropping or stretching.' },
+    { label: 'Picture quality', text: 'Hardware HEVC with 10-bit colour where the PC’s GPU supports it, and H.264 as the fallback.' },
+    { label: 'Sound', text: 'The Mac’s sound plays on the PC or TV. The Mac’s own speakers can mute during a share and come back afterwards.' },
+    { label: 'Remote control', text: 'Use the Mac with the PC’s mouse and keyboard. Ctrl can act as Cmd, so the usual shortcuts work.' },
+    { label: 'Open PC', text: 'The other direction: the PC’s screen and sound in a window on the Mac, controlled with the Mac’s mouse and keyboard. You can switch between the PC’s monitors.' },
+    { label: 'Shared clipboard', text: 'Text copied on the Mac or the PC can be pasted on the other. Nothing copied is sent to the TV.' },
+    { label: 'Several devices', text: 'The PC and the TV stay paired side by side; a menu in Cyclop picks where the screen goes.' },
+    { label: 'Live stats', text: 'A bar over the picture on Windows shows resolution, frame rate, codec, decoding time and bitrate, with the main controls next to them.' },
+  ],
   decisions: [
+    {
+      emphasis: 'Keep the delay low at every step.',
+      text: 'Keep the delay low at every step. Video hardware does the encoding and decoding, and when frames arrive in a burst the PC shows the newest one instead of working through a queue. Sound has its own connection, so large video frames do not hold it up. While I control the Mac from the PC, the pointer is drawn by Windows itself, so it moves without waiting for the network.',
+    },
     {
       emphasis: 'Rewrite the Windows app in Rust.',
       text: 'Rewrite the Windows app in Rust. The first version was a .NET tray app that decoded video in WebView2. Version 1.0 replaced it with native Rust on Direct3D 11, Media Foundation and WASAPI: one file of under 6 MB, with nothing else to install and the video decoded on the GPU.',
@@ -535,7 +553,7 @@ const DESKBEAM: ClassicCaseStudy = {
   ],
   note: 'Known limits: Windows hides administrator (UAC) prompts and the lock screen from DeskBeam, so Open PC cannot show or control them. The TV has to have DeskBeam open to receive a share.',
   outcome: [
-    'I use it on my own three devices. In a test on my TCL Google TV, all 600 frames of a ten-second 1440p clip at 60 fps were shown, with about 6 ms of decoding per frame. That is decoding time only; I have not measured the delay from screen to screen.',
+    'I use it on my own three devices, and the response feels very quick to me. In a test on my TCL Google TV, all 600 frames of a ten-second 1440p clip at 60 fps were shown, with about 6 ms of decoding per frame. That is decoding time only; I have not measured the delay from screen to screen.',
     'Both apps are public on GitHub. DeskBeam builds, tests and publishes its Windows and TV versions from a version tag, and each app can update itself from GitHub.',
   ],
   stack: ['Swift', 'ScreenCaptureKit', 'VideoToolbox', 'Rust', 'Direct3D 11', 'Media Foundation', 'WASAPI', 'Java', 'Android TV', 'Noise Protocol', 'GitHub Actions'],
