@@ -7,7 +7,7 @@ import { hit } from '@/lib/track'
 import { encodeResult, type ScanResult } from './scan'
 import SendReport from './SendReport'
 
-const CODE: Record<string, string> = { marswalk: 'MW', jobber: 'JB', fitloyalty: 'FL', obrio: 'OB', piplet: 'PL', tripweave: 'TW', appscanner: 'AS', quizzley: 'QZ', buzzle: 'BZ', karten: 'KA' }
+const CODE: Record<string, string> = { marswalk: 'MW', jobber: 'JB', fitloyalty: 'FL', obrio: 'OB', tripweave: 'TW', appscanner: 'AS', quizzley: 'QZ', buzzle: 'BZ', karten: 'KA' }
 const COLORS = ['#D7452E', '#F07C28', '#F2B33D', '#2E6F73', '#1A1A1A']
 
 function projectUrl(slug: string) {

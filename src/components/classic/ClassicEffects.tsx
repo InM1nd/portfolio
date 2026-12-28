@@ -38,6 +38,14 @@ export default function ClassicEffects() {
       }
     }
 
+    // feature tiles: drawings rest while they are off screen
+    const tiles = document.querySelectorAll('.ft > li')
+    if (tiles.length && 'IntersectionObserver' in window) {
+      const to = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)))
+      tiles.forEach((el) => to.observe(el))
+      cleanups.push(() => to.disconnect())
+    }
+
     // click analytics: every link/button click → /e/<page>/<area>/<label> (see lib/track)
     const onTrack = (e: MouseEvent) => {
       const el = (e.target as Element).closest<HTMLElement>('a, button, [data-track]')

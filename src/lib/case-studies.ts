@@ -1,3 +1,5 @@
+import type { TileArt } from '@/components/classic/tiles'
+
 export type CaseImage = {
   src: string
   width: number
@@ -29,9 +31,8 @@ export type CaseFlow = {
   steps: CaseFlowStep[]
 }
 
-/** The drawing on a feature tile (see CaseFeatures). */
-export type CaseFeatureArt = 'map' | 'hz' | 'match' | 'extend' | 'openpc' | 'control' | 'sound' | 'clipboard' | 'stats'
-export type CaseFeature = { art: CaseFeatureArt; label: string; text: string }
+/** `art` is the key of the drawing in components/classic/tiles. */
+export type CaseFeature = { art: TileArt; label: string; text: string }
 
 export type CaseSource = { label: string; url: string; note?: string }
 
@@ -43,8 +44,6 @@ export type CaseStudy = {
   /** Classic case page: longer copy. Facts only — sourced from the repo, the CV or the employer's letters. */
   context?: string[]
   ownership?: string[]
-  /** Smaller functions that need a line each, not a decision. */
-  features?: { name: string; text: string }[]
   /** Real problems met in use and what changed because of them. */
   wentWrong?: string[]
   outcome?: string[]
@@ -106,6 +105,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     outcome: [
       "A live demo of the full owner flow and the member app, in English and German, with a guided tour and a setup wizard. CI runs lint, typecheck, Vitest and the build on every push.",
       "Integrations with booking systems, WhatsApp, payments and wearables are not built yet — the demo data is simulated, and the product says so.",
+    ],
+    tiles: [
+      { art: 'fitloyalty-today', label: 'Who is drifting away', text: 'Members who have been away for 14 to 29 days come up first, with a ready message for each. All data in the demo is simulated.' },
+      { art: 'fitloyalty-brand', label: 'The studio’s own brand', text: 'Colour, app name and logo, with a live preview before saving.' },
+      { art: 'fitloyalty-csv', label: 'Private churn check', text: 'The studio’s CSV is read in the browser and never leaves the device.' },
+      { art: 'fitloyalty-rewards', label: 'Rewards', text: 'Streaks, points and perks in the member app.' },
+      { art: 'fitloyalty-cohorts', label: 'Cohorts', text: 'Retention by signup month.' },
+      { art: 'fitloyalty-setup', label: 'Setup wizard', text: 'A few guided steps and a tour, in English and German.' },
     ],
     decisions: [
       {
@@ -176,51 +183,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    slug: 'piplet',
-    name: 'Piplet',
-    title: 'Making a complex process feel calm',
-    classicTitle: 'AI video production dashboard',
-    kicker: 'AI production tool · Client demo · 2026',
-    lead:
-      'A command centre for teams producing social-media ads with AI video: one brief becomes 5–10 variants, generated through different providers and tracked until they are ready to review.',
-    role: 'Product design and frontend',
-    status: 'Demo, providers simulated',
-    live: 'https://piplet.vercel.app/dashboard',
-    stack: ['Next.js Server Actions', 'TypeScript', 'Zod domain schemas', 'provider adapters'],
-    context: [
-      "Teams producing social-media ads with AI video juggle several providers, each with its own models, limits and prices. One brief often needs 5–10 variants, and jobs queue or fail unpredictably.",
-    ],
-    ownership: [
-      "Product design and the front end of a client demo: dashboard, create flow, batch tracking, library, presets and settings, in English and Ukrainian.",
-    ],
-    outcome: [
-      "A clickable demo with simulated providers, in-memory data and a deterministic job simulation, so every state — including failures and refunds — can be shown on a call.",
-      "The path to production is written down (database, auth, real providers, background jobs, storage, billing); none of it is built yet.",
-    ],
-    decisions: [
-      {
-        emphasis: 'The form adapts to the model.',
-        text: 'The form adapts to the model. Every field on the create screen comes from what the selected model can do, so the user never sees an option that will fail.',
-      },
-      {
-        emphasis: 'Cost before commitment.',
-        text: 'Cost before commitment. Live price and queue estimate update while the batch is configured.',
-      },
-      {
-        emphasis: 'Every job has a visible state',
-        text: 'Every job has a visible state — queued, processing, ready or failed — with retry and cancel, and credits are refunded automatically on failure.',
-      },
-      {
-        emphasis: "Providers behind one interface.",
-        text: "Providers behind one interface. Kling, fal and Runway adapters sit behind one provider interface and registry, each with its own concurrency limit, so a new provider does not touch the UI.",
-      },
-    ],
-    images: [
-      img('piplet/01-dash.webp', 1568, 780, 'Dashboard — credits, active queue, recent batches'),
-      img('piplet/02-create.webp', 1512, 790, 'Create batch — capability-driven form with live cost (dark mode)'),
-    ],
-  },
-  {
     slug: 'obrio',
     name: 'OBRIO',
     title: 'Who works on what, for 300+ people',
@@ -240,6 +202,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcome: [
       "Used by 300+ employees to find people and understand the structure. The tool is internal, so names and emails in the screenshots are blurred.",
+    ],
+    tiles: [
+      { art: 'obrio-matrix', label: 'Who works on what', text: 'Functions on one side, product streams on the other. Each cell shows the people who work there.' },
+      { art: 'obrio-org', label: 'Org chart', text: 'The classic view of who reports to whom.' },
+      { art: 'obrio-directory', label: 'Directory', text: 'A searchable list of everyone in the company.' },
+      { art: 'obrio-filters', label: 'Filters', text: 'By vertical, stream and grade.' },
+      { art: 'obrio-glossary', label: 'Glossary', text: 'Internal terms explained for new joiners.' },
+      { art: 'obrio-sso', label: 'Company sign-in', text: 'Google SSO, limited to the company domain.' },
     ],
     decisions: [
       {
@@ -279,6 +249,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcome: [
       "A private, single-user tool behind an owner-only login. Every change goes through CI: unit and integration tests on PostgreSQL, and Playwright end-to-end tests with axe accessibility checks.",
+    ],
+    tiles: [
+      { art: 'appscanner-sources', label: 'Six portals, one list', text: 'The same flat on several portals becomes one entry.' },
+      { art: 'appscanner-cost', label: 'Known, likely, unknown', text: 'Each cost shows whether it is confirmed, estimated or still missing.' },
+      { art: 'appscanner-score', label: 'Explained score', text: '100 points over 8 categories, explained line by line. Unknown facts earn nothing.' },
+      { art: 'appscanner-quote', label: 'AI with receipts', text: 'A value read by a model has to quote the listing. If it cannot, it is shown as unclear.' },
+      { art: 'appscanner-compare', label: 'Side by side', text: 'Compare up to four flats.' },
+      { art: 'appscanner-alerts', label: 'Telegram alerts', text: 'Alerts arrive in Telegram, without repeats.' },
     ],
     decisions: [
       {
@@ -321,6 +299,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     outcome: [
       "Live and installable as a PWA with an offline page. Trips are shared by invite link with owner, admin and member roles.",
+    ],
+    tiles: [
+      { art: 'tripweave-board', label: 'The trip as a board', text: 'Each day is a column and each plan a card with time, place, source and cost. Drag a card to move it.' },
+      { art: 'tripweave-import', label: 'From post to place', text: 'A TikTok, Instagram or YouTube post becomes a place on the map.' },
+      { art: 'tripweave-vote', label: 'Vote on places', text: 'Anyone can suggest a place. The group votes before it goes into the plan.' },
+      { art: 'tripweave-map', label: 'Map', text: 'Every place is a pin on one shared map.' },
+      { art: 'tripweave-budget', label: 'Budget', text: 'Costs sit next to the plan, one budget per trip.' },
+      { art: 'tripweave-invite', label: 'Invite by link', text: 'Friends join as owner, admin or member.' },
     ],
     decisions: [
       {
@@ -365,6 +351,17 @@ export const CASE_STUDIES: CaseStudy[] = [
       'The idea, the priorities and the trade-offs are mine: which programs each mode closes, what the PC waits for before it sleeps, and what to leave out. Remote screen and mouse control stayed out, because another tool already does that.',
       'An AI coding agent wrote the code and the tests to my direction. I tested sleep, power-off, restart and wake on the real PC.',
     ],
+    tiles: [
+      { art: 'flick-modes', label: 'One tap before a game', text: 'Play mode turns Linux off, Work mode brings it back. On my 32 GB PC that is about 19 GB free instead of 11.5.' },
+      { art: 'flick-wake', label: 'Sleep and wake', text: 'The page still opens when the PC is off, and an Android app can wake it over the home Wi-Fi.' },
+      { art: 'flick-files', label: 'Send to the PC', text: 'Links open there, text lands in its clipboard and files go straight to disk.' },
+      { art: 'flick-games', label: 'Steam games', text: 'Installed games with their covers and sizes. Pick one, confirm, and it starts on the PC.' },
+      { art: 'flick-sound', label: 'Sound and music', text: 'Volume, mute, pause and track controls for whatever is playing.' },
+      { art: 'flick-hardware', label: 'Hardware', text: 'Graphics card temperature, load and power, processor load and free space on each drive.' },
+      { art: 'flick-alerts', label: 'Notifications', text: 'When the coding agents finish, when one needs an answer or when a service breaks.' },
+      { art: 'flick-schedule', label: 'Schedule', text: 'Sleep at night after 20 quiet minutes, wake at a set time in the morning and start Linux.' },
+      { art: 'flick-autostart', label: 'Autostart', text: 'A switch for each background program that opens with Windows.' },
+    ],
     decisions: [
       {
         emphasis: 'The page lives outside what it controls.',
@@ -390,14 +387,6 @@ export const CASE_STUDIES: CaseStudy[] = [
         emphasis: 'Private by default.',
         text: 'Private by default. Flick is reachable only from my own devices on Tailscale. Other websites cannot send it commands, and a link or text shared from the phone waits for a tap before it reaches the PC.',
       },
-    ],
-    features: [
-      { name: 'Steam games', text: 'Installed games with their covers and sizes. Pick one, confirm, and it starts on the PC.' },
-      { name: 'Sound and music', text: 'Volume, mute, pause and track controls for whatever the PC is playing.' },
-      { name: 'Hardware', text: 'Graphics card temperature, load and power, processor load and free space on each drive. A nearly full drive is highlighted.' },
-      { name: 'Notifications', text: 'A push message when the coding agents finish, when one needs an answer or when a service breaks.' },
-      { name: 'Schedule', text: 'At night the PC can go to sleep after 20 quiet minutes. In the morning it can wake at a set time and start Linux.' },
-      { name: 'Autostart', text: 'A switch for each background program that opens with Windows.' },
     ],
     wentWrong: [
       'The first version did not notice when the PC woke up. The phone kept saying the PC was going to sleep, then reported an error, although sleep had worked. Now the message clears as soon as the PC wakes, and the phone shows when the PC is asleep.',
@@ -435,6 +424,14 @@ const MARSWALK_CLASSIC: Partial<ClassicCaseStudy> = {
   ownership: [
     'Working directly with the CTO, I took the website from concept and design through development, launch, and maintenance. I led the technical SEO migration and built the client content portal almost from scratch.',
     'I redesigned the Community Inbox and added features, improved the GEO tool’s interface, and extended the component library used across the products. I worked directly with account managers to turn their feedback into requirements and shipped updates based on it. I also proposed and prototyped new product ideas for internal review.',
+  ],
+  tiles: [
+    { art: 'marswalk-library', label: 'One set of components', text: 'The website, the client portal and the internal tools share one component library.' },
+    { art: 'marswalk-languages', label: 'German and English', text: 'The whole website in both languages.' },
+    { art: 'marswalk-publish', label: 'The team publishes', text: 'The agency publishes its case studies itself, in Sanity.' },
+    { art: 'marswalk-portal', label: 'Client portal', text: 'Clients see their content plans, recommendations and collaboration details.' },
+    { art: 'marswalk-inbox', label: 'Community Inbox', text: 'TikTok and Instagram comments in one place for account managers.' },
+    { art: 'marswalk-geo', label: 'AI search visibility', text: 'A tool that checks how brands appear in AI search.' },
   ],
   decisions: [
     {
@@ -475,6 +472,14 @@ const JOBBER: ClassicCaseStudy = {
   ],
   ownership: [
     'I own the spec — SPEC.md is the contract, with invariants and a bug log — the priorities and every key decision, and I review what the agents write. The repo carries explicit rules for coding agents.',
+  ],
+  tiles: [
+    { art: 'jobber-pool', label: 'Many sources, one list', text: 'Roles from ATS boards, job sites and Hacker News land in one pool without duplicates, each scored against my profile.' },
+    { art: 'jobber-deck', label: 'Swipe to review', text: 'New roles come as a deck of cards: keep or skip.' },
+    { art: 'jobber-tracker', label: 'One tracker', text: 'Every application sits in one of four stages: to apply, applied, interview or offer.' },
+    { art: 'jobber-filter', label: 'Rules first, AI second', text: 'A cheap filter removes the obvious misses. Gemini scores what is left.' },
+    { art: 'jobber-drafts', label: 'Drafts with a fact guard', text: 'Cover letters stay drafts, and claims my record does not back up get a flag.' },
+    { art: 'jobber-agents', label: 'Open to my agents', text: 'An API and an MCP server let my AI agents list, add and update jobs.' },
   ],
   decisions: [
       {
@@ -517,6 +522,14 @@ const TANDEM: ClassicCaseStudy = {
   ownership: [
     'I design and maintain the fork, direct coding agents, and review and integrate their changes. My work spans the Project Board and its server API, task and work-in-progress transfers between machines, and Megathread’s worker dispatch and review controls.',
     'I adapted the Expo and React Native client for Android. It adds a live board with card details and status updates, a Workers panel that flags sessions awaiting input, a work-mode picker, and token usage per turn and per thread.',
+  ],
+  tiles: [
+    { art: 'tandem-worktrees', label: 'Several agents, no collisions', text: 'I approve the plan, then each worker gets its own Git worktree. The lead thread reviews and integrates the branches.' },
+    { art: 'tandem-move', label: 'Move unfinished work', text: 'Offload sends an uncommitted patch and new files to a fresh worktree on the PC.' },
+    { art: 'tandem-phone', label: 'Answer from the phone', text: 'The Android Workers panel shows who is running and who is waiting for me.' },
+    { art: 'tandem-handoff', label: 'Handoff check', text: 'The next prompt flags files that changed or disappeared since the handoff was written.' },
+    { art: 'tandem-budget', label: 'Token usage', text: 'See what the prompt cache, the starting context and advisor calls cost.' },
+    { art: 'tandem-daemons', label: 'Shared daemons', text: 'Five parallel Jcode sessions used about 1.05 GB of memory instead of 3.3.' },
   ],
   decisions: [
     {
@@ -594,15 +607,15 @@ const DESKBEAM: ClassicCaseStudy = {
     'Cyclop itself is a fork of akalikbergenov/cyclop. The DeskBeam tab and the capture, encoding and streaming behind it are my fork’s addition; the DeskBeam apps for Windows and TV started from an empty repository.',
   ],
   tiles: [
-    { art: 'map', label: 'One click, three screens', text: 'Pair once, then pick where the Mac’s screen goes. The PC and the TV stay connected side by side.' },
-    { art: 'hz', label: '60 or 120 Hz', text: 'A switch for fast PC monitors. The TV gets up to 60.' },
-    { art: 'match', label: 'No black bars', text: 'Match PC gives the picture the monitor’s own shape.' },
-    { art: 'extend', label: 'Mirror or extend', text: 'Copy the screen, or drag windows onto a second one.' },
-    { art: 'openpc', label: 'Open the PC', text: 'The PC’s screen and sound in a window on the Mac.' },
-    { art: 'control', label: 'Remote control', text: 'One mouse and keyboard for both. Ctrl can act as Cmd.' },
-    { art: 'sound', label: 'Sound comes along', text: 'It plays on the PC or TV while the Mac mutes itself.' },
-    { art: 'clipboard', label: 'Shared clipboard', text: 'Copy on one computer, paste on the other.' },
-    { art: 'stats', label: 'Live numbers', text: 'Frame rate, codec and bitrate in a bar over the picture.' },
+    { art: 'deskbeam-map', label: 'One click, three screens', text: 'Pair once, then pick where the Mac’s screen goes. The PC and the TV stay connected side by side.' },
+    { art: 'deskbeam-hz', label: '60 or 120 Hz', text: 'A switch for fast PC monitors. The TV gets up to 60.' },
+    { art: 'deskbeam-match', label: 'No black bars', text: 'Match PC gives the picture the monitor’s own shape.' },
+    { art: 'deskbeam-extend', label: 'Mirror or extend', text: 'Copy the screen, or drag windows onto a second one.' },
+    { art: 'deskbeam-openpc', label: 'Open the PC', text: 'The PC’s screen and sound in a window on the Mac.' },
+    { art: 'deskbeam-control', label: 'Remote control', text: 'One mouse and keyboard for both. Ctrl can act as Cmd.' },
+    { art: 'deskbeam-sound', label: 'Sound comes along', text: 'It plays on the PC or TV while the Mac mutes itself.' },
+    { art: 'deskbeam-clipboard', label: 'Shared clipboard', text: 'Copy on one computer, paste on the other.' },
+    { art: 'deskbeam-stats', label: 'Live numbers', text: 'Frame rate, codec and bitrate in a bar over the picture.' },
   ],
   decisions: [
     {
@@ -680,6 +693,17 @@ const CORTEX: ClassicCaseStudy = {
   ownership: [
     'I set what gets built and in which order, choose between the options the agents bring me, and test the result on my own devices. The rules I settle on, such as agent access to a secret being off by default, are written into the repository for the next agent to follow.',
   ],
+  tiles: [
+    { art: 'cortex-memory', label: 'One memory for me and my agents', text: 'I write on the Mac or the phone. Coding agents in any project search the same notes.' },
+    { art: 'cortex-review', label: 'AI proposes, I decide', text: 'Each capture gets a suggested project, tags and links. I accept, edit or dismiss them.' },
+    { art: 'cortex-capture', label: 'Quick Capture', text: 'A small window over any app, opened with a shortcut. It takes text, dictation and files.' },
+    { art: 'cortex-links', label: 'Linked notes', text: 'Typed links between notes, each with an optional reason, and [[wikilinks]] while writing.' },
+    { art: 'cortex-harvest', label: 'Harvest', text: 'An agent reads a repository and drafts its patterns, decisions and snippets for review.' },
+    { art: 'cortex-stale', label: 'Stale check', text: 'Flags notes taken from code when the file has changed since.' },
+    { art: 'cortex-secrets', label: 'Use a secret, see ***', text: 'An allowed agent can run a command with a secret filled in. The output shows *** in its place.' },
+    { art: 'cortex-board', label: 'Tandem board', text: 'A note can be sent to the task board in Tandem, where the agents pick it up.' },
+    { art: 'cortex-offline', label: 'Offline copy', text: 'A read-only Markdown mirror keeps search working for agents when the server is asleep.' },
+  ],
   decisions: [
     {
       emphasis: 'Let AI propose and me decide.',
@@ -707,14 +731,6 @@ const CORTEX: ClassicCaseStudy = {
     },
   ],
   note: 'Known limits: the secrets have had no independent security audit, and they do not protect against a malicious program running under my own account. They are not in the Android app yet. Cortex needs its own Supabase server; there is no hosted version.',
-  features: [
-    { name: 'Quick Capture', text: 'A small window over any app, opened with a shortcut. It takes text, dictation and files.' },
-    { name: 'Linked notes', text: 'Typed links between notes, each with an optional reason, and [[wikilinks]] while writing.' },
-    { name: 'Harvest', text: 'An agent reads a repository and drafts its reusable patterns, decisions and snippets for review.' },
-    { name: 'Stale check', text: 'A check flags notes taken from code when the file has changed since.' },
-    { name: 'Tandem board', text: 'A note can be sent to the task board in Tandem, where the agents pick it up.' },
-    { name: 'Offline copy', text: 'A read-only Markdown mirror keeps search working for agents when the server is asleep.' },
-  ],
   wentWrong: [
     'A broad search such as “best practices” always filled the list with notes from unrelated projects, because vector search returns the nearest match however far away it is. Now a note has to be close enough to count, and a search can come back empty.',
     'Signing out on the phone also signed out my other devices. Dictation then failed with “Couldn’t reach the server”, which pointed at the wrong problem. Sign-out now stays on one device, and the app shows the real error.',
@@ -769,6 +785,17 @@ const KARTEN: ClassicCaseStudy = {
   ownership: [
     'I run Karten as the product owner: the idea, the design, the priorities and the testing are mine. AI coding agents write most of the code under my review.',
   ],
+  tiles: [
+    { art: 'karten-day', label: 'Swipe through the day', text: 'Left for forgot, up for hard, right for got it. The app plans which cards come next and when.' },
+    { art: 'karten-austrian', label: 'Austrian words', text: '116 entries also show the word used in Austria, such as Paradeiser for a tomato.' },
+    { art: 'karten-articles', label: 'der, die, das', text: 'An article game played with swipes: left, up or right.' },
+    { art: 'karten-listening', label: 'Listening', text: 'Hear a word or a phrase, slower if needed, and pick the translation. Mistakes go back to review.' },
+    { art: 'karten-speed', label: 'Speed round', text: 'Four answers, against the clock.' },
+    { art: 'karten-typing', label: 'Forgiving typing', text: 'Type ae for ä and it counts. Wrong letters are marked one by one.' },
+    { art: 'karten-own', label: 'Own words', text: 'Add your own cards and search the whole dictionary.' },
+    { art: 'karten-widget', label: 'Word of the day', text: 'A home-screen widget with one word a day.' },
+    { art: 'karten-goal', label: 'Daily goal', text: '10 to 50 cards a day. A weekly streak freeze covers one missed day.' },
+  ],
   decisions: [
     {
       emphasis: 'The app plans the day.',
@@ -790,14 +817,6 @@ const KARTEN: ClassicCaseStudy = {
       emphasis: 'Forgive the keyboard, show the mistake.',
       text: 'Forgive the keyboard, show the mistake. The typing drill accepts ae for ä and ignores capitals, then marks the exact letters that were off.',
     },
-  ],
-  features: [
-    { name: 'der, die, das', text: 'An article game played with swipes: left, up or right.' },
-    { name: 'Listening', text: 'Hear a word or a phrase, slower if needed, and pick the translation. Mistakes go back to review.' },
-    { name: 'Speed round', text: 'Four answers, against the clock.' },
-    { name: 'Own words', text: 'Add your own cards and search the whole dictionary.' },
-    { name: 'Word of the day', text: 'A home-screen widget with one word a day.' },
-    { name: 'Daily goal', text: '10 to 50 cards a day. A weekly streak freeze covers one missed day.' },
   ],
   outcome: [
     'Version 1.5.0 is on GitHub as an Android APK, and the app can update itself from Settings. The source is open under the MIT licence. It is not on Google Play.',
@@ -852,20 +871,23 @@ const BUZZLE: ClassicCaseStudy = {
       text: 'Surprise boxes, but no money. Boxes are earned by playing and cannot be bought. The odds are shown in the game, epic and legendary items are guaranteed after a set number of golden boxes, and duplicates turn into shop currency.',
     },
   ],
-  features: [
-    { name: 'Bees', text: '15 bees, each with its own bonus, levels and outfits.' },
-    { name: 'Garden', text: 'Flowers that grow while the game is closed, as long as they are watered.' },
-    { name: 'Seasons', text: 'Autumn and winter scenes, a pumpkin event and an advent calendar.' },
-    { name: 'Cocoa Sort', text: 'A winter mini-game about pouring layered drinks, with 300 levels.' },
-    { name: 'Three languages', text: 'English, Ukrainian and Russian.' },
-    { name: 'Statistics you can turn off', text: 'Anonymous retention statistics, with a switch in Settings.' },
+  tiles: [
+    { art: 'buzzle-hive', label: 'A hive that keeps working', text: 'The bees make honey while the game is closed. Come back, collect it and build new combs.' },
+    { art: 'buzzle-puzzle', label: 'Daily puzzle', text: 'Drag across three or more cells of one colour. One board a day, the same for everyone.' },
+    { art: 'buzzle-places', label: 'Three places to play', text: 'On Android, inside Telegram or in the browser, with no account.' },
+    { art: 'buzzle-bees', label: '15 bees', text: 'Each has its own bonus, levels and outfits.' },
+    { art: 'buzzle-garden', label: 'Garden', text: 'Flowers that grow while the game is closed, as long as they are watered.' },
+    { art: 'buzzle-seasons', label: 'Seasons', text: 'Autumn and winter scenes, a pumpkin event and an advent calendar.' },
+    { art: 'buzzle-cocoa', label: 'Cocoa Sort', text: 'A winter mini-game about pouring layered drinks, with 300 levels.' },
+    { art: 'buzzle-boxes', label: 'Surprise boxes', text: 'Earned by playing, never sold. The odds are shown in the game.' },
+    { art: 'buzzle-stats', label: 'Statistics switch', text: 'The anonymous retention statistics can be turned off in Settings.' },
   ],
   wentWrong: [
     'In the first Cocoa Sort, pouring a drink stuttered. The animation changed the layout on the JavaScript thread. I had it moved to transforms on the native driver: in a browser trace with the processor slowed six times, the pause at the start of a pour fell from 392 to 99 ms.',
     'Cocoa Sort was not ready for the winter release. Version 1.7.0 shipped with a locked card that showed the opening date, and the game followed in 1.7.1.',
   ],
   outcome: [
-    'Version 1.7.1 came out in December 2026. You can play it in the browser or in Telegram, or install the Android APK from GitHub. The source is open under the MIT licence.',
+    'Version 1.7.1 came out in December 2026, in English, Ukrainian and Russian. You can play it in the browser or in Telegram, or install the Android APK from GitHub. The source is open under the MIT licence.',
   ],
   stack: ['Expo SDK 57', 'React Native', 'TypeScript', 'Telegram Mini App', 'PostHog', 'Playwright'],
   images: [
@@ -896,6 +918,17 @@ const GRABBIT: ClassicCaseStudy = {
   ownership: [
     'I run Grabbit as the product owner: the idea, the design, the priorities and the testing are mine. AI coding agents write most of the code under my review.',
   ],
+  tiles: [
+    { art: 'grabbit-share', label: 'Share it and it gets sorted', text: 'Send a link from any app. AI writes a short description, adds tags and picks the board.' },
+    { art: 'grabbit-queue', label: 'Saves offline', text: 'The link is stored first. Without a connection the post waits in a queue.' },
+    { art: 'grabbit-search', label: 'Search by meaning', text: 'Ask in your own words, or open similar posts from a saved one.' },
+    { art: 'grabbit-screenshot', label: 'A screenshot works too', text: 'For posts that cannot be read from their link.' },
+    { art: 'grabbit-marks', label: 'Marks', text: 'Try it, Done or Not important, with filters for each.' },
+    { art: 'grabbit-reminders', label: 'Reminders', text: 'Tomorrow, at the weekend or at a time you choose.' },
+    { art: 'grabbit-sort', label: 'Sort all', text: 'Posts without a board are sorted in one go.' },
+    { art: 'grabbit-backup', label: 'Backup', text: 'Export and import everything as a JSON file.' },
+    { art: 'grabbit-languages', label: 'Three languages', text: 'English, Ukrainian and Russian.' },
+  ],
   decisions: [
     {
       emphasis: 'Save first, process later.',
@@ -917,14 +950,6 @@ const GRABBIT: ClassicCaseStudy = {
       emphasis: 'Instagram login is optional.',
       text: 'Instagram login is optional. It is only needed for private posts. It happens on Instagram’s own page, and the session stays on the phone.',
     },
-  ],
-  features: [
-    { name: 'Search by meaning', text: 'Ask in your own words, or open similar posts from a saved one.' },
-    { name: 'Marks', text: 'Try it, Done or Not important, with filters for each.' },
-    { name: 'Reminders', text: 'Tomorrow, at the weekend or at a time you choose.' },
-    { name: 'Sort all', text: 'Posts without a board are sorted in one go.' },
-    { name: 'Backup', text: 'Export and import everything as a JSON file.' },
-    { name: 'Three languages', text: 'English, Ukrainian and Russian.' },
   ],
   wentWrong: [
     'After a release with new animations, AI descriptions could stop arriving. The queue waited for the interface to finish animating, and some animations never reported that they had. Since 1.10.4 it waits a second at most.',

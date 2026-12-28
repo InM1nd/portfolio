@@ -7,6 +7,10 @@
     { "source": "/contact/", "destination": "/#contact", "permanent": true },
     { "source": "/projects", "destination": "/#work", "permanent": true },
     { "source": "/projects/", "destination": "/#work", "permanent": true },
+    { "source": "/projects/piplet", "destination": "/#work", "permanent": false },
+    { "source": "/projects/piplet/", "destination": "/#work", "permanent": false },
+    { "source": "/terminal/projects/piplet", "destination": "/terminal/projects/", "permanent": false },
+    { "source": "/terminal/projects/piplet/", "destination": "/terminal/projects/", "permanent": false },
     { "source": "/applications", "destination": "/terminal/applications/", "permanent": true },
     { "source": "/applications/", "destination": "/terminal/applications/", "permanent": true }
   ]

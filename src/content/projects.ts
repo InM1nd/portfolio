@@ -134,33 +134,6 @@ export const PROJECTS: Project[] = [
     caseSlug: 'marswalk',
   },
   {
-    id: '03',
-    slug: 'piplet',
-    title: 'Piplet',
-    kind: 'web',
-    card: { meta: "2026 · design + frontend", blurb: "A command centre for teams producing social-media ads with AI video. One brief becomes 5–10 variants across providers, and every job is tracked from queue to review, with a live cost estimate and credits refunded on failure. Client demo: providers are simulated." },
-    code: 'PIPLET_ADS',
-    name: 'PIPLET',
-    group: 'CASE STUDIES',
-    tagline: 'Command centre for AI video ads',
-    year: '2026',
-    role: 'Product design and frontend',
-    outcome:
-      'A command centre for teams producing social-media ads with AI video: one brief becomes 5–10 variants, generated through different providers and tracked until they are ready to review.',
-    highlights: [
-      "Create screen built from each model’s capabilities, with presets, prompt variables and a live cost and queue estimate",
-      "Batch page follows every job — queued, processing, ready or failed — with retry, cancel, remix and duplicate",
-      "Kling, fal and Runway adapters behind one provider interface, each with its own concurrency limit",
-      "Zod domain schemas, mutations only through Server Actions, credits reserved and refunded on failure",
-    ],
-    stack: ['Next.js Server Actions', 'TypeScript', 'Zod domain schemas', 'provider adapters'],
-    status: 'DEMO',
-    accent: '#CF7547',
-    image: '/case-studies/piplet/01-dash.webp',
-    links: [{ label: 'OPEN', url: 'https://piplet.vercel.app/dashboard' }],
-    caseSlug: 'piplet',
-  },
-  {
     id: '04',
     slug: 'obrio',
     title: 'OBRIO',
@@ -665,7 +638,7 @@ export const ARCHIVE: {
 
 /** Classic site helpers. */
 export const FEATURED = PROJECTS.filter((p) => p.featured).sort((a, b) => a.featured! - b.featured!)
-const MORE_ORDER = ['flick', 'piplet', 'appscanner', 'quizzley', 'buzzle', 'karten', 'polka']
+const MORE_ORDER = ['flick', 'appscanner', 'quizzley', 'buzzle', 'karten', 'polka']
 export const MORE_WORK = PROJECTS.filter((p) => !p.featured && p.kind !== 'tool').sort(
   (a, b) => MORE_ORDER.indexOf(a.slug) - MORE_ORDER.indexOf(b.slug),
 )
